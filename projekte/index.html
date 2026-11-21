@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projekte | Pixelbuild</title>
+<!-- Not linked from the homepage yet: share the link directly. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1020">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/fonts/poppins.css?v=10">
+<link rel="stylesheet" href="../style.css?v=10">
+<style>
+  .proj { display: grid; gap: 22px; }
+  .proj-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: center; }
+  .proj-media { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .proj-media.wide { grid-template-columns: 1fr; }
+  .proj-media img, .proj-media video { width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: #fff; display: block; }
+  .proj-media img.phone, .proj-media video { aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
+  .proj-kind { color: var(--green); font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+  .proj-card h2 { font-size: clamp(22px, 3vw, 30px); margin: 6px 0 10px; }
+  .proj-card p { color: var(--dim); }
+  .proj-card ul { list-style: none; display: grid; gap: 6px; margin: 14px 0 18px; }
+  .proj-card li { padding-left: 24px; position: relative; font-size: 15px; }
+  .proj-card li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tags span { font-size: 12.5px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+  .proj-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .proj-note { font-size: 13px; color: var(--dim); margin-top: 10px; }
+  .back { display: block; width: fit-content; color: var(--dim); text-decoration: none; font-size: 15px; }
+  @media (max-width: 860px) { .proj-card { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="../" aria-label="Pixelbuild"><img class="logo-mark" src="../assets/pb-mark.svg" alt="" width="28" height="28"><span class="wordmark">pixel<b>build</b></span></a>
+    <div class="nav-right" style="margin-left:auto">
+      <div class="langs" role="group" aria-label="Language"><button data-lang="de">DE</button><button data-lang="fr">FR</button><button data-lang="it">IT</button><button data-lang="en">EN</button></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" style="padding-bottom:10px">
+    <a class="back" href="../" id="back"></a>
+    <p class="kicker" id="kicker" style="margin-top:18px"></p>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+  </section>
+  <section class="sec proj" id="list"></section>
+  <section class="sec">
+    <div class="included" style="display:grid;gap:14px;justify-items:start">
+      <h2 id="ctaTitle" style="margin:0"></h2>
+      <p class="sub" id="ctaText" style="margin:0"></p>
+      <a class="btn btn-primary" href="../#contact" id="ctaBtn"></a>
+    </div>
+  </section>
+</main>
+<footer class="foot wrap"><p>© <span id="year"></span> Pixelbuild · <a href="../legal.html" id="legal"></a></p></footer>
+<script>
+const IMG = '../assets/apps/';
+const P = {
+  de: { back: '← Zur Startseite', kicker: 'Projekte', title: 'Was wir gebaut haben', lead: 'Echte Apps, gezeigt mit Testdaten. Die Live-Demos laufen nur in Ihrem Browser – nichts wird gespeichert oder gesendet.',
+    live: 'Live-Demo öffnen', video: 'Video', demoNote: 'Demo mit erfundenen Daten. Ihre Eingaben bleiben in Ihrem Browser.', legal: 'Impressum & Datenschutz',
+    ctaTitle: 'Etwas Ähnliches für Ihren Betrieb?', ctaText: 'Sie sehen einen klickbaren Prototyp gratis, bevor Sie etwas bezahlen.', ctaBtn: 'Ihre Idee besprechen',
+    items: {
+      probefahrt: ['App für Garagen', 'Probefahrt-App', 'Ersetzt das Papierformular für Probefahrten: in 2 Minuten erfasst, unterschrieben und gedruckt.', ['Fahrzeug, Fahrer und Zeiten erfassen', 'PLZ füllt den Ort automatisch (ganze Schweiz)', 'Führerausweis fotografieren, Unterschrift mit dem Finger', 'Fertiges A4-Formular zum Drucken, Suche in allen Einträgen']],
+      waescherei: ['App für Wäschereien', 'Lieferschein-App', 'Ersetzt Notizen und Excel-Dateien: Lieferungen täglich erfassen, Monatsabrechnung pro Kunde automatisch.', ['Lieferungen pro Kunde in Kilo und Stück, auch «90+42»', 'Lieferschein mit einem Knopf drucken', 'Monatsübersicht und Excel pro Kunde, Hinweise bei ungewöhnlichen Mengen', 'Deutsch und Englisch, funktioniert auch offline']],
+      qr: ['Schweizer Zahlungsstandard', 'QR-Rechnung Studio', 'Erstellt, prüft und liest Schweizer QR-Rechnungen nach den SIX-Richtlinien v2.3 – mit druckgenauem Zahlteil.', ['IBAN- und QR-IBAN-Prüfung', 'QR-Referenz (Modulo 10) und Creditor-Referenz (ISO 11649)', 'Zahlteil im exakten Format 210 × 105 mm', 'Prüft jede Regel live (Oberfläche auf Englisch)']],
+      talabiyye: ['Eigenes Produkt (Libanon)', 'Talabiyye – Bestell-App', 'Für Shops, die über Instagram und WhatsApp verkaufen: Kunden bestellen über einen Link, der Shop sieht alles an einem Ort.', ['Bestellungen, Lager und Fahrer an einem Ort', 'Bargeld bei Fahrern in Dollar und Lira', 'Arabisch und Englisch, Admin-Bereich, Abo-Verwaltung', 'Live mit eigenem Server und Datenbank (Cloudflare)']],
+    } },
+  fr: { back: "← Retour à l'accueil", kicker: 'Projets', title: 'Ce que nous avons réalisé', lead: "De vraies applications, montrées avec des données fictives. Les démos en direct tournent uniquement dans votre navigateur – rien n'est enregistré ni envoyé.",
+    live: 'Ouvrir la démo', video: 'Vidéo', demoNote: 'Démo avec des données inventées. Vos saisies restent dans votre navigateur.', legal: 'Mentions légales & protection des données',
+    ctaTitle: 'Quelque chose de semblable pour votre entreprise ?', ctaText: 'Vous voyez gratuitement un prototype cliquable avant de payer quoi que ce soit.', ctaBtn: 'Parler de votre idée',
+    items: {
+      probefahrt: ['App pour garages', "App d'essais routiers", "Remplace le formulaire papier des essais routiers : saisi, signé et imprimé en 2 minutes.", ['Saisir le véhicule, le conducteur et les horaires', 'Le NPA remplit la localité automatiquement (toute la Suisse)', 'Photo du permis, signature au doigt', 'Formulaire A4 prêt à imprimer, recherche dans toutes les entrées']],
+      waescherei: ['App pour blanchisseries', 'App de bons de livraison', "Remplace les notes et les fichiers Excel : saisir les livraisons chaque jour, décompte mensuel par client automatique.", ['Livraisons par client en kilos et en pièces, aussi « 90+42 »', 'Imprimer le bon de livraison en un clic', 'Aperçu mensuel et Excel par client, alertes en cas de quantités inhabituelles', 'Allemand et anglais, fonctionne aussi hors ligne']],
+      qr: ['Norme de paiement suisse', 'Studio QR-facture', "Crée, vérifie et lit les QR-factures suisses selon les directives SIX v2.3 – avec une section paiement au format exact.", ['Vérification IBAN et QR-IBAN', 'Référence QR (modulo 10) et référence créancier (ISO 11649)', 'Section paiement au format exact 210 × 105 mm', 'Vérifie chaque règle en direct (interface en anglais)']],
+      talabiyye: ['Produit maison (Liban)', 'Talabiyye – app de commandes', "Pour les boutiques qui vendent sur Instagram et WhatsApp : les clients commandent via un lien, la boutique voit tout au même endroit.", ['Commandes, stock et livreurs au même endroit', 'Argent liquide des livreurs en dollars et en livres', 'Arabe et anglais, espace admin, gestion des abonnements', 'En ligne avec serveur et base de données (Cloudflare)']],
+    } },
+  it: { back: "← Torna all'inizio", kicker: 'Progetti', title: 'Cosa abbiamo realizzato', lead: 'App reali, mostrate con dati di prova. Le demo dal vivo funzionano solo nel suo browser – niente viene salvato o inviato.',
+    live: 'Aprire la demo', video: 'Video', demoNote: 'Demo con dati inventati. I suoi inserimenti restano nel suo browser.', legal: 'Note legali & protezione dei dati',
+    ctaTitle: 'Qualcosa di simile per la sua azienda?', ctaText: 'Vede gratis un prototipo cliccabile prima di pagare qualsiasi cosa.', ctaBtn: 'Parlare della sua idea',
+    items: {
+      probefahrt: ['App per garage', 'App per giri di prova', 'Sostituisce il modulo cartaceo dei giri di prova: registrato, firmato e stampato in 2 minuti.', ['Registrare veicolo, conducente e orari', 'Il NPA compila la località automaticamente (tutta la Svizzera)', 'Foto della licenza, firma con il dito', 'Modulo A4 pronto da stampare, ricerca in tutte le voci']],
+      waescherei: ['App per lavanderie', 'App per bolle di consegna', 'Sostituisce appunti e file Excel: registrare le consegne ogni giorno, conteggio mensile per cliente automatico.', ['Consegne per cliente in chili e pezzi, anche «90+42»', 'Stampare la bolla con un clic', 'Panoramica mensile ed Excel per cliente, avvisi per quantità insolite', 'Tedesco e inglese, funziona anche offline']],
+      qr: ['Standard di pagamento svizzero', 'Studio QR-fattura', 'Crea, verifica e legge le QR-fatture svizzere secondo le direttive SIX v2.3 – con sezione pagamento nel formato esatto.', ['Verifica IBAN e QR-IBAN', 'Riferimento QR (modulo 10) e riferimento creditore (ISO 11649)', 'Sezione pagamento nel formato esatto 210 × 105 mm', 'Verifica ogni regola dal vivo (interfaccia in inglese)']],
+      talabiyye: ['Prodotto nostro (Libano)', 'Talabiyye – app per ordini', 'Per i negozi che vendono su Instagram e WhatsApp: i clienti ordinano tramite un link, il negozio vede tutto in un unico posto.', ['Ordini, magazzino e fattorini in un unico posto', 'Contanti dei fattorini in dollari e lire', 'Arabo e inglese, area admin, gestione abbonamenti', 'Online con server e database propri (Cloudflare)']],
+    } },
+  en: { back: '← Back to home', kicker: 'Projects', title: "What we've built", lead: 'Real apps, shown with test data. The live demos run only in your browser – nothing is saved or sent.',
+    live: 'Open live demo', video: 'Video', demoNote: 'Demo with invented data. What you enter stays in your browser.', legal: 'Legal notice & privacy',
+    ctaTitle: 'Something similar for your business?', ctaText: 'You see a clickable prototype for free before you pay anything.', ctaBtn: 'Discuss your idea',
+    items: {
+      probefahrt: ['App for car garages', 'Test-drive app', 'Replaces the paper test-drive form: recorded, signed and printed in 2 minutes.', ['Record the car, driver and times', 'The postcode fills in the town automatically (all of Switzerland)', "Photo of the driving licence, finger signature", 'Ready-to-print A4 form, search across all entries']],
+      waescherei: ['App for laundries', 'Delivery-note app', 'Replaces notes and Excel files: record deliveries daily, monthly statement per client automatically.', ['Deliveries per client in kilos and pieces, even "90+42"', 'Print the delivery note with one tap', 'Monthly overview and Excel per client, warnings for unusual amounts', 'German and English, works offline too']],
+      qr: ['Swiss payment standard', 'QR-bill Studio', 'Creates, validates and decodes Swiss QR-bills to the SIX guidelines v2.3 – with a print-exact payment slip.', ['IBAN and QR-IBAN validation', 'QR reference (modulo 10) and creditor reference (ISO 11649)', 'Payment slip at exactly 210 × 105 mm', 'Checks every rule live (interface in English)']],
+      talabiyye: ['Our own product (Lebanon)', 'Talabiyye – order app', 'For shops that sell on Instagram and WhatsApp: customers order through a link, the shop sees everything in one place.', ['Orders, stock and drivers in one place', "Drivers' cash in dollars and lira", 'Arabic and English, admin area, subscription management', 'Live with its own server and database (Cloudflare)']],
+    } },
+};
+const PROJECTS = [
+  { key: 'probefahrt', media: ['probefahrt-1.webp', 'probefahrt-2.webp'], video: 'probefahrt-formular.mp4', demo: 'probefahrt/', tags: ['React Native', 'Expo', 'Web & Android', 'Offline'] },
+  { key: 'waescherei', media: ['waescherei-1.webp', 'waescherei-2.webp'], video: 'waescherei-eintrag.mp4', demo: 'waescherei/', tags: ['PWA', 'JavaScript', 'Excel-Export', 'Offline'] },
+  { key: 'qr', media: ['qr-zahlteil.webp'], wide: true, demo: 'qr-rechnung/', tags: ['React', 'TypeScript', 'SIX v2.3', 'Swiss QR Code'] },
+  { key: 'talabiyye', media: ['talabiyye-1.webp', 'talabiyye-2.webp'], video: 'talabiyye-neue-bestellung.mp4', tags: ['Cloudflare Workers', 'D1 (SQL)', 'PWA', 'AR · EN'] },
+];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let lang = 'de';
+try { const q = new URLSearchParams(location.search).get('lang'), s = localStorage.getItem('ch_lang'); lang = P[q] ? q : P[s] ? s : (P[(navigator.language || 'de').slice(0, 2)] ? navigator.language.slice(0, 2) : 'de'); } catch (e) {}
+function render() {
+  const t = P[lang];
+  document.documentElement.lang = { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en' }[lang];
+  document.title = t.kicker + ' | Pixelbuild';
+  for (const id of ['back', 'kicker', 'title', 'lead', 'ctaTitle', 'ctaText', 'ctaBtn', 'legal']) document.getElementById(id).textContent = t[id];
+  document.getElementById('list').innerHTML = PROJECTS.map((p) => {
+    const [kind, name, text, items] = t.items[p.key];
+    const media = p.media.map((m) => `<img class="${p.wide ? '' : 'phone'}" src="${IMG + m}" alt="${esc(name)}" loading="lazy">`).join('');
+    return `<article class="proj-card">
+      <div class="proj-media${p.wide ? ' wide' : ''}">${media}</div>
+      <div>
+        <p class="proj-kind">${esc(kind)}</p>
+        <h2>${esc(name)}</h2>
+        <p>${esc(text)}</p>
+        <ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+        <div class="tags">${p.tags.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+        <div class="proj-actions">
+          ${p.demo ? `<a class="btn btn-primary" href="${p.demo}" target="_blank" rel="noopener">${esc(t.live)} ↗</a>` : ''}
+          ${p.video ? `<a class="btn btn-ghost" href="${IMG + p.video}" target="_blank" rel="noopener">▶ ${esc(t.video)}</a>` : ''}
+        </div>
+        ${p.demo ? `<p class="proj-note">${esc(t.demoNote)}</p>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.getElementById('year').textContent = new Date().getFullYear();
+}
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('ch_lang', lang); } catch (e) {} render(); }));
+render();
+</script>
+</body>
+</html>

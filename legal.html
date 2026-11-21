@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum & Datenschutz | Pixelbuild</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/poppins.css?v=10">
+<link rel="stylesheet" href="style.css?v=10">
+<style>
+  .legal { max-width: 760px; padding-top: 40px; padding-bottom: 40px; }
+  .legal h1 { font-size: clamp(28px, 5vw, 40px); margin: 18px 0 6px; max-width: none; }
+  .legal h2 { font-size: 24px; margin: 34px 0 14px; }
+  .legal h3 { font-size: 17px; margin: 18px 0 4px; }
+  .legal p, .legal dd { color: var(--dim); }
+  .legal dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; }
+  .legal dt { font-weight: 600; }
+  .legal a { color: #c7c4ff; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 480px) { .legal dl { grid-template-columns: 1fr; } .legal dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap legal">
+  <div class="top"><a id="back" href="index.html"></a>
+    <div class="langs" role="group" aria-label="Language"><button data-lang="de">DE</button><button data-lang="fr">FR</button><button data-lang="it">IT</button><button data-lang="en">EN</button></div></div>
+  <h1 id="title"></h1>
+  <p id="updated"></p>
+  <div id="body"></div>
+</main>
+<script>
+/*
+  Still to do: have a Swiss lawyer or trustee check this text once.
+*/
+const OWNER = "Nadim Ghazal";
+const EMAIL = "info@pixelbuild.ch";
+const ADDRESS = "Reusstalstrasse 12, 5512 Wohlenschwil, Schweiz";
+const HOSTING = "Cloudflare (Cloudflare, Inc., USA)";
+const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
+
+const L = {
+  de: { back: "← Zurück zur Website", title: "Impressum & Datenschutz", updated: "Stand: 20. November 2026",
+    imprint: "Impressum", rows: [["Website", "Pixelbuild (pixelbuild.ch)"], ["Unternehmen", "Ghazal Digital (Ghazal — Digital Solutions), Einzelunternehmen"], ["Inhaber", OWNER], ["Adresse", ADDRESS || "Zürich, Schweiz"], ["E-Mail", mail]],
+    privacy: "Datenschutzerklärung", blocks: [
+      ["Verantwortlich", `Verantwortlich für die Datenbearbeitung auf dieser Website ist Ghazal Digital (Marke Pixelbuild), Inhaber ${OWNER}, Wohlenschwil (${mail}). Diese Erklärung orientiert sich am Schweizer Datenschutzgesetz (nDSG) und, soweit anwendbar, an der EU-DSGVO.`],
+      ["Was diese Website erfasst", "Wir verwenden keine Cookies, keine Analyse- und keine Tracking-Werkzeuge. Schriftarten und alle Dateien kommen von dieser Website selbst. Ihre Sprachwahl und gegebenenfalls ein Kampagnen-Kürzel aus dem Link (z. B. ?src=…) werden nur in Ihrem eigenen Browser gespeichert."],
+      ["Hosting", `Diese Website wird über ${HOSTING} betrieben. Wie jeder Webhoster kann der Anbieter technisch bedingt IP-Adressen und Anfragedaten protokollieren, um den Dienst bereitzustellen und abzusichern. Auf diese Protokolle haben wir keinen Zugriff.`],
+      ["Kontaktformular", "Ihre Angaben im Formular (Name, Firma, E-Mail, Telefon, Wunsch, Nachricht, Sprache und ein allfälliges Kampagnen-Kürzel) werden über den Dienst FormSubmit (formsubmit.co) an unser E-Mail-Postfach gesendet. Wir verwenden sie nur, um Ihnen zu antworten und ein Angebot zu erstellen, und geben sie nicht weiter. Wir bewahren sie so lange auf, wie es für die Bearbeitung und übliche Geschäftsunterlagen nötig ist."],
+      ["Daten im Ausland", "FormSubmit und der Hosting-Anbieter können Daten ausserhalb der Schweiz bearbeiten (z. B. in den USA). Wenn Sie das Formular nicht nutzen möchten, schreiben Sie uns einfach eine E-Mail. Wenn Sie uns per WhatsApp schreiben, wird Ihre Nachricht von WhatsApp (Meta Platforms) nach deren eigenen Bedingungen bearbeitet."],
+      ["Ihre Rechte", `Sie können jederzeit Auskunft über Ihre Daten verlangen, deren Berichtigung oder Löschung beantragen oder der Bearbeitung widersprechen: ${mail}. Sie können sich auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden.`]] },
+  fr: { back: "← Retour au site", title: "Mentions légales & protection des données", updated: "Mise à jour : 20 novembre 2026",
+    imprint: "Mentions légales", rows: [["Site web", "Pixelbuild (pixelbuild.ch)"], ["Entreprise", "Ghazal Digital (Ghazal — Digital Solutions), entreprise individuelle"], ["Propriétaire", OWNER], ["Adresse", ADDRESS || "Zurich, Suisse"], ["E-mail", mail]],
+    privacy: "Déclaration de protection des données", blocks: [
+      ["Responsable", `Le responsable du traitement des données sur ce site est Ghazal Digital (marque Pixelbuild), propriétaire ${OWNER}, Wohlenschwil (${mail}). Cette déclaration suit la loi suisse sur la protection des données (nLPD) et, si applicable, le RGPD de l'UE.`],
+      ["Ce que ce site collecte", "Nous n'utilisons ni cookies, ni outils d'analyse ou de suivi. Les polices et tous les fichiers proviennent de ce site. Votre choix de langue et, le cas échéant, un code de campagne du lien (p. ex. ?src=…) sont enregistrés uniquement dans votre propre navigateur."],
+      ["Hébergement", `Ce site est hébergé par ${HOSTING}. Comme tout hébergeur, il peut techniquement enregistrer les adresses IP et les données de requête pour fournir et sécuriser le service. Nous n'avons pas accès à ces journaux.`],
+      ["Formulaire de contact", "Les données saisies (nom, entreprise, e-mail, téléphone, demande, message, langue et un éventuel code de campagne) sont envoyées via le service FormSubmit (formsubmit.co) à notre boîte e-mail. Nous les utilisons uniquement pour vous répondre et établir une offre, et ne les transmettons pas. Nous les conservons le temps nécessaire au traitement et aux documents commerciaux usuels."],
+      ["Données à l'étranger", "FormSubmit et l'hébergeur peuvent traiter des données hors de Suisse (p. ex. aux États-Unis). Si vous ne souhaitez pas utiliser le formulaire, écrivez-nous simplement un e-mail. Si vous nous écrivez sur WhatsApp, votre message est traité par WhatsApp (Meta Platforms) selon ses propres conditions."],
+      ["Vos droits", `Vous pouvez à tout moment demander l'accès à vos données, leur rectification ou leur suppression, ou vous opposer à leur traitement : ${mail}. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT).`]] },
+  it: { back: "← Torna al sito", title: "Note legali & protezione dei dati", updated: "Aggiornato: 20 novembre 2026",
+    imprint: "Note legali", rows: [["Sito web", "Pixelbuild (pixelbuild.ch)"], ["Azienda", "Ghazal Digital (Ghazal — Digital Solutions), ditta individuale"], ["Titolare", OWNER], ["Indirizzo", ADDRESS || "Zurigo, Svizzera"], ["E-mail", mail]],
+    privacy: "Dichiarazione sulla protezione dei dati", blocks: [
+      ["Responsabile", `Responsabile del trattamento dei dati su questo sito è Ghazal Digital (marchio Pixelbuild), titolare ${OWNER}, Wohlenschwil (${mail}). Questa dichiarazione segue la legge svizzera sulla protezione dei dati (nLPD) e, se applicabile, il GDPR dell'UE.`],
+      ["Cosa raccoglie questo sito", "Non usiamo cookie né strumenti di analisi o di tracciamento. I caratteri e tutti i file provengono da questo sito. La sua scelta della lingua ed eventualmente un codice di campagna del link (p. es. ?src=…) vengono salvati solo nel suo browser."],
+      ["Hosting", `Questo sito è ospitato da ${HOSTING}. Come ogni hosting, il fornitore può registrare per motivi tecnici indirizzi IP e dati delle richieste per fornire e proteggere il servizio. Non abbiamo accesso a questi registri.`],
+      ["Modulo di contatto", "I dati inseriti (nome, azienda, e-mail, telefono, richiesta, messaggio, lingua ed eventuale codice di campagna) vengono inviati tramite il servizio FormSubmit (formsubmit.co) alla nostra casella e-mail. Li usiamo solo per risponderle e preparare un'offerta, e non li trasmettiamo a terzi. Li conserviamo per il tempo necessario al trattamento e ai normali documenti commerciali."],
+      ["Dati all'estero", "FormSubmit e il fornitore di hosting possono trattare dati fuori dalla Svizzera (p. es. negli Stati Uniti). Se non desidera usare il modulo, ci scriva semplicemente un'e-mail. Se ci scrive su WhatsApp, il suo messaggio viene trattato da WhatsApp (Meta Platforms) secondo le sue condizioni."],
+      ["I suoi diritti", `Può chiedere in qualsiasi momento l'accesso ai suoi dati, la loro rettifica o cancellazione, oppure opporsi al trattamento: ${mail}. Può anche rivolgersi all'Incaricato federale della protezione dei dati e della trasparenza (IFPDT).`]] },
+  en: { back: "← Back to the site", title: "Legal notice & privacy", updated: "Last updated: 20 November 2026",
+    imprint: "Legal notice", rows: [["Website", "Pixelbuild (pixelbuild.ch)"], ["Business", "Ghazal Digital (Ghazal — Digital Solutions), sole proprietorship"], ["Owner", OWNER], ["Address", ADDRESS || "Zurich, Switzerland"], ["Email", mail]],
+    privacy: "Privacy policy", blocks: [
+      ["Who is responsible", `Responsible for data processing on this website is Ghazal Digital (brand Pixelbuild), owned by ${OWNER}, Wohlenschwil (${mail}). This notice follows the Swiss Federal Act on Data Protection (nDSG) and, where it applies, the EU GDPR.`],
+      ["What this website collects", "We use no cookies, no analytics and no tracking tools. Fonts and all files come from this website itself. Your language choice and, if present, a campaign tag from the link (e.g. ?src=…) are stored only in your own browser."],
+      ["Hosting", `This website is hosted by ${HOSTING}. Like any web host, it may technically log IP addresses and request data to deliver and secure the service. We have no access to these logs.`],
+      ["Contact form", "What you enter in the form (name, business, email, phone, request, message, language and any campaign tag) is sent through the FormSubmit service (formsubmit.co) to our email inbox. We use it only to reply to you and prepare an offer, and we don't pass it on. We keep it as long as needed to handle your request and for normal business records."],
+      ["Data abroad", "FormSubmit and the hosting provider may process data outside Switzerland (for example in the USA). If you'd rather not use the form, simply email us. If you message us on WhatsApp, your message is processed by WhatsApp (Meta Platforms) under its own terms."],
+      ["Your rights", `You can ask at any time for access to your data, to have it corrected or deleted, or object to its use: ${mail}. You can also contact the Swiss Federal Data Protection and Information Commissioner (FDPIC).`]] }
+};
+
+const esc = (s) => String(s);
+let lang = "de";
+try { const q = new URLSearchParams(location.search).get("lang"); const s = localStorage.getItem("ch_lang"); lang = L[q] ? q : L[s] ? s : "de"; } catch (e) {}
+function render() {
+  const t = L[lang];
+  document.documentElement.lang = { de: "de-CH", fr: "fr-CH", it: "it-CH", en: "en" }[lang];
+  document.title = t.title + " | Pixelbuild";
+  document.getElementById("back").textContent = t.back;
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("updated").textContent = t.updated;
+  document.getElementById("body").innerHTML = `<h2>${t.imprint}</h2><dl>${t.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    <h2>${t.privacy}</h2>${t.blocks.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join("")}`;
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+}
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("ch_lang", lang); } catch (e) {} render(); }));
+render();
+</script>
+</body>
+</html>

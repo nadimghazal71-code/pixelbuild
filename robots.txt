@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /projekte/
+
+Sitemap: https://pixelbuild.ch/sitemap.xml
