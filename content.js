@@ -12,18 +12,18 @@ const SITE = {
 const TEXT = {
   de: {
     htmlLang: "de-CH",
-    title: "Pixelbuild | Websites für KMU in der Schweiz – ab CHF 599",
-    description: "Moderne Websites für kleine Unternehmen in der Schweiz, Deutsch, Französisch, Italienisch und Englisch inklusive. Ab CHF 599. Den Entwurf Ihrer Startseite sehen Sie gratis, bevor Sie zahlen.",
-    nav: { prices: "Preise", apps: "Apps", process: "Ablauf", faq: "Fragen", cta: "Gratis-Entwurf" },
+    title: "Pixelbuild | Websites, Apps und interne Systeme für KMU",
+    description: "Websites, Apps und interne Systeme für kleine Unternehmen in der Schweiz. Websites ab CHF 599, Deutsch, Französisch, Italienisch und Englisch inklusive. Apps für interne Abläufe ab CHF 2'900. Zuerst sehen Sie einen Entwurf gratis.",
+    nav: { prices: "Websites", apps: "Apps & Systeme", process: "Ablauf", faq: "Fragen", cta: "Gratis-Entwurf" },
     hero: {
-      kicker: "Websites für kleine Unternehmen in der Schweiz",
-      title: "Ihre Website in 7 Tagen. Auf Deutsch, Französisch, Italienisch und Englisch.",
-      text: "Wir erstellen moderne, schnelle Websites für Coiffeure, Cafés, Handwerker, Praxen und Läden. Texte, Rechtsseiten und Deutsch, Französisch, Italienisch und Englisch sind inklusive.",
-      price: "ab <b>CHF 599</b>",
-      offer: "🎁 <b>Sie sehen den Entwurf Ihrer Startseite gratis.</b> Bezahlt wird erst, wenn er Ihnen gefällt.",
+      kicker: "Websites, Apps und interne Systeme für KMU in der Schweiz",
+      title: "Websites, Apps und interne Systeme für Ihr KMU.",
+      text: "Moderne Websites in 7 Tagen, in vier Sprachen. Dazu einfache Apps, die Papier, Excel und WhatsApp-Chaos ersetzen – für Coiffeure, Cafés, Handwerker, Praxen, Garagen und Läden.",
+      price: "<span>Websites ab <b>CHF 599</b></span><span class=\"p2\">Apps ab <b>CHF 2'900</b></span>",
+      offer: "🎁 <b>Sie sehen zuerst einen Entwurf oder Prototyp gratis.</b> Bezahlt wird erst, wenn er Ihnen gefällt.",
       primary: "Gratis-Entwurf anfragen",
       secondary: "Preise ansehen",
-      facts: ["DE · FR · IT · EN inklusive", "Online in 7 Tagen", "Endpreise, keine MWST"]
+      facts: ["Websites online in 7 Tagen", "DE · FR · IT · EN inklusive", "Endpreise, keine MWST"]
     },
     pricing: {
       tag: "Preise",
@@ -49,8 +49,8 @@ const TEXT = {
       ]
     },
     apps: {
-      tag: "Apps",
-      heading: "Apps für Ihren Betrieb",
+      tag: "Apps & Systeme",
+      heading: "Apps und interne Systeme für Ihren Betrieb",
       text: "Schluss mit Papier, Excel und WhatsApp-Chaos. Wir bauen einfache Apps für Ihre internen Abläufe – auf jedem Handy, ohne App Store.",
       price: "ab <b>CHF 2'900</b> · Betreuung ab CHF 99 pro Monat",
       offer: "🎁 <b>Sie sehen einen klickbaren Prototyp gratis</b>, bevor Sie etwas bezahlen.",
@@ -120,18 +120,18 @@ const TEXT = {
 
   fr: {
     htmlLang: "fr-CH",
-    title: "Pixelbuild | Sites web pour PME en Suisse – dès CHF 599",
-    description: "Des sites web modernes pour les petites entreprises en Suisse, dès CHF 599. Le prix comprend les versions en allemand, en français, en italien et en anglais. Découvrez gratuitement une première version de votre page d’accueil avant de payer.",
-    nav: { prices: "Tarifs", apps: "Applications", process: "Déroulement", faq: "Questions", cta: "Maquette gratuite" },
+    title: "Pixelbuild | Sites web, applications et systèmes internes pour PME",
+    description: "Sites web, applications et systèmes internes pour les petites entreprises en Suisse. Sites web dès CHF 599, en allemand, en français, en italien et en anglais. Applications pour vos processus internes dès CHF 2'900. Découvrez d’abord gratuitement une maquette.",
+    nav: { prices: "Sites web", apps: "Applications", process: "Déroulement", faq: "Questions", cta: "Maquette gratuite" },
     hero: {
-      kicker: "Sites web pour les petites entreprises en Suisse",
-      title: "Votre site web en 7 jours. En allemand, en français, en italien et en anglais.",
-      text: "Nous créons des sites modernes et rapides pour les salons de coiffure, les cafés, les artisans, les cabinets et les commerces. Les textes, les pages légales et les versions en allemand, en français, en italien et en anglais sont inclus.",
-      price: "dès <b>CHF 599</b>",
-      offer: "🎁 <b>Découvrez gratuitement la maquette de votre page d’accueil.</b> Vous ne payez que si elle vous plaît.",
+      kicker: "Sites web, applications et systèmes internes pour les PME en Suisse",
+      title: "Des sites web, des applications et des systèmes internes pour votre PME.",
+      text: "Des sites web modernes en 7 jours, en quatre langues. Et des applications simples qui remplacent le papier, les fichiers Excel et les échanges désordonnés sur WhatsApp – pour les salons de coiffure, les cafés, les artisans, les cabinets, les garages et les commerces.",
+      price: "<span>Sites web dès <b>CHF 599</b></span><span class=\"p2\">Applications dès <b>CHF 2'900</b></span>",
+      offer: "🎁 <b>Découvrez d’abord gratuitement une maquette ou un prototype.</b> Vous ne payez que si le résultat vous plaît.",
       primary: "Demander une maquette gratuite",
       secondary: "Voir les tarifs",
-      facts: ["DE · FR · IT · EN inclus", "En ligne en 7 jours", "Prix finaux, sans TVA"]
+      facts: ["Sites web en ligne en 7 jours", "DE · FR · IT · EN inclus", "Prix finaux, sans TVA"]
     },
     pricing: {
       tag: "Tarifs",
@@ -158,7 +158,7 @@ const TEXT = {
     },
     apps: {
       tag: "Applications",
-      heading: "Des applications pour votre entreprise",
+      heading: "Applications et systèmes internes pour votre entreprise",
       text: "Fini le papier, les fichiers Excel et les échanges désordonnés sur WhatsApp. Nous créons des applications simples pour vos processus internes. Elles s’utilisent sur n’importe quel smartphone, sans passer par une boutique d’applications.",
       price: "dès <b>CHF 2'900</b> · maintenance dès CHF 99 par mois",
       offer: "🎁 <b>Testez gratuitement un prototype cliquable</b> avant de payer quoi que ce soit.",
@@ -228,18 +228,18 @@ const TEXT = {
 
   it: {
     htmlLang: "it-CH",
-    title: "Pixelbuild | Siti web per PMI in Svizzera – da CHF 599",
-    description: "Siti web moderni per le piccole imprese in Svizzera, da CHF 599. Il prezzo comprende le versioni in tedesco, francese, italiano e inglese. Prima di pagare, può vedere gratuitamente una bozza della sua pagina iniziale.",
-    nav: { prices: "Prezzi", apps: "App", process: "Come funziona", faq: "Domande", cta: "Bozza gratuita" },
+    title: "Pixelbuild | Siti web, app e sistemi interni per PMI",
+    description: "Siti web, app e sistemi interni per le piccole imprese in Svizzera. Siti web da CHF 599 in tedesco, francese, italiano e inglese. App per i processi interni da CHF 2'900. Prima può vedere gratuitamente una bozza.",
+    nav: { prices: "Siti web", apps: "App", process: "Come funziona", faq: "Domande", cta: "Bozza gratuita" },
     hero: {
-      kicker: "Siti web per piccole imprese in Svizzera",
-      title: "Il suo sito web in 7 giorni. In tedesco, francese, italiano e inglese.",
-      text: "Realizziamo siti web moderni e veloci per parrucchieri, bar, artigiani, studi professionali e negozi. Il prezzo comprende i testi, le pagine legali e le versioni in tedesco, francese, italiano e inglese.",
-      price: "da <b>CHF 599</b>",
-      offer: "🎁 <b>Può vedere gratuitamente una bozza della sua pagina iniziale.</b> Paga solo se le piace.",
+      kicker: "Siti web, app e sistemi interni per PMI in Svizzera",
+      title: "Siti web, app e sistemi interni per la sua PMI.",
+      text: "Siti web moderni in 7 giorni, in quattro lingue. E app semplici che sostituiscono i moduli cartacei, i fogli Excel e la confusione su WhatsApp – per parrucchieri, bar, artigiani, studi professionali, autorimesse e negozi.",
+      price: "<span>Siti web da <b>CHF 599</b></span><span class=\"p2\">App da <b>CHF 2'900</b></span>",
+      offer: "🎁 <b>Prima può vedere gratuitamente una bozza o un prototipo.</b> Paga solo se il risultato le piace.",
       primary: "Richieda una bozza gratuita",
       secondary: "Consulti i prezzi",
-      facts: ["Lingue incluse · DE · FR · IT · EN", "Online in 7 giorni", "Prezzi finali, senza IVA"]
+      facts: ["Siti web online in 7 giorni", "Lingue incluse · DE · FR · IT · EN", "Prezzi finali, senza IVA"]
     },
     pricing: {
       tag: "Prezzi",
@@ -266,7 +266,7 @@ const TEXT = {
     },
     apps: {
       tag: "App",
-      heading: "App per la sua azienda",
+      heading: "App e sistemi interni per la sua azienda",
       text: "Basta con i moduli cartacei, i fogli Excel e la confusione su WhatsApp. Realizziamo app semplici per i suoi processi interni. Può usarle su qualsiasi smartphone senza passare da uno store.",
       price: "da <b>CHF 2'900</b> · assistenza da CHF 99 al mese",
       offer: "🎁 <b>Può provare gratuitamente un prototipo cliccabile</b> prima di pagare.",
@@ -336,18 +336,18 @@ const TEXT = {
 
   en: {
     htmlLang: "en",
-    title: "Pixelbuild | Websites for small businesses in Switzerland – from CHF 599",
-    description: "Modern websites for small businesses in Switzerland, with German, French, Italian and English included. From CHF 599. See the draft of your homepage for free before you pay.",
-    nav: { prices: "Prices", apps: "Apps", process: "How it works", faq: "FAQ", cta: "Free draft" },
+    title: "Pixelbuild | Websites, apps and internal systems for small businesses",
+    description: "Websites, apps and internal systems for small businesses in Switzerland. Websites from CHF 599 with German, French, Italian and English included. Apps for internal processes from CHF 2'900. See a draft for free first.",
+    nav: { prices: "Websites", apps: "Apps", process: "How it works", faq: "FAQ", cta: "Free draft" },
     hero: {
-      kicker: "Websites for small businesses in Switzerland",
-      title: "Your website in 7 days. In German, French, Italian and English.",
-      text: "We build modern, fast websites for hairdressers, cafés, tradespeople, practices and shops. Texts, legal pages and German, French, Italian and English are all included.",
-      price: "from <b>CHF 599</b>",
-      offer: "🎁 <b>You see the draft of your homepage for free.</b> You only pay if you like it.",
+      kicker: "Websites, apps and internal systems for small businesses in Switzerland",
+      title: "Websites, apps and internal systems for your business.",
+      text: "Modern websites in 7 days, in four languages. And simple apps that replace paper, Excel and WhatsApp chaos – for hairdressers, cafés, tradespeople, practices, garages and shops.",
+      price: "<span>Websites from <b>CHF 599</b></span><span class=\"p2\">Apps from <b>CHF 2'900</b></span>",
+      offer: "🎁 <b>See a draft or prototype for free first.</b> You only pay if you like it.",
       primary: "Ask for a free draft",
       secondary: "See prices",
-      facts: ["DE · FR · IT · EN included", "Online in 7 days", "Final prices, no VAT"]
+      facts: ["Websites online in 7 days", "DE · FR · IT · EN included", "Final prices, no VAT"]
     },
     pricing: {
       tag: "Prices",

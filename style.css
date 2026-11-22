@@ -159,3 +159,6 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(99,102,241,.
   .sticky-wa { width: 46px; min-height: 46px; padding: 0; border-radius: 50%; }
   .foot { padding-bottom: 96px; }
 }
+.hero-price span { display: block; }
+.hero-price .p2 { margin-top: 4px; font-size: 18px; }
+.hero-price .p2 b { font-size: 24px; }
