@@ -3,7 +3,7 @@
   "name": "pixelbuild",
   "compatibility_date": "2026-11-01",
   "account_id": "41e8f716b77482521cf549a8426fdbd1",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
   "workers_dev": false,
   "routes": [
     { "pattern": "pixelbuild.ch", "custom_domain": true },
