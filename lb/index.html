@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- pixelbuild.ch/lb: the Lebanese page. Opens in English; script.js switches
+     to Arabizi (ar-Latn) when the visitor picks it. Text: lb/content.js.
+     Not indexed by search engines and not linked from the Swiss page; visitors
+     arrive through ads, WhatsApp and social links. Paths are absolute (/home.css)
+     because the shared files live at the site root. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Pixelbuild | Apps, websites &amp; systems for your business</title>
+<meta name="description" content="Custom websites, apps and business systems for shops and small businesses in Lebanon. See your first prototype for free.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pixelbuild.ch/lb/">
+<meta name="theme-color" content="#090b18">
+
+<!-- Link previews on WhatsApp, LinkedIn, Instagram and X -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixelbuild">
+<meta property="og:url" content="https://pixelbuild.ch/lb/">
+<meta property="og:title" content="Pixelbuild — Apps, websites &amp; systems for your business">
+<meta property="og:description" content="Custom websites, apps and business systems for shops and small businesses in Lebanon. See your first prototype for free.">
+<meta property="og:image" content="https://pixelbuild.ch/assets/og-image-lb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixelbuild — Apps, websites &amp; systems for your business">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+<!--
+  Content Security Policy. Everything is served from this origin; the only
+  outbound connection is the enquiry forms' relay (FormSubmit).
+-->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  base-uri 'none';
+  object-src 'none';
+  script-src 'self';
+  style-src 'self';
+  font-src 'self';
+  img-src 'self' data:;
+  connect-src 'self' https://formsubmit.co;
+  form-action 'self' https://formsubmit.co;
+  upgrade-insecure-requests;
+">
+
+<link rel="stylesheet" href="/assets/fonts/poppins.css?v=14">
+<!-- The ?v= token is a cache buster: bump it on every page whenever a shared file changes. -->
+<link rel="stylesheet" href="/home.css?v=14">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="logo" dir="ltr"><img src="/assets/logo.svg" alt="Pixelbuild" width="128" height="30"></a>
+    <nav class="nav-links" id="navLinks"></nav>
+    <div class="nav-actions">
+      <label class="language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        <span id="languageCode">EN</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <select id="langToggle" aria-label="Change language" dir="ltr"></select>
+      </label>
+      <a href="https://wa.me/9613998193" class="btn talk" id="talk">Let's talk</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="tag" id="locationTag">Software studio in Lebanon</p>
+        <h1 id="heroTitle">Software built for <span>your business.</span></h1>
+        <p class="hero-text" id="heroText">We build websites, apps and custom systems that help small businesses manage orders, track stock and automate daily work.</p>
+        <div class="hero-actions">
+          <a class="btn btn-whatsapp btn-wa-main" id="heroCallBtn" href="https://wa.me/9613998193">WhatsApp</a>
+          <button type="button" class="btn btn-outline" id="heroWizardBtn" data-wizard aria-haspopup="dialog" hidden></button>
+        </div>
+        <div class="offer"><p id="heroOffer">We show you a first prototype for free, then we talk about payment. You know the exact price before you commit to anything.</p></div>
+      </div>
+      <div class="showcase" id="showcase" hidden>
+        <div class="board">
+          <div class="board-head">
+            <strong id="boardTitle"></strong>
+            <span id="demoLabel"></span>
+          </div>
+          <div class="board-body">
+            <div class="revenue">
+              <div><span id="metric"></span><div class="amount" aria-live="polite" dir="ltr"><b id="total"></b><span id="gain"></span></div></div>
+              <div class="period" id="period" role="group" dir="ltr"></div>
+            </div>
+            <div id="trend" dir="ltr"></div>
+            <div class="stats" id="stats"></div>
+          </div>
+        </div>
+        <div class="notification order" id="order"></div>
+        <div class="notification paid" id="paid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos" class="section demos" aria-labelledby="demosHeading">
+    <h2 class="sr-only" id="demosHeading">Live demos</h2>
+    <a class="demo-card demo-sera" href="/sera/" id="seraLink" aria-labelledby="seraAction">
+      <img src="/sera/assets/img/raouche.webp" width="1672" height="941" loading="lazy" alt="">
+      <div class="demo-body">
+        <span class="tag" id="seraTag"></span>
+        <h3 id="seraHeading"></h3>
+        <p id="seraText"></p>
+        <span class="btn btn-primary" id="seraAction">SERA</span>
+      </div>
+    </a>
+    <a class="demo-card" href="/demo/" id="freshLink" aria-labelledby="freshAction">
+      <img src="/demo/van.webp" width="1320" height="440" loading="lazy" alt="">
+      <div class="demo-body">
+        <span class="tag" id="freshTag"></span>
+        <h3 id="freshHeading"></h3>
+        <p id="freshText"></p>
+        <span class="btn btn-primary" id="freshAction">FreshFold</span>
+      </div>
+    </a>
+  </section>
+
+  <section id="services" class="section">
+    <div class="section-head">
+      <span class="tag" id="servicesTag"></span>
+      <h2 id="servicesHeading"></h2>
+    </div>
+    <div class="paths-grid" id="servicesGrid"></div>
+  </section>
+
+  <section id="talabiyye" class="section">
+    <div class="product-wrap">
+      <div class="product-body">
+        <span class="tag" id="productTag"></span>
+        <h2 id="productHeading"></h2>
+        <p class="about-text" id="productText"></p>
+      </div>
+      <div class="product-side">
+        <ul class="product-points" id="productPoints"></ul>
+        <a class="btn btn-product" id="productBtn"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="section-head">
+      <span class="tag" id="processTag"></span>
+      <h2 id="processHeading"></h2>
+    </div>
+    <ol class="steps" id="processSteps"></ol>
+  </section>
+
+  <section id="why" class="section">
+    <div class="section-head">
+      <span class="tag" id="whyTag"></span>
+      <h2 id="whyHeading"></h2>
+    </div>
+    <div class="why-grid" id="whyGrid"></div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="about-wrap">
+      <div class="about-body">
+        <span class="tag" id="aboutTag"></span>
+        <h2 id="aboutHeading"></h2>
+        <p class="about-text" id="aboutText"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact-section" tabindex="-1">
+    <div class="section-head">
+      <span class="tag" id="contactTag"></span>
+      <h2 id="contactHeading"></h2>
+      <p class="section-intro" id="contactText"></p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-forms">
+        <div class="guide-banner">
+          <p id="guideBannerText"></p>
+          <button type="button" class="btn btn-outline" id="guideBannerBtn" data-wizard></button>
+        </div>
+        <div class="form-tabs" id="formTabs" role="tablist"></div>
+        <div id="formsWrap"></div>
+      </div>
+      <aside class="contact-info">
+        <p class="contact-quick-title" id="contactQuickTitle"></p>
+        <p class="contact-quick-text" id="contactQuickText"></p>
+        <a class="btn call-btn btn-wa-main" id="contactCallBtn" href="#contact"></a>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<!-- Floating WhatsApp button (Lebanon only) -->
+<a class="wa-float" id="waFloat" href="https://wa.me/9613998193" aria-label="WhatsApp"></a>
+
+<!-- Guided picker; its contents are rendered by wizard.js -->
+<dialog class="wizard" id="wizard" aria-labelledby="wizardTitle">
+  <div class="wizard-inner" id="wizardInner"></div>
+</dialog>
+
+<footer class="footer">
+  <p id="footerCopy"></p>
+  <p class="footer-links">
+    <a href="/lb/legal.html" id="footerLegal"></a>
+  </p>
+</footer>
+
+<script src="/lb/content.js?v=14"></script>
+<script src="/dashboard.js?v=14"></script>
+<script src="/script.js?v=14"></script>
+<script src="/wizard.js?v=14"></script>
+</body>
+</html>

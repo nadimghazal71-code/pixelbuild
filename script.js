@@ -103,6 +103,19 @@ function renderNav() {
   $("navLinks").innerHTML = t().nav.map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
   $("navToggle").setAttribute("aria-label", h.menu);
   $("talk").innerHTML = h.talk + icon("up");
+  // Lebanon: WhatsApp is the main call to action, so "Let's talk" and the
+  // floating button open a WhatsApp chat instead of scrolling to the forms.
+  if (BRAND.waFirst) {
+    for (const el of [$("talk"), $("waFloat")]) {
+      if (!el) continue;
+      el.href = t().call.href;
+      el.target = "_blank";
+      el.rel = "noopener";
+      el.setAttribute("aria-label", t().call.label);
+    }
+    $("talk").innerHTML = icon("whatsapp") + h.talk;
+    if ($("waFloat")) $("waFloat").innerHTML = icon("whatsapp");
+  }
   setMenu(false);
 }
 
