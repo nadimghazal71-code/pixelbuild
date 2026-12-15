@@ -1,16 +1,25 @@
 /*
-  Reads CONTENT / BRAND / PAGE from content.js and renders the active language
-  (English, Arabic or Arabizi) into the empty placeholders in index.html. renderAll()
-  runs on load and again whenever the language is switched.
+  Renders the page from content.js. Shared by both market pages:
+    /     Switzerland: content.js     (DE default, FR, IT, EN; CHF)
+    /lb/  Lebanon:     lb/content.js  (English default, Arabizi; USD)
+  Each page loads only its own content file, so the Swiss page never contains
+  any Lebanese text or price, and the other way round.
 
-  Also wires up the mobile nav, the two enquiry forms (tabbed, with #fix and
-  #build links that open the right one), and the interactive dashboard.
+  Reads BRAND / CONTENT / PAGE from content.js and fills the empty placeholders
+  in index.html. A section is only rendered if the page has it: prices, apps and
+  FAQ exist on the Swiss page, the Talabiyye product on the Lebanese one.
+  renderAll() runs on load and again whenever the language is switched.
+
+  Also wires up the mobile nav, the tabbed enquiry forms (#build / #fix links
+  open the right one) and the interactive dashboard (dashboard.js).
+
+  Based on the Ghazal Digital homepage script (ghazaldigital.com, Dec 2026).
 */
 
-const LANG_KEY = "lang";
+const LANG_KEY = BRAND.langKey;
 
-// ?lang=ar (or en / lb) links straight to a language; otherwise a visitor's last
-// choice, else the first language in content.js (English).
+// ?lang=fr links straight to a language; otherwise a visitor's last choice,
+// else the first language in content.js.
 function initialLang() {
   const fromUrl = new URLSearchParams(location.search).get("lang");
   if (Object.hasOwn(CONTENT, fromUrl)) return fromUrl;
@@ -18,6 +27,12 @@ function initialLang() {
     const stored = localStorage.getItem(LANG_KEY);
     if (Object.hasOwn(CONTENT, stored)) return stored;
   } catch (e) {}
+  // Switzerland: follow the browser's language if we have it (DE otherwise)
+  if (BRAND.browserLang) {
+    const nav = (navigator.languages || [navigator.language || ""]).map(l => String(l).slice(0, 2).toLowerCase());
+    const hit = nav.find(l => Object.hasOwn(CONTENT, l));
+    if (hit) return hit;
+  }
   return Object.keys(CONTENT)[0];
 }
 
@@ -51,15 +66,16 @@ function renderMeta() {
   const m = t().meta;
   document.title = m.title;
   document.querySelector('meta[name="description"]').content = m.description;
-
-  // "lb" is our own key for Arabizi; htmlLang is the real language tag (ar-Latn)
   document.documentElement.lang = t().htmlLang;
-  // Arabic reads right-to-left; the layout mirrors through [dir="rtl"] in home.css
   document.documentElement.dir = t().dir || "ltr";
-  const btn = $("langToggle");
-  btn.value = lang;
+  const select = $("langToggle");
+  if (!select.options.length) {
+    select.innerHTML = Object.entries(CONTENT)
+      .map(([code, c]) => `<option value="${code}" lang="${c.htmlLang}">${c.langName}</option>`).join("");
+  }
+  select.value = lang;
   $("languageCode").textContent = t().langLabel;
-  btn.setAttribute("aria-label", t().langSwitch.aria);
+  select.setAttribute("aria-label", t().langSwitch.aria);
 }
 
 function setMenu(open) {
@@ -68,23 +84,23 @@ function setMenu(open) {
   if (open) $("navLinks").querySelector("a").focus();
 }
 
-// Both demos support Arabic and English. Keep Arabizi visitors in Latin script.
+// The demos speak DE / FR / IT / EN / Arabic. ?m= tells them which page to lead back to.
 function renderDemos() {
-  const demoLang = lang === "ar" ? "ar" : "en";
+  if (!$("demos")) return;
+  const demoLang = BRAND.demoLang(lang);
   $("demosHeading").textContent = t().demos;
   for (const [id, copy, route] of [["sera", t().sera, "sera"], ["fresh", t().freshfold, "demo"]]) {
     $(id + "Tag").textContent = copy.tag;
     $(id + "Heading").textContent = copy.heading;
     $(id + "Text").textContent = copy.text;
     $(id + "Action").textContent = copy.action;
-    $(id + "Link").href = "/" + route + "/?lang=" + demoLang;
+    $(id + "Link").href = "/" + route + "/?lang=" + demoLang + "&m=" + BRAND.market;
   }
 }
 
 function renderNav() {
   const h = t().hero;
-  $("navLinks").innerHTML = [["#demos", t().demos], ...t().nav.slice(0,-1), ["#about", h.about], t().nav.at(-1)]
-    .map(([href,label]) => `<a href="${href}">${label}</a>`).join("");
+  $("navLinks").innerHTML = t().nav.map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
   $("navToggle").setAttribute("aria-label", h.menu);
   $("talk").innerHTML = h.talk + icon("up");
   setMenu(false);
@@ -95,6 +111,7 @@ function renderHero() {
   $("locationTag").textContent = h.location;
   $("heroTitle").innerHTML = h.title + " <span>" + h.accent + "</span>";
   $("heroText").textContent = h.text;
+  if ($("heroPrices")) $("heroPrices").innerHTML = h.prices || "";
   $("heroOffer").innerHTML = icon("gift") + "<span>" + h.offer + "</span>";
   $("heroWizardBtn").hidden = false;
   $("heroWizardBtn").innerHTML = h.start + icon("arrow");
@@ -110,11 +127,64 @@ function renderServices() {
   $("servicesHeading").textContent = c.heading;
   $("servicesGrid").innerHTML = c.paths.map(p => `
     <button class="path-card" type="button" data-wizard="${p.id}" aria-haspopup="dialog">
-      <span class="path-icon">${icon(p.id)}</span>${icon("up")}
+      <span class="path-icon">${icon(p.icon || p.id)}</span>${icon("up")}
       <strong>${p.title}</strong>
       <span class="path-lead">${p.lead}</span>
+      ${p.price ? `<span class="path-price">${p.price}</span>` : ""}
     </button>
   `).join("");
+}
+
+// Switzerland: website plans, then care after launch
+function renderPricing() {
+  if (!$("plans")) return;
+  const p = t().pricing;
+  $("pricingTag").textContent = p.tag;
+  $("pricingHeading").textContent = p.heading;
+  $("plans").innerHTML = p.plans.map(pl => `
+    <article class="plan${pl.popular ? " popular" : ""}">
+      ${pl.popular ? `<span class="badge">${p.popular}</span>` : ""}
+      <h3>${pl.name}</h3>
+      <p class="desc">${pl.desc}</p>
+      <p class="price"><small>${pl.exact ? "&nbsp;" : p.from}</small><span>${BRAND.currency}</span> ${pl.price}</p>
+      <ul class="checks">${pl.items.map(i => `<li>${icon("check")}<span>${i}</span></li>`).join("")}</ul>
+      ${pl.small ? `<p class="small">${pl.small}</p>` : ""}
+      <a class="btn ${pl.popular ? "btn-primary" : "btn-ghost"} block" href="#build" data-pick="${pl.pick}">${pl.cta}</a>
+    </article>`).join("");
+  $("pricingNote").textContent = p.note;
+
+  const c = t().care;
+  $("careTag").textContent = c.tag;
+  $("careHeading").textContent = c.heading;
+  $("careText").textContent = c.text;
+  $("carePlans").innerHTML = c.plans.map((pl, i) => `
+    <article class="care-card${i === 1 ? " plus" : ""}">
+      <h3>${pl.name}</h3>
+      <p class="price"><span>${BRAND.currency}</span> ${pl.price} <small>${c.perMonth}</small></p>
+      <ul class="checks">${pl.items.map(x => `<li>${icon("check")}<span>${x}</span></li>`).join("")}</ul>
+    </article>`).join("") + `
+    <article class="care-card self">
+      <h3>${c.self.title}</h3>
+      <p>${c.self.text}</p>
+    </article>`;
+}
+
+// Switzerland: apps and internal systems we have built
+function renderApps() {
+  if (!$("appsList")) return;
+  const a = t().apps;
+  $("appsTag").textContent = a.tag;
+  $("appsHeading").textContent = a.heading;
+  $("appsText").textContent = a.text;
+  $("appsList").innerHTML = a.items.map(it => `
+    <article class="app-card">
+      <span class="path-icon">${icon(it.icon)}</span>
+      <h3>${it.title}</h3>
+      <p>${it.text}</p>
+    </article>`).join("");
+  $("appsPrice").innerHTML = a.price;
+  $("appsOffer").innerHTML = icon("gift") + "<span>" + a.offer + "</span>";
+  $("appsBtn").innerHTML = a.cta + icon("arrow");
 }
 
 function renderProcess() {
@@ -134,16 +204,18 @@ function renderWhy() {
   const c = t().why;
   $("whyTag").textContent = c.tag;
   $("whyHeading").textContent = c.heading;
-  $("whyGrid").innerHTML = c.items.map((w,i) => `
+  $("whyGrid").innerHTML = c.items.map((w, i) => `
     <div class="why-card">
-      <div class="why-icon">${icon(["fix","whatsapp","money","people"][i])}</div>
+      <div class="why-icon">${icon(w.icon || ["fix","whatsapp","money","people"][i])}</div>
       <h3>${w.title}</h3>
       <p>${w.text}</p>
     </div>
   `).join("");
 }
 
+// Lebanon: our own product, Talabiyye (still served at ghazaldigital.com/talabiyye)
 function renderProduct() {
+  if (!$("productBtn")) return;
   const c = t().product;
   $("productTag").textContent = c.tag;
   $("productHeading").textContent = c.heading;
@@ -151,7 +223,9 @@ function renderProduct() {
   $("productPoints").innerHTML = c.points.map(p => `<li>${p}</li>`).join("");
   const btn = $("productBtn");
   btn.textContent = c.cta;
-  btn.href = BRAND.talabiyye + "/?" + (lang === "en" ? "lang=en&" : "lang=lb&") + "src=" + encodeURIComponent(SRC ? "gd-" + SRC : "gd-site").slice(0, 40);
+  btn.target = "_blank";
+  btn.rel = "noopener";
+  btn.href = BRAND.talabiyye + "/?" + (lang === "en" ? "lang=en&" : "lang=lb&") + "src=" + encodeURIComponent((SRC ? "pb-" + SRC : "pb-lb").slice(0, 40));
 }
 
 function renderAbout() {
@@ -161,6 +235,16 @@ function renderAbout() {
   $("aboutText").textContent = c.text;
 }
 
+// Switzerland: common questions
+function renderFaq() {
+  if (!$("faqList")) return;
+  const f = t().faq;
+  $("faqTag").textContent = f.tag;
+  $("faqHeading").textContent = f.heading;
+  $("faqList").innerHTML = f.items.map(([q, a]) =>
+    `<details><summary>${q}<span class="plus" aria-hidden="true"></span></summary><p>${a}</p></details>`).join("");
+}
+
 function fieldHtml(formId, f) {
   const id = `${formId}-${f.name}`;
   const req = f.required ? " required" : "";
@@ -168,9 +252,10 @@ function fieldHtml(formId, f) {
   let control;
   if (f.type === "select") {
     // Keep required selects invalid until a real choice is made.
+    // `values` (optional) gives each option a fixed value, e.g. the plan a price card preselects.
     control = `<select id="${id}" name="${f.name}"${req}>
       <option value=""${f.required ? " disabled" : ""} selected>—</option>
-      ${f.options.map(o => `<option>${o}</option>`).join("")}
+      ${f.options.map((o, i) => `<option${f.values ? ` value="${f.values[i]}"` : ""}>${o}</option>`).join("")}
     </select>`;
   } else if (f.type === "textarea") {
     control = `<textarea id="${id}" name="${f.name}" rows="5"${req}></textarea>`;
@@ -214,6 +299,7 @@ function renderContact() {
   $("contactQuickTitle").textContent = c.quick.title;
   $("contactQuickText").textContent = c.quick.text;
   setCallButton($("contactCallBtn"));
+  if ($("contactPrivacy")) $("contactPrivacy").innerHTML = c.privacy || "";
 
   const saved = snapshotForms();
   const tabs = $("formTabs");
@@ -260,6 +346,7 @@ function renderFooter() {
   const f = t().footer;
   $("footerCopy").textContent = f.copy.replace("{year}", new Date().getFullYear());
   $("footerLegal").textContent = f.legal;
+  $("footerLegal").href = BRAND.legal + "?lang=" + lang;
 }
 
 function renderAll() {
@@ -268,10 +355,13 @@ function renderAll() {
   renderHero();
   renderDemos();
   renderServices();
+  renderPricing();
+  renderApps();
   renderProduct();
   renderProcess();
   renderWhy();
   renderAbout();
+  renderFaq();
   renderContact();
   renderFooter();
 }
@@ -305,9 +395,9 @@ $("formTabs").addEventListener("keydown", e => {
   selectForm(next, true);
 });
 
-// #fix and #build links (hero buttons, service cards, outreach links) open the
-// matching form and scroll to it. Handled on click rather than hashchange so a
-// second click on the same link still works.
+// #fix and #build links (hero buttons, price cards, outreach links) open the
+// matching form and scroll to it. A price card also preselects its plan.
+// Handled on click rather than hashchange so a second click on the same link still works.
 function openFormFromHash(hash) {
   const id = hash.replace("#", "");
   if (!FORM_IDS.includes(id)) return false;
@@ -321,6 +411,8 @@ document.addEventListener("click", e => {
   if (a && openFormFromHash(a.getAttribute("href"))) {
     e.preventDefault();
     history.replaceState(null, "", a.getAttribute("href"));
+    const need = a.dataset.pick && document.querySelector(`#form-${activeForm} [name="need"]`);
+    if (need) need.value = a.dataset.pick;
   }
 });
 if (location.hash) openFormFromHash(location.hash);
@@ -346,6 +438,9 @@ $("formsWrap").addEventListener("submit", async e => {
   if (submitBtn.disabled) return;
   const data = { form: f.tab, region: PAGE.region, source: PAGE.source || "direct", language: lang };
   new FormData(form).forEach((value, key) => { if (key !== "_honey") data[key] = value; });
+  // Selects with fixed values (the plan) are sent as the option's text
+  form.querySelectorAll("select").forEach(sel => { if (sel.value) data[sel.name] = sel.selectedOptions[0].textContent; });
+  if (data.email) data._replyto = data.email;
   Object.assign(data, { _subject: f.subject, _template: "table", _captcha: "false" });
 
   const label = submitBtn.textContent;
@@ -367,7 +462,7 @@ $("formsWrap").addEventListener("submit", async e => {
     note.classList.add("is-success");
     form.reset();
   } catch (error) {
-    note.textContent = c.error;
+    note.innerHTML = c.error;
     note.classList.add("is-error");
   } finally {
     submitBtn.disabled = false;
@@ -385,5 +480,5 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
       arrivals.unobserve(entry.target);
     }
   });
-  document.querySelectorAll(".path-card,.step,.why-card,.product-wrap,.about-wrap").forEach(el => arrivals.observe(el));
+  document.querySelectorAll(".path-card,.step,.why-card,.product-wrap,.about-wrap,.plan,.care-card,.app-card,.demo-card").forEach(el => arrivals.observe(el));
 }

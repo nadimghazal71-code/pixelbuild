@@ -1,254 +1,264 @@
-<!doctype html>
-<html lang="de-CH">
+<!DOCTYPE html>
+<!-- pixelbuild.ch: the Swiss page. Opens in German (or the browser's language
+     if it is FR, IT or EN); script.js renders the text from content.js.
+     The Lebanese page lives at /lb/ and is deliberately not linked from here. -->
+<html lang="de-CH" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
 <title>Pixelbuild | Websites, Apps und interne Systeme für KMU</title>
-<meta name="description" content="Websites, Apps und interne Systeme für kleine Unternehmen in der Schweiz. Websites ab CHF 599, DE/FR/IT/EN inklusive. Apps für interne Abläufe ab CHF 2'900. Zuerst sehen Sie einen Entwurf gratis.">
-<meta name="theme-color" content="#0b0c19">
+<meta name="description" content="Websites, Apps und interne Systeme für kleine Unternehmen in der Schweiz. Websites ab CHF 599, Deutsch, Französisch, Italienisch und Englisch inklusive. Apps für interne Abläufe ab CHF 2'900. Zuerst sehen Sie einen Entwurf gratis.">
 <link rel="canonical" href="https://pixelbuild.ch/">
+<meta name="theme-color" content="#090b18">
+
+<!-- Link previews on WhatsApp, LinkedIn, Instagram and X -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pixelbuild">
+<meta property="og:locale" content="de_CH">
 <meta property="og:url" content="https://pixelbuild.ch/">
 <meta property="og:title" content="Pixelbuild – Websites, Apps und interne Systeme für KMU">
 <meta property="og:description" content="Websites ab CHF 599 in 4 Sprachen, Apps für interne Abläufe ab CHF 2'900. Zuerst sehen Sie einen Entwurf gratis.">
 <meta property="og:image" content="https://pixelbuild.ch/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixelbuild – Websites, Apps und interne Systeme für KMU">
 <meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/fonts/poppins.css?v=13">
-<!-- Homepage only. legal.html and /projekte still use style.css. Bump ?v= when either changes. -->
-<link rel="stylesheet" href="home.css?v=13">
+
+<!--
+  Content Security Policy. Everything is served from this origin; the only
+  outbound connection is the enquiry forms' relay (FormSubmit).
+-->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  base-uri 'none';
+  object-src 'none';
+  script-src 'self';
+  style-src 'self';
+  font-src 'self';
+  img-src 'self' data:;
+  connect-src 'self' https://formsubmit.co;
+  form-action 'self' https://formsubmit.co;
+  upgrade-insecure-requests;
+">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Pixelbuild",
+  "url": "https://pixelbuild.ch/",
+  "logo": "https://pixelbuild.ch/assets/logo.svg",
+  "email": "info@pixelbuild.ch",
+  "description": "Websites, apps and internal systems for small businesses in Switzerland.",
+  "areaServed": "CH",
+  "address": { "@type": "PostalAddress", "addressLocality": "Wohlenschwil", "addressRegion": "AG", "addressCountry": "CH" },
+  "priceRange": "CHF 599 – CHF 5'900",
+  "knowsLanguage": ["de", "fr", "it", "en"]
+}
+</script>
+
+<link rel="stylesheet" href="assets/fonts/poppins.css?v=14">
+<!-- The ?v= token is a cache buster: bump it on every page whenever a shared file changes. -->
+<link rel="stylesheet" href="home.css?v=14">
 </head>
 <body>
 
-<!-- Icons, used as <svg class="icon"><use href="#i-…"/></svg> -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4.2C6 4.8 7 8 12 8zm0 0s1.5-4.5 4-3.8C18 4.8 17 8 12 8z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
-  <symbol id="i-app" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3M9.5 8h5M9.5 11.5h5M9.5 15h3"/></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
-  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-3.5L6 7.5A2 2 0 0 1 7.9 6h8.2A2 2 0 0 1 18 7.5l2 5V16a1 1 0 0 1-1 1h-1.5M4 16a1 1 0 0 0 1 1h1.5M9.5 17h5M4 12.5h16"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></symbol>
-  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M9 3.5 4 6l1.5 4.5L8 9.5V20h8V9.5l2.5 1L20 6l-5-2.5a3 3 0 0 1-6 0z"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H8z"/><path d="M9 9h6M9 12h4"/></symbol>
-  <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5s.5 4 5 7M11 5s-1 5-6 8M13 21l4-10 4 10M14.5 17.5h5"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
-  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></symbol>
-  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.6c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></symbol>
-</svg>
-
 <header class="navbar">
   <div class="nav-inner">
-    <a class="logo" href="#top" aria-label="Pixelbuild">
-      <img src="assets/pb-mark.svg" alt="" width="28" height="28">
-      <span>pixel<b>build</b></span>
-    </a>
-    <nav class="nav-links" id="navLinks" aria-label="Menu">
-      <a href="#prices" data-t="nav.prices"></a>
-      <a href="#apps" data-t="nav.apps"></a>
-      <a href="#process" data-t="nav.process"></a>
-      <a href="#faq" data-t="nav.faq"></a>
-      <a href="#contact" class="nav-menu-cta" data-t="nav.cta"></a>
-    </nav>
+    <a href="#top" class="logo" dir="ltr"><img src="assets/logo.svg" alt="Pixelbuild" width="128" height="30"></a>
+    <nav class="nav-links" id="navLinks"></nav>
     <div class="nav-actions">
       <label class="language">
-        <svg class="icon"><use href="#i-globe"/></svg>
-        <span id="langCode">DE</span>
-        <svg class="icon chev"><use href="#i-down"/></svg>
-        <select id="langSelect" aria-label="Sprache / Langue / Lingua / Language">
-          <option value="de" lang="de">Deutsch</option>
-          <option value="fr" lang="fr">Français</option>
-          <option value="it" lang="it">Italiano</option>
-          <option value="en" lang="en">English</option>
-        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        <span id="languageCode">DE</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <select id="langToggle" aria-label="Sprache wählen" dir="ltr"></select>
       </label>
-      <a class="btn talk" href="#contact"><span data-t="nav.cta"></span><svg class="icon"><use href="#i-up"/></svg></a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      <a href="#contact" class="btn talk" id="talk">Gratis-Entwurf ↗</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+
+  <section id="top" class="hero">
     <div class="hero-inner">
       <div class="hero-content">
-        <p class="tag" data-t="hero.kicker"></p>
-        <h1 id="heroTitle"></h1>
-        <p class="hero-text" data-t="hero.text"></p>
+        <p class="tag" id="locationTag">Websites, Apps und interne Systeme für KMU in der Schweiz</p>
+        <h1 id="heroTitle">Websites, Apps und interne Systeme für <span>Ihr KMU.</span></h1>
+        <p class="hero-text" id="heroText">Moderne Websites in 7 Tagen, in vier Sprachen. Dazu einfache Apps, die Papier, Excel und WhatsApp-Chaos ersetzen.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact"><span data-t="hero.primary"></span><svg class="icon i-arrow"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost wa-link" target="_blank" rel="noopener"><svg class="icon wa"><use href="#i-wa"/></svg>WhatsApp</a>
+          <button type="button" class="btn btn-primary" id="heroWizardBtn" data-wizard aria-haspopup="dialog" hidden></button>
+          <a class="btn btn-whatsapp" id="heroCallBtn" href="https://wa.me/41767948518">WhatsApp</a>
         </div>
-        <p class="hero-prices" data-h="hero.price"></p>
-        <p class="offer"><svg class="icon"><use href="#i-gift"/></svg><span id="heroOffer"></span></p>
+        <p class="hero-prices" id="heroPrices"></p>
+        <div class="offer"><p id="heroOffer">Sie sehen zuerst einen Entwurf oder Prototyp gratis. Bezahlt wird erst, wenn er Ihnen gefällt.</p></div>
       </div>
-
-      <!-- Interactive sample: a website that switches language, and an internal app -->
-      <div class="showcase" id="showcase">
+      <div class="showcase" id="showcase" hidden>
         <div class="board">
           <div class="board-head">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="url" id="mockUrl">cafe-linde.ch</span>
-            <div class="seg" role="group" id="viewSwitch">
-              <button type="button" data-view="site" aria-pressed="true" data-t="show.website"></button>
-              <button type="button" data-view="app" aria-pressed="false" data-t="show.app"></button>
-            </div>
+            <strong id="boardTitle"></strong>
+            <span id="demoLabel"></span>
           </div>
           <div class="board-body">
-            <div class="view view-site" id="viewSite">
-              <div class="m-top">
-                <strong class="m-logo">Café Linde</strong>
-                <span class="m-nav" id="mNav"></span>
-                <span class="m-langs" role="group" aria-label="Café Linde" id="mLangs"></span>
-              </div>
-              <div class="m-hero">
-                <div class="m-copy">
-                  <b class="m-title" id="mTitle"></b>
-                  <span class="m-sub" id="mSub"></span>
-                  <span class="m-cta" id="mCta"></span>
-                </div>
-                <div class="m-photo" aria-hidden="true"><i></i></div>
-              </div>
-              <div class="m-cards" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="revenue">
+              <div><span id="metric"></span><div class="amount" aria-live="polite" dir="ltr"><b id="total"></b><span id="gain"></span></div></div>
+              <div class="period" id="period" role="group" dir="ltr"></div>
             </div>
-            <div class="view view-app" id="viewApp" hidden>
-              <div class="a-head"><strong data-t="show.appTitle"></strong><span class="pill" data-t="show.label"></span></div>
-              <div class="a-stats">
-                <div><span data-t="show.today"></span><b>6</b></div>
-                <div><span data-t="show.week"></span><b>23</b></div>
-                <div class="a-bars" aria-hidden="true"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:70%"></i><i style="--h:100%"></i><i style="--h:30%"></i></div>
-              </div>
-              <ul class="a-rows" id="appRows"></ul>
-            </div>
+            <div id="trend" dir="ltr"></div>
+            <div class="stats" id="stats"></div>
           </div>
         </div>
-        <div class="notification n-req"><i><svg class="icon"><use href="#i-chat"/></svg></i><div><strong data-t="show.request"></strong><small data-t="show.requestSub"></small></div></div>
-        <div class="notification n-paid"><i><svg class="icon"><use href="#i-check"/></svg></i><div><strong data-t="show.paid"></strong><small data-t="show.paidSub"></small></div><bdi>CHF 85.–</bdi></div>
+        <div class="notification order" id="order"></div>
+        <div class="notification paid" id="paid"></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="services">
+  <section id="demos" class="section demos" aria-labelledby="demosHeading">
+    <h2 class="sr-only" id="demosHeading">Live-Demos</h2>
+    <a class="demo-card demo-sera" href="/sera/" id="seraLink" aria-labelledby="seraAction">
+      <img src="sera/assets/img/raouche.webp" width="1672" height="941" loading="lazy" alt="">
+      <div class="demo-body">
+        <span class="tag" id="seraTag"></span>
+        <h3 id="seraHeading"></h3>
+        <p id="seraText"></p>
+        <span class="btn btn-primary" id="seraAction">SERA</span>
+      </div>
+    </a>
+    <a class="demo-card" href="/demo/" id="freshLink" aria-labelledby="freshAction">
+      <img src="demo/van.webp" width="1320" height="440" loading="lazy" alt="">
+      <div class="demo-body">
+        <span class="tag" id="freshTag"></span>
+        <h3 id="freshHeading"></h3>
+        <p id="freshText"></p>
+        <span class="btn btn-primary" id="freshAction">FreshFold</span>
+      </div>
+    </a>
+  </section>
+
+  <section id="services" class="section">
     <div class="section-head">
-      <p class="tag" data-t="services.tag"></p>
-      <h2 data-t="services.heading"></h2>
+      <span class="tag" id="servicesTag"></span>
+      <h2 id="servicesHeading"></h2>
     </div>
     <div class="paths-grid" id="servicesGrid"></div>
   </section>
 
-  <section class="section" id="prices">
+  <section id="prices" class="section">
     <div class="section-head">
-      <p class="tag" data-t="pricing.tag"></p>
-      <h2 data-t="pricing.heading"></h2>
+      <span class="tag" id="pricingTag"></span>
+      <h2 id="pricingHeading"></h2>
     </div>
     <div class="plans" id="plans"></div>
-    <p class="note" data-t="pricing.note"></p>
-  </section>
-
-  <section class="section" id="apps">
-    <div class="apps-wrap">
-      <div class="section-head">
-        <p class="tag" data-t="apps.tag"></p>
-        <h2 data-t="apps.heading"></h2>
-        <p class="section-intro" data-t="apps.text"></p>
-      </div>
-      <div class="apps" id="appsList"></div>
-      <div class="apps-foot">
-        <div>
-          <p class="apps-price" data-h="apps.price"></p>
-          <p class="offer"><svg class="icon"><use href="#i-gift"/></svg><span id="appsOffer"></span></p>
-        </div>
-        <a class="btn btn-primary" href="#contact" data-pick="app"><span data-t="apps.cta"></span><svg class="icon i-arrow"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="care">
-    <div class="section-head">
-      <p class="tag" data-t="care.tag"></p>
-      <h2 data-t="care.heading"></h2>
-      <p class="section-intro" data-t="care.text"></p>
+    <p class="note" id="pricingNote"></p>
+    <div class="care-head">
+      <span class="tag" id="careTag"></span>
+      <h3 id="careHeading"></h3>
+      <p id="careText"></p>
     </div>
     <div class="care" id="carePlans"></div>
   </section>
 
-  <section class="section" id="process">
-    <div class="section-head">
-      <p class="tag" data-t="process.tag"></p>
-      <h2 data-t="process.heading"></h2>
+  <section id="apps" class="section">
+    <div class="apps-wrap">
+      <div class="section-head">
+        <span class="tag" id="appsTag"></span>
+        <h2 id="appsHeading"></h2>
+        <p class="section-intro" id="appsText"></p>
+      </div>
+      <div class="apps" id="appsList"></div>
+      <div class="apps-foot">
+        <div>
+          <p class="apps-price" id="appsPrice"></p>
+          <p class="apps-offer" id="appsOffer"></p>
+        </div>
+        <button type="button" class="btn btn-primary" id="appsBtn" data-wizard="app" aria-haspopup="dialog"></button>
+      </div>
     </div>
-    <ol class="steps" id="steps"></ol>
   </section>
 
-  <section class="section" id="included-sec">
-    <div class="included">
-      <h2 data-t="included.heading"></h2>
-      <ul class="included-grid" id="included"></ul>
+  <section id="process" class="section">
+    <div class="section-head">
+      <span class="tag" id="processTag"></span>
+      <h2 id="processHeading"></h2>
+    </div>
+    <ol class="steps" id="processSteps"></ol>
+  </section>
+
+  <section id="why" class="section">
+    <div class="section-head">
+      <span class="tag" id="whyTag"></span>
+      <h2 id="whyHeading"></h2>
+    </div>
+    <div class="why-grid" id="whyGrid"></div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="about-wrap">
+      <div class="about-body">
+        <span class="tag" id="aboutTag"></span>
+        <h2 id="aboutHeading"></h2>
+        <p class="about-text" id="aboutText"></p>
+      </div>
     </div>
   </section>
 
-  <section class="section faq" id="faq">
+  <section id="faq" class="section faq">
     <div class="section-head">
-      <p class="tag" data-t="faq.tag"></p>
-      <h2 data-t="faq.heading"></h2>
+      <span class="tag" id="faqTag"></span>
+      <h2 id="faqHeading"></h2>
     </div>
     <div class="faq-list" id="faqList"></div>
   </section>
 
-  <section class="section" id="contact" tabindex="-1">
-    <div class="contact">
-      <div class="contact-side">
-        <p class="tag" data-t="contact.tag"></p>
-        <h2 data-t="contact.heading"></h2>
-        <p class="section-intro" data-t="contact.text"></p>
-        <p class="offer"><svg class="icon"><use href="#i-gift"/></svg><span id="contactOffer"></span></p>
-        <div class="wa-card">
-          <p data-t="contact.wa"></p>
-          <a class="btn btn-wa wa-link" target="_blank" rel="noopener"><svg class="icon wa"><use href="#i-wa"/></svg><span data-t="contact.waBtn"></span></a>
+  <section id="contact" class="section contact-section" tabindex="-1">
+    <div class="section-head">
+      <span class="tag" id="contactTag"></span>
+      <h2 id="contactHeading"></h2>
+      <p class="section-intro" id="contactText"></p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-forms">
+        <div class="guide-banner">
+          <p id="guideBannerText"></p>
+          <button type="button" class="btn btn-outline" id="guideBannerBtn" data-wizard></button>
         </div>
+        <div class="form-tabs" id="formTabs" role="tablist"></div>
+        <div id="formsWrap"></div>
+        <p class="privacy" id="contactPrivacy"></p>
       </div>
-      <form id="form" class="form" novalidate>
-        <div class="form-grid">
-          <label class="field half"><span data-t="contact.name"></span><input name="name" autocomplete="name" required maxlength="80"></label>
-          <label class="field half"><span data-t="contact.business"></span><input name="business" autocomplete="organization" maxlength="100"></label>
-          <label class="field half"><span data-t="contact.email"></span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
-          <label class="field half"><span data-t="contact.phone"></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-          <label class="field"><span data-t="contact.need"></span><select name="need" id="need"></select></label>
-          <label class="field"><span data-t="contact.message"></span><textarea name="message" rows="4" maxlength="1500" id="message"></textarea></label>
-        </div>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true">
-        <button class="btn btn-primary block" type="submit" data-t="contact.send"></button>
-        <p class="form-note" id="formNote" role="status"></p>
-        <p class="privacy" data-h="contact.privacy"></p>
-      </form>
+      <aside class="contact-info">
+        <p class="contact-quick-title" id="contactQuickTitle"></p>
+        <p class="contact-quick-text" id="contactQuickText"></p>
+        <a class="btn call-btn" id="contactCallBtn" href="#contact"></a>
+      </aside>
     </div>
   </section>
+
 </main>
 
+<!-- Guided picker; its contents are rendered by wizard.js -->
+<dialog class="wizard" id="wizard" aria-labelledby="wizardTitle">
+  <div class="wizard-inner" id="wizardInner"></div>
+</dialog>
+
 <footer class="footer">
-  <a class="logo" href="#top" aria-label="Pixelbuild"><img src="assets/pb-mark.svg" alt="" width="22" height="22"><span>pixel<b>build</b></span></a>
-  <p>© <span id="year"></span> Pixelbuild · <span data-t="footer.place"></span> · <a href="legal.html" data-t="footer.legal"></a></p>
+  <p id="footerCopy"></p>
+  <p class="footer-links">
+    <a href="legal.html" id="footerLegal"></a>
+  </p>
 </footer>
 
-<div class="sticky-cta" id="stickyCta" aria-hidden="true">
-  <a class="btn btn-primary" href="#contact" data-t="nav.cta" tabindex="-1"></a>
-  <a class="btn btn-wa sticky-wa wa-link" target="_blank" rel="noopener" aria-label="WhatsApp" tabindex="-1"><svg class="icon wa"><use href="#i-wa"/></svg></a>
-</div>
-
-<script src="content.js?v=13"></script>
-<script src="site.js?v=13"></script>
+<script src="content.js?v=14"></script>
+<script src="dashboard.js?v=14"></script>
+<script src="script.js?v=14"></script>
+<script src="wizard.js?v=14"></script>
 </body>
 </html>

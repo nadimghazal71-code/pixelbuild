@@ -5,8 +5,10 @@
     1. category  — one of six big tiles (tapping one moves on)
     2. details   — the options for that category, several allowed
     3. timing    — when it's needed (optional)
-    4. contact   — a summary, name + WhatsApp number, then send through the
-                   form relay, or open WhatsApp with the request typed out
+    4. contact   — a summary, name + WhatsApp number (or, where content.js
+                   gives contact.email, name + email with an optional phone),
+                   then send through the form relay, or open WhatsApp with the
+                   request typed out
 
   All wording comes from t().wizard in content.js, so the dialog follows the
   site's language. Choices are stored as ids and indexes rather than text, so
@@ -20,7 +22,7 @@
   const dlg = $("wizard");
   const inner = $("wizardInner");
   const STEPS = ["category", "details", "timing", "contact"];
-  const fresh = () => ({ step: 0, category: null, details: new Set(), timeline: null, name: "", phone: "", note: "", done: false });
+  const fresh = () => ({ step: 0, category: null, details: new Set(), timeline: null, name: "", email: "", phone: "", note: "", done: false });
   let s = fresh();
   let sending = false;
 
@@ -79,6 +81,8 @@
             <div class="wizard-fields">
               <label class="sr-only" for="wzName">${c.contact.name}</label>
               <input id="wzName" name="name" type="text" autocomplete="name" placeholder="${c.contact.name}" value="${esc(s.name)}">
+              ${c.contact.email ? `<label class="sr-only" for="wzEmail">${c.contact.email}</label>
+              <input id="wzEmail" name="email" type="email" autocomplete="email" placeholder="${c.contact.email}" value="${esc(s.email)}">` : ""}
               <label class="sr-only" for="wzPhone">${c.contact.phone}</label>
               <input id="wzPhone" name="phone" type="tel" autocomplete="tel" placeholder="${c.contact.phone}" value="${esc(s.phone)}">
             </div>
@@ -201,7 +205,7 @@
 
   // Keep typed contact details in state, and the WhatsApp link up to date
   inner.addEventListener("input", e => {
-    if (!["name", "phone", "note"].includes(e.target.name)) return;
+    if (!["name", "email", "phone", "note"].includes(e.target.name)) return;
     s[e.target.name] = e.target.value;
     const wa = $("wzWhatsapp");
     if (wa) wa.href = whatsappHref();
@@ -215,10 +219,13 @@
     const note = $("wzNoteOut");
     if (form.querySelector('[name="_honey"]').value) return;
 
-    if (!s.name.trim() || !s.phone.trim()) {
+    // Switzerland asks for an email address, Lebanon for a WhatsApp number
+    const second = c.contact.email ? "email" : "phone";
+    const emailOk = !c.contact.email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email.trim());
+    if (!s.name.trim() || !s[second].trim() || !emailOk) {
       note.textContent = c.required;
       note.className = "form-note is-error";
-      (!s.name.trim() ? $("wzName") : $("wzPhone")).focus();
+      (!s.name.trim() ? $("wzName") : second === "email" ? $("wzEmail") : $("wzPhone")).focus();
       return;
     }
 
@@ -230,6 +237,7 @@
       language: lang,
       name: s.name.trim(),
       phone: s.phone.trim(),
+      ...(s.email.trim() ? { email: s.email.trim(), _replyto: s.email.trim() } : {}),
       category: k.title,
       details: [...s.details].sort().map(i => k.details[i]).join(", "),
       timeline: s.timeline !== null ? c.timeline[s.timeline] : "",

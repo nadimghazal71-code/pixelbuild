@@ -1,4 +1,5 @@
 // Illustrative shop data. All three ranges end on the same Sunday.
+// Amounts are shown in the market's currency through BRAND.money (content.js).
 const samples = [
   {days:7, gain:18.6, orders:168, customers:124, values:[840,1560,1120,2280,1710,2310,3020]},
   {days:30, gain:12.4, orders:542, customers:396, values:[2450,4280,3650,5870,5420,6580,5200,7240]},
@@ -21,7 +22,13 @@ const icons = {
   people: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4q6 4 0 8m2 3q4 1 4 6"/>',
   check: '<path stroke-width="2.5" d="m5 12 5 5L20 7"/>',
   chart: '<path stroke-width="3" d="M5 19v-6m7 6V5m7 14V9"/>',
-  money: '<circle cx="12" cy="12" r="10"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v2m0 8v2"/>'
+  money: '<circle cx="12" cy="12" r="10"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v2m0 8v2"/>',
+  // Pixelbuild (Switzerland): shop category, languages and the three app examples
+  shop: '<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+  lang: '<path d="M4 5h9M8.5 3v2M6 5s.5 4 5 7M11 5s-1 5-6 8M13 21l4-10 4 10M14.5 17.5h5"/>',
+  car: '<path d="M4 16v-3.5L6 7.5A2 2 0 0 1 7.9 6h8.2A2 2 0 0 1 18 7.5l2 5V16a1 1 0 0 1-1 1h-1.5M4 16a1 1 0 0 0 1 1h1.5M9.5 17h5M4 12.5h16"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/>',
+  shirt: '<path d="M9 3.5 4 6l1.5 4.5L8 9.5V20h8V9.5l2.5 1L20 6l-5-2.5a3 3 0 0 1-6 0z"/>',
+  box: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>'
 };
 function icon(id) {
   return `<svg class="icon i-${id}" viewBox="0 0 24 24" aria-hidden="true">${icons[id]}</svg>`;
@@ -35,9 +42,9 @@ function renderDashboard() {
   $("metric").textContent = d.metric;
   $("period").setAttribute("aria-label", d.range);
   $("period").innerHTML = samples.map((s,i) =>
-    `<button type="button" data-period="${i}">${s.days}${lang === "ar" ? "ي" : "D"}</button>`
+    `<button type="button" data-period="${i}">${s.days}${d.unit || "D"}</button>`
   ).join("");
-  $("order").innerHTML = `<i>${icon("bag")}</i><div><strong>${d.order}</strong><small><bdi>#1048</bdi> · ${d.city}</small></div><bdi>+$85</bdi>`;
+  $("order").innerHTML = `<i>${icon("bag")}</i><div><strong>${d.order}</strong><small><bdi>#1048</bdi> · ${d.city}</small></div><bdi>+${BRAND.money(85)}</bdi>`;
   $("paid").innerHTML = `<i>${icon("check")}</i><div><strong>${d.paid}</strong><small>${d.now}</small></div>`;
   updateChart();
 }
@@ -45,11 +52,11 @@ function renderDashboard() {
 function updateChart() {
   const d = t().hero.demo;
   const s = samples[sampleIndex];
-  const money = n => "$" + n.toLocaleString("en-US");
+  const money = BRAND.money;
   $("total").textContent = money(s.values.reduce((a,b) => a+b));
   $("gain").innerHTML = icon("up") + s.gain + "%";
   $("stats").innerHTML = [["bag",d.sales,s.orders],["people",d.people,s.customers]].map(([key,label,n]) =>
-    `<div><i>${icon(key)}</i><span>${label}<b>${n.toLocaleString("en-US")}</b></span></div>`
+    `<div><i>${icon(key)}</i><span>${label}<b>${n.toLocaleString(BRAND.locale)}</b></span></div>`
   ).join("");
   [...$("period").children].forEach((btn,i) => btn.setAttribute("aria-pressed", i === sampleIndex));
 
