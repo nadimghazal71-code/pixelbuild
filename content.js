@@ -115,6 +115,16 @@ const TEXT = {
       wa: "Lieber per WhatsApp?", waBtn: "WhatsApp schreiben", waMsg: "Grüezi! Ich interessiere mich für eine Website.",
       subject: "Anfrage Schweiz"
     },
+    services: {
+      tag: "Leistungen",
+      heading: "Was wir für Ihr KMU bauen",
+      items: [
+        { title: "Websites", text: "Moderne Websites in vier Sprachen – online in 7 Tagen.", price: "ab CHF 599", href: "#prices" },
+        { title: "Apps & interne Systeme", text: "Einfache Apps, die Papier, Excel und WhatsApp-Chaos ersetzen.", price: "ab CHF 2'900", href: "#apps" },
+        { title: "Onlineshops", text: "Ihr Shop auf Shopify, mit TWINT und Karten – fertig eingerichtet.", price: "ab CHF 1'290", href: "#prices" }
+      ]
+    },
+    show: { label: "Beispiel", website: "Website", app: "App", request: "Neue Anfrage", requestSub: "über Ihre Website", paid: "Zahlung erhalten", paidSub: "TWINT · gerade eben", appTitle: "Probefahrten", today: "Heute", week: "Diese Woche", signed: "Unterschrieben", open: "Offen" },
     footer: { legal: "Impressum & Datenschutz", place: "Wohlenschwil AG" }
   },
 
@@ -223,6 +233,16 @@ const TEXT = {
       wa: "Plutôt par WhatsApp ?", waBtn: "Écrire sur WhatsApp", waMsg: "Bonjour ! Votre offre de création de site web m’intéresse.",
       subject: "Demande pour la Suisse"
     },
+    services: {
+      tag: "Prestations",
+      heading: "Ce que nous créons pour votre PME",
+      items: [
+        { title: "Sites web", text: "Des sites web modernes en quatre langues, en ligne en 7 jours.", price: "dès CHF 599", href: "#prices" },
+        { title: "Applications et systèmes internes", text: "Des applications simples qui remplacent le papier, les fichiers Excel et le désordre sur WhatsApp.", price: "dès CHF 2'900", href: "#apps" },
+        { title: "Boutiques en ligne", text: "Votre boutique Shopify avec TWINT et cartes, prête à vendre.", price: "dès CHF 1'290", href: "#prices" }
+      ]
+    },
+    show: { label: "Exemple", website: "Site web", app: "Application", request: "Nouvelle demande", requestSub: "via votre site web", paid: "Paiement reçu", paidSub: "TWINT · à l’instant", appTitle: "Essais de véhicules", today: "Aujourd’hui", week: "Cette semaine", signed: "Signé", open: "En attente" },
     footer: { legal: "Mentions légales et protection des données", place: "Wohlenschwil (AG)" }
   },
 
@@ -331,6 +351,16 @@ const TEXT = {
       wa: "Preferisce WhatsApp?", waBtn: "Ci scriva su WhatsApp", waMsg: "Buongiorno! Mi interessa un sito web.",
       subject: "Richiesta per la Svizzera"
     },
+    services: {
+      tag: "Servizi",
+      heading: "Cosa realizziamo per la sua PMI",
+      items: [
+        { title: "Siti web", text: "Siti web moderni in quattro lingue, online in 7 giorni.", price: "da CHF 599", href: "#prices" },
+        { title: "App e sistemi interni", text: "App semplici che sostituiscono carta, Excel e il caos su WhatsApp.", price: "da CHF 2'900", href: "#apps" },
+        { title: "Negozi online", text: "Il suo negozio Shopify con TWINT e carte, pronto per la vendita.", price: "da CHF 1'290", href: "#prices" }
+      ]
+    },
+    show: { label: "Esempio", website: "Sito web", app: "App", request: "Nuova richiesta", requestSub: "dal suo sito web", paid: "Pagamento ricevuto", paidSub: "TWINT · proprio ora", appTitle: "Prove su strada", today: "Oggi", week: "Questa settimana", signed: "Firmato", open: "In attesa" },
     footer: { legal: "Note legali e protezione dei dati", place: "Wohlenschwil (AG)" }
   },
 
@@ -439,6 +469,16 @@ const TEXT = {
       wa: "Prefer WhatsApp?", waBtn: "Message us on WhatsApp", waMsg: "Hi! I am interested in a website.",
       subject: "Enquiry Switzerland"
     },
+    services: {
+      tag: "Services",
+      heading: "What we build for your business",
+      items: [
+        { title: "Websites", text: "Modern websites in four languages, online in 7 days.", price: "from CHF 599", href: "#prices" },
+        { title: "Apps & internal systems", text: "Simple apps that replace paper, Excel and WhatsApp chaos.", price: "from CHF 2,900", href: "#apps" },
+        { title: "Online shops", text: "Your Shopify shop with TWINT and cards, ready to sell.", price: "from CHF 1,290", href: "#prices" }
+      ]
+    },
+    show: { label: "Example", website: "Website", app: "App", request: "New enquiry", requestSub: "via your website", paid: "Payment received", paidSub: "TWINT · just now", appTitle: "Test drives", today: "Today", week: "This week", signed: "Signed", open: "Pending" },
     footer: { legal: "Legal notice & privacy", place: "Wohlenschwil AG" }
   }
 };

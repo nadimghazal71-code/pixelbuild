@@ -4,7 +4,7 @@ rem brand\ and preview\ are kept out of the website on purpose.
 cd /d "%~dp0"
 if exist deploy rmdir /s /q deploy
 mkdir deploy\public
-for %%f in (index.html legal.html content.js site.js style.css robots.txt sitemap.xml _headers) do copy /y %%f deploy\public\ >nul
+for %%f in (index.html legal.html content.js site.js style.css home.css robots.txt sitemap.xml _headers) do copy /y %%f deploy\public\ >nul
 xcopy /e /i /q assets deploy\public\assets >nul
 xcopy /e /i /q projekte deploy\public\projekte >nul
 copy /y wrangler.jsonc deploy\ >nul
