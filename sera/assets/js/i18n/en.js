@@ -1,7 +1,7 @@
 const data = {
   locale: 'en-GB', dir: 'ltr', name: 'English',
-  skip: 'Skip to the booking', language: 'Language', studio: 'Interactive demo by Ghazal Digital', credits: 'Credits',
-  title: 'SERA · Dinner above Beirut · Interactive demo by Ghazal Digital',
+  skip: 'Skip to the booking', language: 'Language', studio: 'Interactive demo by Pixelbuild', credits: 'Credits',
+  title: 'SERA · Dinner above Beirut · Interactive demo by Pixelbuild',
   h1: 'Dinner above Beirut.', sub: 'A rooftop supper club on the Mediterranean.',
   sunLabel: 'The sun: drag it, or use the arrow keys, to choose your seating', hint: 'Drag the sun to choose your seating.',
   barTitle: 'Reserve a table', date: 'Date', seating: 'Seating', chooseTable: 'Choose a table', exploreMenu: 'Explore the menu',
@@ -67,7 +67,7 @@ const data = {
   save: 'Save invitation', saving: 'Preparing…', saveFallback: 'If your browser does not download it, press and hold (or right-click) the invitation to save the image.',
   cancel: 'Cancel and free the table', cancelled: 'Reservation cancelled. The table is free again.', another: 'Plan another evening',
   inv: { expected: 'You are expected', sample: 'Sample invitation · No real reservation', ref: 'Ref.', place: 'Rooftop · Raouché · Beirut' },
-  ctaTitle: 'Want this for your business?', ctaBody: 'SERA is fictional. Ghazal Digital designs and builds booking experiences like this one for real restaurants, hotels and venues.', ctaLink: 'Talk to Ghazal Digital',
+  ctaTitle: 'Want this for your business?', ctaBody: 'SERA is fictional. Pixelbuild designs and builds booking experiences like this one for real restaurants, hotels and venues.', ctaLink: 'Talk to Pixelbuild',
   footNote: 'SERA is a fictional supper club. Reservations on this page are simulated and stay in your browser.',
   savedReservation: 'Your saved reservation',
   timeNow: 'Selected time',

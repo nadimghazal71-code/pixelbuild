@@ -15,11 +15,12 @@ applyStatic();
 const langSels = [...document.querySelectorAll('.mm-lang__select')];
 langSels.forEach((sel) => { sel.value = lang(); sel.addEventListener('change', () => setLang(sel.value)); });
 onLang(() => { applyStatic(); langSels.forEach((sel) => (sel.value = lang())); updateStudioLinks(); });
+// Opened from pixelbuild.ch (?m=ch) or pixelbuild.ch/lb (?m=lb): studio links lead back to that page.
+const market=(()=>{try{const q=new URLSearchParams(location.search).get('m');if(q==='lb'||q==='ch')sessionStorage.setItem('pb_market',q);return sessionStorage.getItem('pb_market')||'ch'}catch{return 'ch'}})();
+const home=(l,hash='')=>market==='lb'?'/lb/'+hash:'/?lang='+(['de','fr','it','en'].includes(l)?l:'de')+hash;
 function updateStudioLinks() {
-  // the studio site speaks English and Arabic
-  const l = lang() === 'ar' ? 'ar' : 'en';
-  document.querySelectorAll('.mm-cta-link').forEach((a) => (a.href = `https://ghazaldigital.com/?lang=${l}#contact`));
-  document.querySelectorAll('a[href^="https://ghazaldigital.com/"]:not(.mm-cta-link)').forEach((a) => (a.href = `https://ghazaldigital.com/?lang=${l}`));
+  document.querySelectorAll('.mm-cta-link').forEach((a) => (a.href = home(lang(), '#contact')));
+  document.querySelectorAll('a[data-i18n="studio"]').forEach((a) => (a.href = home(lang())));
 }
 updateStudioLinks();
 

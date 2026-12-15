@@ -1,7 +1,7 @@
 const data = {
   locale: 'it-IT', dir: 'ltr', name: 'Italiano',
-  skip: 'Vai alla prenotazione', language: 'Lingua', studio: 'Demo interattiva di Ghazal Digital', credits: 'Crediti',
-  title: 'SERA · Cena sopra Beirut · Demo interattiva di Ghazal Digital',
+  skip: 'Vai alla prenotazione', language: 'Lingua', studio: 'Demo interattiva di Pixelbuild', credits: 'Crediti',
+  title: 'SERA · Cena sopra Beirut · Demo interattiva di Pixelbuild',
   h1: 'Cena sopra Beirut.', sub: 'Un supper club su una terrazza affacciata sul Mediterraneo.',
   sunLabel: 'Il sole: trascinalo, o usa le frecce, per scegliere il tuo turno', hint: 'Trascina il sole per scegliere il tuo turno.',
   barTitle: 'Prenota un tavolo', date: 'Data', seating: 'Turno', chooseTable: 'Scegli un tavolo', exploreMenu: 'Scopri il menu',
@@ -67,7 +67,7 @@ const data = {
   save: 'Salva l’invito', saving: 'Preparazione…', saveFallback: 'Se il download non parte, tieni premuto (o clic destro) sull’invito per salvare l’immagine.',
   cancel: 'Annulla e libera il tavolo', cancelled: 'Prenotazione annullata. Il tavolo è di nuovo libero.', another: 'Prepara un’altra serata',
   inv: { expected: 'Ti aspettiamo', sample: 'Invito di esempio · Nessuna prenotazione reale', ref: 'Rif.', place: 'In terrazza · Raouché · Beirut' },
-  ctaTitle: 'Vuoi qualcosa di simile per la tua attività?', ctaBody: 'SERA è immaginario. Ghazal Digital progetta e realizza esperienze di prenotazione come questa per veri ristoranti, hotel e locali.', ctaLink: 'Parla con Ghazal Digital',
+  ctaTitle: 'Vuoi qualcosa di simile per la tua attività?', ctaBody: 'SERA è immaginario. Pixelbuild progetta e realizza esperienze di prenotazione come questa per veri ristoranti, hotel e locali.', ctaLink: 'Parla con Pixelbuild',
   footNote: 'SERA è un supper club immaginario. Le prenotazioni su questa pagina sono simulate e restano nel tuo browser.',
   savedReservation: 'La tua prenotazione salvata', timeNow: 'Orario scelto',
 };

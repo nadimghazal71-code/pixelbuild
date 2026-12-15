@@ -1,8 +1,8 @@
 const N = (n) => Number(n).toLocaleString('ar-LB');
 const data = {
   locale: 'ar-LB', dir: 'rtl', name: 'Arabic',
-  skip: 'انتقل إلى الحجز', language: 'اللغة', studio: 'عرض تفاعلي من Ghazal Digital', credits: 'المصادر',
-  title: 'سيرا · عشاء فوق بيروت · عرض تفاعلي من Ghazal Digital',
+  skip: 'انتقل إلى الحجز', language: 'اللغة', studio: 'عرض تفاعلي من Pixelbuild', credits: 'المصادر',
+  title: 'سيرا · عشاء فوق بيروت · عرض تفاعلي من Pixelbuild',
   h1: 'عشاء فوق بيروت.', sub: 'نادي عشاء على سطحٍ يطلّ على البحر المتوسط.',
   sunLabel: 'الشمس: اسحبها أو استخدم مفاتيح الأسهم لتختار موعد جلستك', hint: 'اسحب الشمس لتختار موعد جلستك.',
   barTitle: 'احجز طاولة', date: 'التاريخ', seating: 'الجلسة', chooseTable: 'اختر طاولة', exploreMenu: 'اكتشف قائمة الطعام',
@@ -68,7 +68,7 @@ const data = {
   save: 'احفظ الدعوة', saving: 'جارٍ التحضير…', saveFallback: 'إن لم يبدأ التنزيل، اضغط مطوّلاً على الدعوة (أو انقر بالزر الأيمن) لحفظ الصورة.',
   cancel: 'ألغِ الحجز وحرّر الطاولة', cancelled: 'أُلغي الحجز. الطاولة متاحة من جديد.', another: 'خطّط لأمسية أخرى',
   inv: { expected: 'بانتظاركم', sample: 'دعوة نموذجية · ليس حجزاً حقيقياً', ref: 'المرجع', place: 'على السطح · الروشة · بيروت' },
-  ctaTitle: 'تريد هذا لعملك؟', ctaBody: 'سيرا مطعمٌ متخيَّل. تصمّم Ghazal Digital وتبني تجارب حجز كهذه لمطاعم وفنادق وأماكن حقيقية.', ctaLink: 'تحدّث إلى Ghazal Digital',
+  ctaTitle: 'تريد هذا لعملك؟', ctaBody: 'سيرا مطعمٌ متخيَّل. تصمّم Pixelbuild وتبني تجارب حجز كهذه لمطاعم وفنادق وأماكن حقيقية.', ctaLink: 'تحدّث إلى Pixelbuild',
   footNote: 'سيرا نادي عشاء متخيَّل. الحجوزات في هذه الصفحة محاكاة وتبقى في متصفحك.',
   savedReservation: 'حجزك المحفوظ', timeNow: 'الوقت المختار',
 };

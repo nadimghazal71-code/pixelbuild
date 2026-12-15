@@ -1,7 +1,7 @@
 const data = {
   locale: 'de-DE', dir: 'ltr', name: 'Deutsch',
-  skip: 'Direkt zur Reservierung', language: 'Sprache', studio: 'Interaktive Demo von Ghazal Digital', credits: 'Nachweise',
-  title: 'SERA · Dinner über Beirut · Interaktive Demo von Ghazal Digital',
+  skip: 'Direkt zur Reservierung', language: 'Sprache', studio: 'Interaktive Demo von Pixelbuild', credits: 'Nachweise',
+  title: 'SERA · Dinner über Beirut · Interaktive Demo von Pixelbuild',
   h1: 'Dinner über Beirut.', sub: 'Ein Supper Club auf einem Dach am Mittelmeer.',
   sunLabel: 'Die Sonne: ziehen oder mit den Pfeiltasten bewegen, um Ihre Sitzung zu wählen', hint: 'Ziehen Sie die Sonne, um Ihre Sitzung zu wählen.',
   barTitle: 'Tisch reservieren', date: 'Datum', seating: 'Sitzung', chooseTable: 'Tisch wählen', exploreMenu: 'Zum Menü',
@@ -67,7 +67,7 @@ const data = {
   save: 'Einladung speichern', saving: 'Wird vorbereitet…', saveFallback: 'Startet kein Download, halten Sie die Einladung gedrückt (oder Rechtsklick), um das Bild zu sichern.',
   cancel: 'Stornieren und Tisch freigeben', cancelled: 'Reservierung storniert. Der Tisch ist wieder frei.', another: 'Einen weiteren Abend planen',
   inv: { expected: 'Wir erwarten Sie', sample: 'Muster-Einladung · Keine echte Reservierung', ref: 'Ref.', place: 'Dachterrasse · Raouché · Beirut' },
-  ctaTitle: 'So etwas für Ihr Unternehmen?', ctaBody: 'SERA ist erfunden. Ghazal Digital gestaltet und entwickelt Buchungserlebnisse wie dieses für echte Restaurants, Hotels und Locations.', ctaLink: 'Mit Ghazal Digital sprechen',
+  ctaTitle: 'So etwas für Ihr Unternehmen?', ctaBody: 'SERA ist erfunden. Pixelbuild gestaltet und entwickelt Buchungserlebnisse wie dieses für echte Restaurants, Hotels und Locations.', ctaLink: 'Mit Pixelbuild sprechen',
   footNote: 'SERA ist ein fiktiver Supper Club. Reservierungen auf dieser Seite sind simuliert und bleiben in Ihrem Browser.',
   savedReservation: 'Ihre gespeicherte Reservierung', timeNow: 'Gewählte Zeit',
 };

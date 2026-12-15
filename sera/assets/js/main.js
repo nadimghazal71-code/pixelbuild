@@ -3,6 +3,9 @@ import {createStore} from './booking/state.js';
 import {STEPS,clampSlot} from './sun/seatings.js';
 import {mountPage} from './ui/page.js';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+// Opened from pixelbuild.ch (?m=ch) or pixelbuild.ch/lb (?m=lb): studio links lead back to that page.
+const market=(()=>{try{const q=new URLSearchParams(location.search).get('m');if(q==='lb'||q==='ch')sessionStorage.setItem('pb_market',q);return sessionStorage.getItem('pb_market')||'ch'}catch{return 'ch'}})();
+const home=(l,hash='')=>market==='lb'?'/lb/'+hash:'/?lang='+(['de','fr','it','en'].includes(l)?l:'de')+hash;
 const root=$('.view'), orb=$('.orb'), moon=$('.moon'), rail=$('.rail'), beam=$('.beam'), phase=$('#phase'), clock=$('#hour'), bubble=$('.bubble'), sheen=$('.flare'),day=$('.day'),dark=$('.dark'),stars=$('.stars'), guide=$('.guide'), track=$('.track'), pointer=$('.progress');
 const motion=matchMedia('(prefers-reduced-motion: reduce)'), phone=matchMedia('(max-aspect-ratio:1/1)');
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=t=>{let x=clamp(t);return x*x*(3-2*x)};
@@ -14,7 +17,7 @@ const times=$('.times'), date=$('#service'), label=$('#day');
 let labels=[], w,h,a,b,limit,portrait,drag,raf=0,freeX,previous=-1,origin,light,ctx,reflection=[],visible=true,animId=0,prevTs=-999;
 function translate(){
   applyStatic();selects.forEach(el=>el.value=lang());$('#langcode').textContent=lang().toUpperCase();
-  all('a[href^="https://ghazaldigital"]').forEach(a=>a.href='https://ghazaldigital.com/?lang='+(lang()==='ar'?'ar':'en')+(a.classList.contains('mm-cta-link')?'#contact':''));
+  all('a[data-i18n="studio"],a.mm-cta-link').forEach(a=>a.href=home(lang(),a.classList.contains('mm-cta-link')?'#contact':''));
   date.replaceChildren(...store.dates.map(d=>new Option(fmtDate(d),d)));
   refresh();
 }

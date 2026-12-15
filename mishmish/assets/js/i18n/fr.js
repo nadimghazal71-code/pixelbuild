@@ -1,7 +1,7 @@
 export default {
   locale: 'fr-FR', dir: 'ltr', name: 'Français',
-  skip: 'Aller à la réservation', language: 'Langue', studio: 'Démo interactive par Ghazal Digital', credits: 'Crédits',
-  title: 'MISHMISH · Dîner au-dessus de Beyrouth · Démo interactive par Ghazal Digital',
+  skip: 'Aller à la réservation', language: 'Langue', studio: 'Démo interactive par Pixelbuild', credits: 'Crédits',
+  title: 'MISHMISH · Dîner au-dessus de Beyrouth · Démo interactive par Pixelbuild',
   h1: 'Dîner au-dessus de Beyrouth.', sub: 'Un supper club sur un toit, face à la Méditerranée.',
   sunLabel: 'Le soleil : faites-le glisser, ou utilisez les flèches, pour choisir votre service', hint: 'Faites glisser le soleil pour choisir votre service.',
   barTitle: 'Réserver une table', date: 'Date', seating: 'Service', chooseTable: 'Choisir une table', exploreMenu: 'Découvrir le menu',
@@ -67,7 +67,7 @@ export default {
   save: 'Enregistrer l’invitation', saving: 'Préparation…', saveFallback: 'Si le téléchargement ne démarre pas, appuyez longuement (ou clic droit) sur l’invitation pour enregistrer l’image.',
   cancel: 'Annuler et libérer la table', cancelled: 'Réservation annulée. La table est de nouveau libre.', another: 'Préparer une autre soirée',
   inv: { expected: 'Nous vous attendons', sample: 'Invitation d’exemple · Aucune réservation réelle', ref: 'Réf.', place: 'Sur le toit · Aïn el-Mreïssé · Beyrouth' },
-  ctaTitle: 'Vous voulez ceci pour votre activité ?', ctaBody: 'MISHMISH est fictif. Ghazal Digital conçoit et réalise des expériences de réservation comme celle-ci pour de vrais restaurants, hôtels et lieux.', ctaLink: 'Parler à Ghazal Digital',
+  ctaTitle: 'Vous voulez ceci pour votre activité ?', ctaBody: 'MISHMISH est fictif. Pixelbuild conçoit et réalise des expériences de réservation comme celle-ci pour de vrais restaurants, hôtels et lieux.', ctaLink: 'Parler à Pixelbuild',
   footNote: 'MISHMISH est un supper club fictif. Les réservations de cette page sont simulées et restent dans votre navigateur.',
   savedReservation: 'Votre réservation enregistrée', timeNow: 'Heure choisie',
 };

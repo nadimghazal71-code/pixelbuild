@@ -53,9 +53,9 @@ function go(target,view='All orders'){
  page=target;query='';filter=view;limit=20;document.body.classList.remove('showMenu');modal.close();render();window.scrollTo(0,0);
 }
 function shell(){
- let returnLang=lang==='ar'?'ar':'en';
- try{if(lang!=='ar'&&localStorage.getItem('lang')==='lb')returnLang='lb'}catch{}
- $('#top').innerHTML=`<a href="../?lang=${returnLang}" class="ghazal"><img src="../assets/logo-mark.svg" alt=""><b dir="ltr">${studio}</b><span>Live demo</span></a>
+ let back='/?lang='+(['de','fr','it','en'].includes(lang)?lang:'de');
+ if(market==='lb'){back='/lb/';try{if(localStorage.getItem('lb_lang')==='lb')back='/lb/?lang=lb'}catch{}}
+ $('#top').innerHTML=`<a href="${back}" class="ghazal"><img src="../assets/logo.svg" alt="${studio}" class="pb-logo"><span>Live demo</span></a>
  <nav>${btn('owner','Owner dashboard',!customerMode?'on':'','','Overview')}${btn('customer','Customer view',customerMode?'on':'','','phone')}</nav>
  <div class="tools">${langSelector()}${btn('guide','How it works','help','','help')}${btn('contact','<span>'+('Free prototype')+'</span><b>Contact</b>','cta')}</div>`;
  $('aside').innerHTML=logo+`<div class="navgroup">`+['Overview','Orders','Dispatch','Customers','Machines','Services','Inventory','Payments','Reports'].map((p,i)=>

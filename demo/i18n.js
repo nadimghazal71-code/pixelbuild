@@ -1,6 +1,8 @@
 'use strict';
 const params=new URLSearchParams(location.search);
-const studio='Ghazal Digital';
+const studio='Pixelbuild';
+// Opened from pixelbuild.ch (?m=ch) or pixelbuild.ch/lb (?m=lb): the back link and WhatsApp number follow that page.
+const market=(()=>{try{const q=new URLSearchParams(location.search).get('m');if(q==='lb'||q==='ch')sessionStorage.setItem('pb_market',q);return sessionStorage.getItem('pb_market')||'ch'}catch{return 'ch'}})();
 const languages={en:'English',ar:'Arabic',de:'Deutsch',fr:'Français',it:'Italiano'};
 const prefsKey='freshfold-language-'+studio;
 let lang=params.get('lang');
@@ -357,8 +359,8 @@ function langSelector(){
  return '<select id="language" aria-label="Language" translate="no" dir="ltr">'+Object.entries(languages).map(([k,v])=>'<option value="'+k+'" lang="'+(k==='ar'?'en':k)+'" '+(lang===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'
 }
 function whatsapp(){
- const msg={it:'Ciao Ghazal Digital! Ho provato FreshFold e vorrei un prototipo gratuito per la mia attività.',en:'Hi Ghazal Digital! I tried FreshFold and would like a free prototype for my business.',ar:'مرحبا غزال ديجيتال! جرّبت FreshFold وبدي شوف نموذج مجاني لشغلي.',de:'Hallo Ghazal Digital! Ich habe FreshFold ausprobiert und möchte einen kostenlosen Prototyp für meinen Betrieb.',fr:'Bonjour Ghazal Digital ! J’ai testé FreshFold et je souhaite un prototype gratuit pour mon entreprise.'};
- return 'https://wa.me/9613998193?text='+encodeURIComponent(msg[lang])
+ const msg={it:'Ciao Pixelbuild! Ho provato FreshFold e vorrei un prototipo gratuito per la mia attività.',en:'Hi Pixelbuild! I tried FreshFold and would like a free prototype for my business.',ar:'مرحبا Pixelbuild! جرّبت FreshFold وبدي شوف نموذج مجاني لشغلي.',de:'Hallo Pixelbuild! Ich habe FreshFold ausprobiert und möchte einen kostenlosen Prototyp für meinen Betrieb.',fr:'Bonjour Pixelbuild ! J’ai testé FreshFold et je souhaite un prototype gratuit pour mon entreprise.'};
+ return 'https://wa.me/'+(market==='lb'?'9613998193':'41767948518')+'?text='+encodeURIComponent(msg[lang])
 }
 function editable(v){return lexicon.has(v)?translateKey(v):v}
 function canonical(v){return ['Fragrance-free detergent','Ring the bell twice','Hang shirts separately','5 kg bag','suit','shirt','duvet','item','panel','Wash & Fold','Dry Cleaning','Shirt Press','Bedding','Delicates','Curtains'].find(k=>translateKey(k)===v)||v}

@@ -1,6 +1,6 @@
 # MISHMISH · credits
 
-MISHMISH is a fictional rooftop supper club, made as an interactive demo by Ghazal Digital.
+MISHMISH is a fictional rooftop supper club, made as an interactive demo by Pixelbuild.
 No real restaurant, reservation, payment or review is represented.
 
 ## Artwork
