@@ -1,12 +1,5 @@
 @echo off
-rem Copies the public files into deploy\public and uploads them to pixelbuild.ch (Cloudflare).
-rem brand\ and preview\ are kept out of the website on purpose.
+rem Uploads pixelbuild.ch. The real work is in scripts\deploy.mjs (also works on Mac: node scripts/deploy.mjs).
 cd /d "%~dp0"
-if exist deploy rmdir /s /q deploy
-mkdir deploy\public
-for %%f in (index.html legal.html content.js site.js style.css home.css robots.txt sitemap.xml _headers) do copy /y %%f deploy\public\ >nul
-xcopy /e /i /q assets deploy\public\assets >nul
-xcopy /e /i /q projekte deploy\public\projekte >nul
-copy /y wrangler.jsonc deploy\ >nul
-cd deploy
-call "%USERPROFILE%\Desktop\talabiyeh\node_modules\.bin\wrangler.cmd" deploy
+node scripts\deploy.mjs %*
+pause
