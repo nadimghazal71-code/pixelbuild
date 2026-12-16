@@ -9,7 +9,7 @@ import { mountSheet } from './sheet.js';
 const COURSES = [
   { key: 'apricot', img: 'dish-apricot', contains: ['milk', 'nuts'], suits: ['veg', 'gf'] },
   { key: 'lamb', img: 'dish-lamb', contains: ['meat', 'gluten','nuts'], suits: [], alt: { key: 'aubergine', img: 'dish-aubergine', contains: ['gluten', 'nuts'], suits: ['veg', 'vegan'] } },
-  { key: 'booza', img: 'dish-booza', contains: ['milk', 'sesame','nuts'], suits: ['veg', 'gf'] },
+  { key: 'booza', img: 'dish-booza', contains: ['milk', 'nuts'], suits: ['veg', 'gf'] },
 ];
 
 

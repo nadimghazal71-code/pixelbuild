@@ -1,9 +1,10 @@
 // Solar position after the NOAA solar calculator (Meeus-based), accurate to well under a minute
-// for sunrise/sunset at Beirut's latitude. Pure functions, no dependencies. Tested in tests/astro.test.mjs.
+// for sunrise/sunset at Lucerne's latitude. Pure functions, no dependencies.
 const RAD = Math.PI / 180, DEG = 180 / Math.PI;
-export const BEIRUT = { lat: 33.8959, lon: 35.4784, tz: 'Asia/Beirut' }; // Ain el Mreisse
+// Lucerne, at the lake shore. Swiss time with its summer time (DST) via Europe/Zurich.
+export const LUCERNE = { lat: 47.0502, lon: 8.3093, tz: 'Europe/Zurich' };
 
-export function solarPosition(ms, lat = BEIRUT.lat, lon = BEIRUT.lon) {
+export function solarPosition(ms, lat = LUCERNE.lat, lon = LUCERNE.lon) {
   const jd = ms / 86400000 + 2440587.5, T = (jd - 2451545) / 36525;
   const L0 = (((280.46646 + T * (36000.76983 + T * 0.0003032)) % 360) + 360) % 360;
   const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
@@ -33,22 +34,22 @@ function parts(ms, tz) {
   const o = {}; for (const p of fmtCache.get(tz).formatToParts(new Date(ms))) o[p.type] = +p.value || p.value;
   return o;
 }
-export function tzOffsetMin(ms, tz = BEIRUT.tz) {
+export function tzOffsetMin(ms, tz = LUCERNE.tz) {
   const p = parts(ms, tz); return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000) / 60000;
 }
 // UTC instant for a wall-clock time in tz
-export function zonedToUtc(ymd, h = 0, m = 0, tz = BEIRUT.tz) {
+export function zonedToUtc(ymd, h = 0, m = 0, tz = LUCERNE.tz) {
   const [Y, Mo, D] = ymd.split('-').map(Number);
   let guess = Date.UTC(Y, Mo - 1, D, h, m);
   for (let i = 0; i < 3; i++) guess = Date.UTC(Y, Mo - 1, D, h, m) - tzOffsetMin(guess, tz) * 60000;
   return guess;
 }
-export function ymdInZone(ms, tz = BEIRUT.tz) { const p = parts(ms, tz); return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`; }
+export function ymdInZone(ms, tz = LUCERNE.tz) { const p = parts(ms, tz); return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`; }
 export function addDays(ymd, n) { const [Y, M, D] = ymd.split('-').map(Number); const d = new Date(Date.UTC(Y, M - 1, D + n)); return d.toISOString().slice(0, 10); }
 export function weekday(ymd) { const [Y, M, D] = ymd.split('-').map(Number); return new Date(Date.UTC(Y, M - 1, D)).getUTCDay(); }
 
 // Instant (UTC ms) when the sun crosses `alt` degrees in the evening of a local date
-export function eveningCrossing(ymd, alt = -0.833, lat = BEIRUT.lat, lon = BEIRUT.lon, tz = BEIRUT.tz) {
+export function eveningCrossing(ymd, alt = -0.833, lat = LUCERNE.lat, lon = LUCERNE.lon, tz = LUCERNE.tz) {
   let lo = zonedToUtc(ymd, 12, 0, tz), hi = lo + 11 * 3600000;
   for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (solarPosition(mid, lat, lon).elevation > alt) lo = mid; else hi = mid; }
   return Math.round((lo + hi) / 2);

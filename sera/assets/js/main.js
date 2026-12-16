@@ -2,6 +2,7 @@ import {initialLang, setLang, applyStatic, onLang, dict, lang, fmtTime, fmtDate}
 import {createStore} from './booking/state.js';
 import {STEPS,clampSlot} from './sun/seatings.js';
 import {mountPage} from './ui/page.js';
+import {SCENES,ridgeUnder,isOpenSky} from './sun/skyline.js';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const root=$('.view'), orb=$('.orb'), moon=$('.moon'), rail=$('.rail'), beam=$('.beam'), phase=$('#phase'), clock=$('#hour'), bubble=$('.bubble'), sheen=$('.flare'),day=$('.day'),dark=$('.dark'),stars=$('.stars'), guide=$('.guide'), track=$('.track'), pointer=$('.progress');
 const motion=matchMedia('(prefers-reduced-motion: reduce)'), phone=matchMedia('(max-aspect-ratio:1/1)');
@@ -11,9 +12,9 @@ setLang(initialLang(),{push:false});
 const selects=all('.mm-lang__select');
 for(const el of selects)el.addEventListener('change',()=>setLang(el.value));
 const times=$('.times'), date=$('#service'), label=$('#day');
-let labels=[], w,h,a,b,limit,portrait,drag,raf=0,freeX,previous=-1,origin,light,ctx,reflection=[],visible=true,animId=0,prevTs=-999;
+let labels=[], w,h,a,b,limit,portrait,drag,geo={},raf=0,freeX,previous=-1,origin,light,ctx,reflection=[],visible=true,animId=0,prevTs=-999;
 function translate(){
-  applyStatic();selects.forEach(el=>el.value=lang());$('#langcode').textContent=lang().toUpperCase();
+  applyStatic();fitTitle();selects.forEach(el=>el.value=lang());$('#langcode').textContent=lang().toUpperCase();
   const homeLang = lang() === 'ar' ? 'en' : lang();
   all('[data-i18n="studio"],.mm-cta-link').forEach(a => {
     const contact = a.classList.contains('mm-cta-link');
@@ -35,25 +36,53 @@ for(let i=0;i<=96;i++){
   const tick=document.createElement('i'); tick.style.left=i/STEPS*100+'%';ticks.append(tick);
 }
 function pos(u){
-  // A continuous horizontal gesture. The turn is at Beirut sunset, never a snap target.
+  // A continuous horizontal gesture. The turn is at sunset over the lake, never a snap target.
   const ss=store.evening().sunsetSlot/STEPS, diff=u-ss, dayPart=diff<0, frac=Math.abs(diff)/(dayPart?ss:1-ss);
   const lift=h*(portrait ? .105 : dayPart ? .17 : .235)*(.5-.5*Math.cos(Math.PI*clamp(frac)));
-  return [a+(b-a)*u,limit-lift];
+  const x=a+(b-a)*u, arc=limit-lift;
+  // The hills and the Alps rise above the waterline: keep the whole disc in the sky above them.
+  // A soft minimum joins the arc and the skyline without a kink.
+  const {s,left,top,scale,r}=geo, sky=top+ridgeUnder(s,(x-left)/scale,r/scale)*scale-r;
+  const k=7, low=Math.min(arc,sky);
+  return [x,low-k*Math.log(Math.exp((low-arc)/k)+Math.exp((low-sky)/k))];
 }
 const scene=$('.scene-frame');
+// Stars: fixed points in photo coordinates, shown only in open sky (not on the tree, hills, Alps or water).
+const starSeeds=[];
+function placeStars(){
+  if(!starSeeds.length||!geo.s)return;
+  const {s,left,top,scale}=geo, out=[];
+  for(const [u,v,o] of starSeeds){
+    if(out.length>=69)break;
+    const ix=u*s.w, iy=v*s.h, x=left+ix*scale, y=top+iy*scale;
+    if(x<w*(portrait?.08:.46)||x>w*(portrait?.95:.98)||y<4||!isOpenSky(s,ix,iy,24))continue;
+    const star=document.createElement('i');
+    star.style.left=x.toFixed(1)+'px';star.style.top=y.toFixed(1)+'px';star.style.opacity=o;out.push(star);
+  }
+  stars.replaceChildren(...out);
+}
+// Long lake names (Vierwaldstättersee, lac des Quatre-Cantons) scale down to fit their line.
+function fitTitle(){
+  const em=$('.type h1 em'), type=$('.type');
+  if(!em||!w)return;
+  em.style.fontSize='';
+  const range=document.createRange();range.selectNodeContents(em);
+  const need=range.getBoundingClientRect().width, room=portrait ? type.clientWidth : Math.min(w*.48,w-type.offsetLeft-24);
+  if(need>room)em.style.fontSize=(parseFloat(getComputedStyle(em).fontSize)*room/need*.98).toFixed(1)+'px';
+}
+document.fonts?.ready.then(()=>fitTitle());
 function resize(){
   w=root.clientWidth;h=root.clientHeight;portrait=phone.matches;
   a=w*(portrait ? .145 : .54);b=w*.865;
   // Keep both sides of the photograph. Let the sun and reflection follow
-  // the actual sea horizon when the foreground is aligned to the bottom.
+  // the actual waterline when the foreground is aligned to the bottom.
   const frameWidth = portrait ? w : Math.min(w,h*2.22);
   const frameHeight = frameWidth * (portrait ? 1672/941 : 941/1672);
-  const top = portrait ? h*.561 - frameHeight*.566 : h-frameHeight;
-  const horizon = top + frameHeight*(portrait ? .566 : .557);
-  // The cliff crest sits at 42.5% of the wide photo and 50.6% of the portrait.
-  // Keep the star field and its glow above the higher rock as the crop changes.
-  const crest = top + frameHeight * (portrait ? .505 : .424);
-  stars.style.height = Math.max(0, Math.min(.43*h, crest - 12))+'px';
+  // Waterline measured in the photos: 57.1% of the wide one, 57.9% of the tall one.
+  const s = SCENES[portrait ? 'tall' : 'wide'], water = s.water/s.h;
+  const top = portrait ? h*.561 - frameHeight*water : h-frameHeight;
+  const horizon = top + frameHeight*water;
+  geo = {s, top, left: portrait ? 0 : w-frameWidth, scale: frameWidth/s.w, r: orb.offsetWidth/2 + 6};
   const gap = Math.max(0,top);
   scene.style.width = frameWidth+'px';
   scene.style.top = top+'px';
@@ -66,7 +95,9 @@ function resize(){
     b=w-frameWidth*.145;
   }
   limit=horizon-Math.min(47,Math.max(32,h*.046));
-  beam.style.top=horizon+'px';beam.style.height=frameHeight*(portrait ? .155 : .222)+'px';
+  // The reflection lives inside the photo frame, masked to open water (.water in sera.css).
+  beam.style.top=(horizon-top)+'px';beam.style.height=frameHeight*(portrait ? .155 : .222)+'px';
+  placeStars();fitTitle();
   const path=Array.from({length:101},(_,i)=>pos(i/100).join(',')).join(' L');
   $('.sky-path path').setAttribute('d','M'+path);
   render(store.get().slot,freeX);
@@ -86,7 +117,7 @@ function render(slot,raw){
   orb.classList.toggle('night',m>.5); orb.classList.toggle('onright',u>.64);
   moon.style.opacity=m;
   sheen.style.transform=move(x,y);sheen.style.opacity=solar;
-  beam.style.transform=move(x,0);beam.style.opacity=solar*.89+.13*(1-solar);
+  beam.style.transform=move(x-geo.left,0);beam.style.opacity=solar*.89+.13*(1-solar);
   stars.style.opacity=light;dark.style.opacity=light;
   day.style.opacity=1-ease((delta+19)/15);
   if(previous===slot)return;
@@ -150,17 +181,12 @@ store.subscribe((s,prev)=>{
 });
 new ResizeObserver(resize).observe(root);phone.addEventListener('change',resize);
 onLang(translate); translate();resize();
-// Paint a narrow ribbon of light on the sea. No full-screen frame rendering.
+// Paint a narrow ribbon of light on the lake. No full-screen frame rendering.
 ctx=$('.beam canvas').getContext('2d');
 let seed=29; const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 for(let i=0;i<235;i++){const y=rand();reflection.push([120+(rand()+rand()-1)*(25+110*y),y*300,rand()*(10+y*44)+3,rand()*6.28,(1-y)*rand()*.88])}
-for(let i=0;i<69;i++){
-  const star=document.createElement('i');
-  star.style.left=((portrait?8:47)+rand()*(portrait?87:50))+'%';
-  star.style.top=rand()*100+'%';
-  star.style.opacity=rand()*.8+.18;
-  stars.append(star);
-}
+for(let i=0;i<460;i++)starSeeds.push([rand(),rand()*1.25-.62,rand()*.8+.18]);
+placeStars();
 function water(t){
  if(!ctx)return;
  ctx.clearRect(0,0,240,300);ctx.fillStyle=light>.6?'#c5e2ff':'#fff6ba';

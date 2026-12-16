@@ -5,7 +5,7 @@ import ar from './ar.js';
 import de from './de.js';
 import fr from './fr.js';
 import it from './it.js';
-import { BEIRUT } from '../sun/astro.js';
+import { LUCERNE } from '../sun/astro.js';
 export const LANGS = { en, ar, de, fr, it };
 let cur = 'en';
 const listeners = new Set();
@@ -41,6 +41,6 @@ export const fmtDate = (ymd, style = 'long') => F('d' + style, () => new Intl.Da
 export const fmtDay = (ymd) => F('dd', () => new Intl.DateTimeFormat(dict().locale, { day: 'numeric', timeZone: 'UTC' })).format(new Date(ymd + 'T12:00:00Z'));
 export const fmtWeekday = (ymd) => F('wd', () => new Intl.DateTimeFormat(dict().locale, { weekday: 'short', timeZone: 'UTC' })).format(new Date(ymd + 'T12:00:00Z'));
 export const fmtMonth = (ymd) => F('mo', () => new Intl.DateTimeFormat(dict().locale, { month: 'short', timeZone: 'UTC' })).format(new Date(ymd + 'T12:00:00Z'));
-export const fmtTime = (ms) => F('t', () => new Intl.DateTimeFormat(dict().locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: BEIRUT.tz })).format(new Date(ms));
-export const fmtMoney = (n) => F('m', () => new Intl.NumberFormat(dict().locale, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })).format(n);
+export const fmtTime = (ms) => F('t', () => new Intl.DateTimeFormat(dict().locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: LUCERNE.tz })).format(new Date(ms));
+export const fmtMoney = (n) => F('m', () => new Intl.NumberFormat(dict().locale, { style: 'currency', currency: 'CHF', maximumFractionDigits: 0 })).format(n);
 export const fmtNum = (n) => F('n', () => new Intl.NumberFormat(dict().locale)).format(n);

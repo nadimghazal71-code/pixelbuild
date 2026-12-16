@@ -43,7 +43,7 @@ export function mountReserve({ store, onConfirmed, getScene, hero }) {
         const ev = eveningFor(d);
         return `<div class="mm-dt"><input type="radio" name="mm-dt" id="mm-dt-${d}" value="${d}" ${d === s.date ? 'checked' : ''}><label for="mm-dt-${d}"><span class="mm-dt__wd">${fmtWeekday(d)}</span><span class="mm-dt__d">${fmtDay(d)}</span><span class="mm-dt__m">${fmtMonth(d)}</span><span class="mm-dt__ss">${D.sunsetAt(fmtTime(ev.sunset))}</span></label></div>`;
       }).join('')}</div></fieldset>
-      <div class="arrival"><label for="chosen-at">${D.labels.arrive} · ${D.beirutTime}</label><span class="picker"><select name="slot" id="chosen-at" dir="ltr">${store.evening().slots.map((ms,i)=>`<option value="${i}" ${s.slot===i?'selected':''}>${fmtTime(ms)}</option>`).join('')}</select></span><span>${D.sunsetAt(fmtTime(store.evening().sunset))}</span></div>`;
+      <div class="arrival"><label for="chosen-at">${D.labels.arrive} · ${D.localTime}</label><span class="picker"><select name="slot" id="chosen-at" dir="ltr">${store.evening().slots.map((ms,i)=>`<option value="${i}" ${s.slot===i?'selected':''}>${fmtTime(ms)}</option>`).join('')}</select></span><span>${D.sunsetAt(fmtTime(store.evening().sunset))}</span></div>`;
     });
   }
   function renderWho() {
@@ -97,7 +97,7 @@ export function mountReserve({ store, onConfirmed, getScene, hero }) {
       $('.mm-review').innerHTML = `<p class="mm-sentence">${sentence}</p>
       <dl class="mm-facts">
         <div><dt>${D.labels.date}</dt><dd>${fmtDate(s.date)}</dd><dd><a href="#mm-step-when" class="mm-edit">${D.change}</a></dd></div>
-        <div><dt>${D.labels.arrive}</dt><dd>${fmtTime(ev.at(s.slot))} <small>${D.beirutTime}</small> · ${D.seat[s.seating]}</dd><dd><a href="#mm-step-when" class="mm-edit">${D.change}</a></dd></div>
+        <div><dt>${D.labels.arrive}</dt><dd>${fmtTime(ev.at(s.slot))} <small>${D.localTime}</small> · ${D.seat[s.seating]}</dd><dd><a href="#mm-step-when" class="mm-edit">${D.change}</a></dd></div>
         <div><dt>${D.labels.guests}</dt><dd>${D.guests(s.party)}</dd><dd><a href="#mm-step-who" class="mm-edit">${D.change}</a></dd></div>
         <div><dt>${D.labels.table}</dt><dd>${tb ? `${D.tableN(tb.id)}, ${D.zone[tb.zone]}` : '—'}</dd><dd><a href="#mm-step-where" class="mm-edit">${D.change}</a></dd></div>
         <div><dt>${D.labels.menu}</dt><dd>${menu}</dd><dd><a href="#mm-step-what" class="mm-edit">${D.change}</a></dd></div>

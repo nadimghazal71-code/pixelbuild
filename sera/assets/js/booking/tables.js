@@ -1,4 +1,4 @@
-// The terrace: twelve tables drawn on the overhead plan (sea along the top edge, as in the opening scene).
+// The terrace: twelve tables drawn on the overhead plan (lake along the top edge, as in the opening scene).
 // Coordinates are in the plan's 1000 x 720 viewBox.
 export const TABLES = [
   { id: 'T1', zone: 'rail', seats: [1, 2], x: 120, y: 168, shape: 'round', r: 30, sea: true, shade: false, stepFree: true },
@@ -18,4 +18,4 @@ export const byId = (id) => TABLES.find((t) => t.id === id);
 export const fits = (t, party) => party >= t.seats[0] && party <= t.seats[1];
 // The kitchen paces arrivals: each sitting has its own cover limit.
 export const COVER_LIMIT = { golden: 16, sunset: 22, blue: 18 };
-export const PRICE_PER_GUEST = 50; // USD, fictional
+export const PRICE_PER_GUEST = 50; // CHF, fictional (CHF 100 for two)
