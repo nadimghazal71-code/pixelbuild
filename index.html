@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pixelbuild | Websites, Apps und interne Systeme für KMU</title>
+<title>PixelBuild | Websites, Apps und interne Systeme für KMU</title>
 <meta name="description" content="Websites, Apps und interne Systeme für kleine Unternehmen in der Schweiz. Websites ab CHF 599, DE/FR/IT/EN inklusive. Apps für interne Abläufe ab CHF 2'900. Zuerst sehen Sie einen Entwurf gratis.">
 <meta name="theme-color" content="#0b0c19">
 <link rel="canonical" href="https://pixelbuild.ch/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pixelbuild">
+<meta property="og:site_name" content="PixelBuild">
 <meta property="og:url" content="https://pixelbuild.ch/">
-<meta property="og:title" content="Pixelbuild – Websites, Apps und interne Systeme für KMU">
+<meta property="og:title" content="PixelBuild – Websites, Apps und interne Systeme für KMU">
 <meta property="og:description" content="Websites ab CHF 599 in 4 Sprachen, Apps für interne Abläufe ab CHF 2'900. Zuerst sehen Sie einen Entwurf gratis.">
 <meta property="og:image" content="https://pixelbuild.ch/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -19,9 +19,10 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/fonts/poppins.css?v=13">
+<link rel="preload" as="image" href="assets/cafe-linde.webp">
+<link rel="stylesheet" href="assets/fonts/poppins.css?v=14">
 <!-- Homepage only. legal.html and /projekte still use style.css. Bump ?v= when either changes. -->
-<link rel="stylesheet" href="home.css?v=13">
+<link rel="stylesheet" href="home.css?v=14">
 </head>
 <body>
 
@@ -51,11 +52,12 @@
 
 <header class="navbar">
   <div class="nav-inner">
-    <a class="logo" href="#top" aria-label="Pixelbuild">
+    <a class="logo" href="#top" aria-label="PixelBuild">
       <img src="assets/pb-mark.svg" alt="" width="28" height="28">
       <span>pixel<b>build</b></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Menu">
+      <a href="#demos" data-t="work.nav"></a>
       <a href="#prices" data-t="nav.prices"></a>
       <a href="#apps" data-t="nav.apps"></a>
       <a href="#process" data-t="nav.process"></a>
@@ -74,7 +76,7 @@
           <option value="en" lang="en">English</option>
         </select>
       </label>
-      <a class="btn talk" href="#contact"><span data-t="nav.cta"></span><svg class="icon"><use href="#i-up"/></svg></a>
+      <a class="btn talk" href="#contact"><span data-t="nav.cta"></span></a>
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
   </div>
@@ -85,14 +87,14 @@
     <div class="pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="hero-inner">
       <div class="hero-content">
-        <p class="tag" data-t="hero.kicker"></p>
+        <p class="tag"><i class="swiss" aria-hidden="true"></i><span data-t="hero.kicker"></span></p>
         <h1 id="heroTitle"></h1>
         <p class="hero-text" data-t="hero.text"></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact"><span data-t="hero.primary"></span><svg class="icon i-arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-primary" href="#contact"><span data-t="hero.primary"></span></a>
           <a class="btn btn-ghost wa-link" target="_blank" rel="noopener"><svg class="icon wa"><use href="#i-wa"/></svg>WhatsApp</a>
         </div>
-        <p class="hero-prices" data-h="hero.price"></p>
+        <div class="hero-prices" data-h="hero.price"></div>
         <p class="offer"><svg class="icon"><use href="#i-gift"/></svg><span id="heroOffer"></span></p>
       </div>
 
@@ -101,31 +103,35 @@
         <div class="board">
           <div class="board-head">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="url" id="mockUrl">cafe-linde.ch</span>
+            <span class="url" id="mockUrl">Café Linde · Baden</span>
             <div class="seg" role="group" id="viewSwitch">
-              <button type="button" data-view="site" aria-pressed="true" data-t="show.website"></button>
-              <button type="button" data-view="app" aria-pressed="false" data-t="show.app"></button>
+              <button type="button" data-view="site" aria-pressed="true" aria-controls="viewSite" data-t="show.website"></button>
+              <button type="button" data-view="app" aria-pressed="false" aria-controls="viewApp" data-t="show.app"></button>
             </div>
           </div>
           <div class="board-body">
             <div class="view view-site" id="viewSite">
               <div class="m-top">
                 <strong class="m-logo">Café Linde</strong>
-                <span class="m-nav" id="mNav"></span>
                 <span class="m-langs" role="group" aria-label="Café Linde" id="mLangs"></span>
               </div>
               <div class="m-hero">
+                <img src="assets/cafe-linde.webp" width="1140" height="760" alt="" fetchpriority="high">
                 <div class="m-copy">
                   <b class="m-title" id="mTitle"></b>
                   <span class="m-sub" id="mSub"></span>
-                  <span class="m-cta" id="mCta"></span>
+                  <button type="button" class="m-cta" id="mCta" aria-expanded="false" aria-controls="cafeBooking"></button>
                 </div>
-                <div class="m-photo" aria-hidden="true"><i></i></div>
+                <div class="booking" id="cafeBooking" hidden>
+                  <button id="cafeClose" type="button">×</button>
+                  <strong id="cafeHeading"></strong>
+                  <div id="cafeTimes" role="group"></div>
+                  <span id="cafeHint" role="status"></span>
+                </div>
               </div>
-              <div class="m-cards" aria-hidden="true"><i></i><i></i><i></i></div>
             </div>
             <div class="view view-app" id="viewApp" hidden>
-              <div class="a-head"><strong data-t="show.appTitle"></strong><span class="pill" data-t="show.label"></span></div>
+              <div class="a-head"><strong data-t="show.appTitle"></strong><a class="pill" href="projekte/probefahrt/" data-t="work.tryApp"></a></div>
               <div class="a-stats">
                 <div><span data-t="show.today"></span><b>6</b></div>
                 <div><span data-t="show.week"></span><b>23</b></div>
@@ -135,9 +141,36 @@
             </div>
           </div>
         </div>
-        <div class="notification n-req"><i><svg class="icon"><use href="#i-chat"/></svg></i><div><strong data-t="show.request"></strong><small data-t="show.requestSub"></small></div></div>
-        <div class="notification n-paid"><i><svg class="icon"><use href="#i-check"/></svg></i><div><strong data-t="show.paid"></strong><small data-t="show.paidSub"></small></div><bdi>CHF 85.–</bdi></div>
+        <div class="notification n-req" aria-hidden="true"><i><svg class="icon"><use href="#i-chat"/></svg></i><div><strong data-t="show.request"></strong><small data-t="show.requestSub"></small></div></div>
+        <div class="notification n-paid" aria-hidden="true"><i><svg class="icon"><use href="#i-check"/></svg></i><div><strong data-t="show.paid"></strong><small data-t="show.paidSub"></small></div><bdi>CHF 85.–</bdi></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section demos" id="demos" aria-labelledby="demoTitle">
+    <div class="demo-heading section-head">
+      <div><p class="tag" data-t="work.nav"></p><h2 id="demoTitle" data-t="work.heading"></h2></div>
+      <a class="all-work" href="projekte/" data-local="projekte/" data-t="work.more"></a>
+    </div>
+    <div class="demo-grid">
+      <a class="demo-card sera reveal" data-local="sera/" href="sera/" aria-labelledby="seraName seraAction">
+        <div class="cover"><img src="sera/assets/img/raouche.webp" width="1672" height="941" alt="" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="tag" data-t="work.seraTag"></p>
+          <h3 id="seraName">SERA</h3>
+          <p class="demo-info" data-t="work.seraText"></p>
+          <span id="seraAction" class="demo-action"><svg class="icon" aria-hidden="true"><use href="#i-web"/></svg><span data-t="work.seraAction"></span></span>
+        </div>
+      </a>
+      <a class="demo-card fresh reveal" data-local="demo/" data-hash="#pickup" href="demo/#pickup" aria-labelledby="freshName freshAction">
+        <div class="cover"><img src="demo/van.webp" width="1440" height="576" alt="" loading="lazy"></div>
+        <div class="demo-body">
+          <p class="tag" data-t="work.freshTag"></p>
+          <h3 id="freshName">FreshFold</h3>
+          <p class="demo-info" data-t="work.freshText"></p>
+          <span id="freshAction" class="demo-action"><svg class="icon" aria-hidden="true"><use href="#i-app"/></svg><span data-t="work.freshAction"></span></span>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -166,12 +199,13 @@
         <p class="section-intro" data-t="apps.text"></p>
       </div>
       <div class="apps" id="appsList"></div>
+      <a class="all-work" href="projekte/" data-local="projekte/" data-t="work.more"></a>
       <div class="apps-foot">
         <div>
           <p class="apps-price" data-h="apps.price"></p>
           <p class="offer"><svg class="icon"><use href="#i-gift"/></svg><span id="appsOffer"></span></p>
         </div>
-        <a class="btn btn-primary" href="#contact" data-pick="app"><span data-t="apps.cta"></span><svg class="icon i-arrow"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-primary" href="#contact" data-pick="app"><span data-t="apps.cta"></span></a>
       </div>
     </div>
   </section>
@@ -239,8 +273,9 @@
 </main>
 
 <footer class="footer">
-  <a class="logo" href="#top" aria-label="Pixelbuild"><img src="assets/pb-mark.svg" alt="" width="22" height="22"><span>pixel<b>build</b></span></a>
-  <p>© <span id="year"></span> Pixelbuild · <span data-t="footer.place"></span> · <a href="legal.html" data-t="footer.legal"></a></p>
+  <a class="logo" href="#top" aria-label="PixelBuild"><img src="assets/pb-mark.svg" alt="" width="22" height="22"><span>pixel<b>build</b></span></a>
+  <a class="insta" href="https://www.instagram.com/pixelbuildch/" rel="noopener noreferrer" target="_blank" aria-label="Instagram @pixelbuildch"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg>@pixelbuildch</a>
+  <p>© <span id="year"></span> PixelBuild · <span data-t="footer.place"></span> · <a href="legal.html" data-local="legal.html" data-t="footer.legal"></a></p>
 </footer>
 
 <div class="sticky-cta" id="stickyCta" aria-hidden="true">
@@ -248,7 +283,7 @@
   <a class="btn btn-wa sticky-wa wa-link" target="_blank" rel="noopener" aria-label="WhatsApp" tabindex="-1"><svg class="icon wa"><use href="#i-wa"/></svg></a>
 </div>
 
-<script src="content.js?v=13"></script>
-<script src="site.js?v=13"></script>
+<script src="content.js?v=14"></script>
+<script src="site.js?v=14"></script>
 </body>
 </html>

@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Projekte | Pixelbuild</title>
-<!-- Not linked from the homepage yet: share the link directly. -->
+<title>Projekte | PixelBuild</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f1020">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +35,7 @@
 <body>
 <header class="nav">
   <div class="nav-inner">
-    <a class="logo" href="../" aria-label="Pixelbuild"><img class="logo-mark" src="../assets/pb-mark.svg" alt="" width="28" height="28"><span class="wordmark">pixel<b>build</b></span></a>
+    <a class="logo" href="../" aria-label="PixelBuild"><img class="logo-mark" src="../assets/pb-mark.svg" alt="" width="28" height="28"><span class="wordmark">pixel<b>build</b></span></a>
     <div class="nav-right" style="margin-left:auto">
       <div class="langs" role="group" aria-label="Language"><button data-lang="de">DE</button><button data-lang="fr">FR</button><button data-lang="it">IT</button><button data-lang="en">EN</button></div>
     </div>
@@ -58,11 +57,12 @@
     </div>
   </section>
 </main>
-<footer class="foot wrap"><p>© <span id="year"></span> Pixelbuild · <a href="../legal.html" id="legal"></a></p></footer>
+<footer class="foot wrap"><p>© <span id="year"></span> PixelBuild · <a href="https://www.instagram.com/pixelbuildch/" target="_blank" rel="noopener noreferrer">@pixelbuildch</a> · <a href="../legal.html" id="legal"></a></p></footer>
+<script src="../content.js?v=14"></script>
 <script>
 const IMG = '../assets/apps/';
 const P = {
-  de: { back: '← Zur Startseite', kicker: 'Projekte', title: 'Was wir gebaut haben', lead: 'Echte Apps, gezeigt mit Testdaten. Die Live-Demos laufen nur in Ihrem Browser – nichts wird gespeichert oder gesendet.',
+  de: { back: '← Zur Startseite', kicker: 'Projekte', title: 'Was wir gebaut haben', lead: "Probieren Sie die Projekte mit Beispieldaten aus. Ihre Eingaben in den Demos bleiben in Ihrem Browser.",
     live: 'Live-Demo öffnen', video: 'Video', demoNote: 'Demo mit erfundenen Daten. Ihre Eingaben bleiben in Ihrem Browser.', legal: 'Impressum & Datenschutz',
     ctaTitle: 'Etwas Ähnliches für Ihren Betrieb?', ctaText: 'Sie sehen einen klickbaren Prototyp gratis, bevor Sie etwas bezahlen.', ctaBtn: 'Ihre Idee besprechen',
     items: {
@@ -71,7 +71,7 @@ const P = {
       qr: ['Schweizer Zahlungsstandard', 'QR-Rechnung Studio', 'Erstellt, prüft und liest Schweizer QR-Rechnungen nach den SIX-Richtlinien v2.3 – mit druckgenauem Zahlteil.', ['IBAN- und QR-IBAN-Prüfung', 'QR-Referenz (Modulo 10) und Creditor-Referenz (ISO 11649)', 'Zahlteil im exakten Format 210 × 105 mm', 'Prüft jede Regel live (Oberfläche auf Englisch)']],
       talabiyye: ['Eigenes Produkt (Libanon)', 'Talabiyye – Bestell-App', 'Für Shops, die über Instagram und WhatsApp verkaufen: Kunden bestellen über einen Link, der Shop sieht alles an einem Ort.', ['Bestellungen, Lager und Fahrer an einem Ort', 'Bargeld bei Fahrern in Dollar und Lira', 'Arabisch und Englisch, Admin-Bereich, Abo-Verwaltung', 'Live mit eigenem Server und Datenbank (Cloudflare)']],
     } },
-  fr: { back: "← Retour à l'accueil", kicker: 'Projets', title: 'Ce que nous avons réalisé', lead: "De vraies applications, montrées avec des données fictives. Les démos en direct tournent uniquement dans votre navigateur – rien n'est enregistré ni envoyé.",
+  fr: { back: "← Retour à l'accueil", kicker: 'Projets', title: 'Ce que nous avons réalisé', lead: "Explorez les projets avec des données fictives. Vos saisies dans les démos restent dans votre navigateur.",
     live: 'Ouvrir la démo', video: 'Vidéo', demoNote: 'Démo avec des données inventées. Vos saisies restent dans votre navigateur.', legal: 'Mentions légales & protection des données',
     ctaTitle: 'Quelque chose de semblable pour votre entreprise ?', ctaText: 'Vous voyez gratuitement un prototype cliquable avant de payer quoi que ce soit.', ctaBtn: 'Parler de votre idée',
     items: {
@@ -80,7 +80,7 @@ const P = {
       qr: ['Norme de paiement suisse', 'Studio QR-facture', "Crée, vérifie et lit les QR-factures suisses selon les directives SIX v2.3 – avec une section paiement au format exact.", ['Vérification IBAN et QR-IBAN', 'Référence QR (modulo 10) et référence créancier (ISO 11649)', 'Section paiement au format exact 210 × 105 mm', 'Vérifie chaque règle en direct (interface en anglais)']],
       talabiyye: ['Produit maison (Liban)', 'Talabiyye – app de commandes', "Pour les boutiques qui vendent sur Instagram et WhatsApp : les clients commandent via un lien, la boutique voit tout au même endroit.", ['Commandes, stock et livreurs au même endroit', 'Argent liquide des livreurs en dollars et en livres', 'Arabe et anglais, espace admin, gestion des abonnements', 'En ligne avec serveur et base de données (Cloudflare)']],
     } },
-  it: { back: "← Torna all'inizio", kicker: 'Progetti', title: 'Cosa abbiamo realizzato', lead: 'App reali, mostrate con dati di prova. Le demo dal vivo funzionano solo nel suo browser – niente viene salvato o inviato.',
+  it: { back: "← Torna all'inizio", kicker: 'Progetti', title: 'Cosa abbiamo realizzato', lead: "Provate i progetti con dati di esempio. I dati inseriti nelle demo restano nel vostro browser.",
     live: 'Aprire la demo', video: 'Video', demoNote: 'Demo con dati inventati. I suoi inserimenti restano nel suo browser.', legal: 'Note legali & protezione dei dati',
     ctaTitle: 'Qualcosa di simile per la sua azienda?', ctaText: 'Vede gratis un prototipo cliccabile prima di pagare qualsiasi cosa.', ctaBtn: 'Parlare della sua idea',
     items: {
@@ -89,7 +89,7 @@ const P = {
       qr: ['Standard di pagamento svizzero', 'Studio QR-fattura', 'Crea, verifica e legge le QR-fatture svizzere secondo le direttive SIX v2.3 – con sezione pagamento nel formato esatto.', ['Verifica IBAN e QR-IBAN', 'Riferimento QR (modulo 10) e riferimento creditore (ISO 11649)', 'Sezione pagamento nel formato esatto 210 × 105 mm', 'Verifica ogni regola dal vivo (interfaccia in inglese)']],
       talabiyye: ['Prodotto nostro (Libano)', 'Talabiyye – app per ordini', 'Per i negozi che vendono su Instagram e WhatsApp: i clienti ordinano tramite un link, il negozio vede tutto in un unico posto.', ['Ordini, magazzino e fattorini in un unico posto', 'Contanti dei fattorini in dollari e lire', 'Arabo e inglese, area admin, gestione abbonamenti', 'Online con server e database propri (Cloudflare)']],
     } },
-  en: { back: '← Back to home', kicker: 'Projects', title: "What we've built", lead: 'Real apps, shown with test data. The live demos run only in your browser – nothing is saved or sent.',
+  en: { back: '← Back to home', kicker: 'Projects', title: "What we've built", lead: "Try the projects with sample data. Anything you enter in the demos stays in your browser.",
     live: 'Open live demo', video: 'Video', demoNote: 'Demo with invented data. What you enter stays in your browser.', legal: 'Legal notice & privacy',
     ctaTitle: 'Something similar for your business?', ctaText: 'You see a clickable prototype for free before you pay anything.', ctaBtn: 'Discuss your idea',
     items: {
@@ -99,6 +99,10 @@ const P = {
       talabiyye: ['Our own product (Lebanon)', 'Talabiyye – order app', 'For shops that sell on Instagram and WhatsApp: customers order through a link, the shop sees everything in one place.', ['Orders, stock and drivers in one place', "Drivers' cash in dollars and lira", 'Arabic and English, admin area, subscription management', 'Live with its own server and database (Cloudflare)']],
     } },
 };
+const SHOWCASES = [
+  { key: 'sera', name: 'SERA', cover: '../sera/assets/img/raouche.webp', route: '../sera/' },
+  { key: 'fresh', name: 'FreshFold', cover: '../demo/van.webp', route: '../demo/', hash: '#pickup' }
+];
 const PROJECTS = [
   { key: 'probefahrt', media: ['probefahrt-1.webp', 'probefahrt-2.webp'], video: 'probefahrt-formular.mp4', demo: 'probefahrt/', tags: ['React Native', 'Expo', 'Web & Android', 'Offline'] },
   { key: 'waescherei', media: ['waescherei-1.webp', 'waescherei-2.webp'], video: 'waescherei-eintrag.mp4', demo: 'waescherei/', tags: ['PWA', 'JavaScript', 'Excel-Export', 'Offline'] },
@@ -107,16 +111,19 @@ const PROJECTS = [
 ];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let lang = 'de';
-try { const q = new URLSearchParams(location.search).get('lang'), s = localStorage.getItem('ch_lang'); lang = P[q] ? q : P[s] ? s : (P[(navigator.language || 'de').slice(0, 2)] ? navigator.language.slice(0, 2) : 'de'); } catch (e) {}
+try { const q = new URLSearchParams(location.search).get('lang'), s = localStorage.getItem('ch_lang'); lang = Object.hasOwn(P,q) ? q : Object.hasOwn(P,s) ? s : (P[(navigator.language || 'de').slice(0, 2)] ? navigator.language.slice(0, 2) : 'de'); } catch (e) {}
 function render() {
-  const t = P[lang];
+  const t = P[lang], work = TEXT[lang].work;
   document.documentElement.lang = { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en' }[lang];
-  document.title = t.kicker + ' | Pixelbuild';
+  document.querySelectorAll('a.logo,#back').forEach(a => a.href = '../?lang=' + lang + '#demos');
+  document.getElementById('ctaBtn').href = '../?lang=' + lang + '#contact';
+  document.getElementById('legal').href = '../legal.html?lang=' + lang;
+  document.title = t.kicker + ' | PixelBuild';
   for (const id of ['back', 'kicker', 'title', 'lead', 'ctaTitle', 'ctaText', 'ctaBtn', 'legal']) document.getElementById(id).textContent = t[id];
   document.getElementById('list').innerHTML = PROJECTS.map((p) => {
     const [kind, name, text, items] = t.items[p.key];
     const media = p.media.map((m) => `<img class="${p.wide ? '' : 'phone'}" src="${IMG + m}" alt="${esc(name)}" loading="lazy">`).join('');
-    return `<article class="proj-card">
+    return `<article class="proj-card" id="${p.key}">
       <div class="proj-media${p.wide ? ' wide' : ''}">${media}</div>
       <div>
         <p class="proj-kind">${esc(kind)}</p>
@@ -131,11 +138,20 @@ function render() {
         ${p.demo ? `<p class="proj-note">${esc(t.demoNote)}</p>` : ''}
       </div>
     </article>`;
-  }).join('');
+  }).join('') + SHOWCASES.map(p => `<article class="proj-card" id="${p.key}">
+    <div class="proj-media wide"><img src="${p.cover}" alt="" loading="lazy"></div>
+    <div>
+      <p class="proj-kind">${esc(work[p.key + 'Tag'])}</p>
+      <h2>${p.name}</h2>
+      <p>${esc(work[p.key + 'Text'])}</p>
+      <div class="proj-actions" style="margin-top:18px"><a class="btn btn-primary" href="${p.route}?lang=${lang}${p.hash || ''}">${esc(work[p.key + 'Action'])} →</a></div>
+      <p class="proj-note">${esc(t.demoNote)}</p>
+    </div>
+  </article>`).join('');
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   document.getElementById('year').textContent = new Date().getFullYear();
 }
-document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('ch_lang', lang); } catch (e) {} render(); }));
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; const u = new URL(location.href); u.searchParams.set('lang',lang); history.replaceState(null,'',u); try { localStorage.setItem('ch_lang', lang); } catch (e) {} render(); }));
 render();
 </script>
 </body>

@@ -28,6 +28,8 @@
   }
 
   let lang = pickLang();
+  const fromSera = new URLSearchParams(location.search).get("project") === "sera";
+  const localURL = (path, hash = "") => path + "?lang=" + lang + hash;
 
   // The last words of the headline ("für Ihr KMU.") get the gradient.
   const SPLIT = { de: " für ", fr: " pour ", it: " per ", en: " for " };
@@ -57,7 +59,6 @@
     $("servicesGrid").innerHTML = t.services.items.map((s, i) => `
       <a class="path-card reveal" href="${s.href}">
         <span class="path-icon">${icon(SERVICE_ICONS[i])}</span>
-        ${icon("up", "i-up")}
         <strong>${esc(s.title)}</strong>
         <p>${esc(s.text)}</p>
         <span class="path-price">${esc(s.price)}</span>
@@ -75,12 +76,13 @@
         <a class="btn ${pl.popular ? "btn-primary" : "btn-ghost"} block" href="#contact" data-pick="${pl.pick}">${esc(pl.cta)}</a>
       </article>`).join("");
 
-    // Examples as text only on the homepage; screenshots and live demos live on /projekte (not linked yet).
+    const appLinks = ["projekte/probefahrt/", "projekte/waescherei/", localURL("projekte/", "#talabiyye")];
     $("appsList").innerHTML = t.apps.items.map((it, i) => `
       <article class="app-card reveal">
         <span class="path-icon">${icon(APP_ICONS[i] || "app")}</span>
         <h3>${esc(it.title)}</h3>
         <p>${esc(it.text)}</p>
+        <a href="${appLinks[i]}">${esc(i === 2 ? t.work.project : t.work.tryApp)}</a>
       </article>`).join("");
 
     const c = t.care;
@@ -99,23 +101,33 @@
     $("included").innerHTML = t.included.items.map((x, i) => `<li class="reveal"><span class="inc-icon">${icon(INCLUDED_ICONS[i] || "check")}</span>${esc(x)}</li>`).join("");
     $("faqList").innerHTML = t.faq.items.map(([q, a]) => `<details class="reveal"><summary>${esc(q)}<span class="plus" aria-hidden="true"></span></summary><p>${esc(a)}</p></details>`).join("");
 
-    const need = $("need"), was = need.value || "basic";
+    document.querySelectorAll("[data-local]").forEach(a => { a.href = localURL(a.dataset.local, a.dataset.hash); });
+    document.querySelector(".privacy a").href = localURL("legal.html");
+    const need = $("need"), was = need.value || (fromSera ? "business" : "unsure");
     need.innerHTML = Object.entries(t.contact.needs).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
     need.value = was;
     $("message").placeholder = t.contact.messagePh;
 
     document.querySelectorAll("[data-pick]").forEach((a) => { a.onclick = () => { need.value = a.dataset.pick; setTimeout(() => { try { document.querySelector("#form [name=name]").focus({ preventScroll: true }); } catch (e) {} }, 600); }; });
-    const wa = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(t.contact.waMsg + (SRC ? " (" + SRC + ")" : ""));
+    const wa = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent((fromSera ? t.work.seraRequest : t.work.wa) + (SRC ? " (" + SRC + ")" : ""));
     document.querySelectorAll(".wa-link").forEach((a) => { a.href = wa; });
     $("year").textContent = new Date().getFullYear();
 
+    if (fromSera && !$("message").dataset.edited) $("message").value = t.work.seraRequest;
+    showCafe(lang);
     renderApp();
     watchReveal();
   }
 
+  $("message").addEventListener("input", () => { $("message").dataset.edited = "1"; });
   $("langSelect").addEventListener("change", (e) => {
     lang = e.target.value;
     try { localStorage.setItem("ch_lang", lang); } catch (err) {}
+    const u = new URL(location.href);
+    u.searchParams.set("lang", lang);
+    history.replaceState(null, "", u);
+    $("formNote").textContent = "";
+    closeMenu();
     render();
   });
 
@@ -128,40 +140,62 @@
     toggle.setAttribute("aria-expanded", String(open));
   });
   links.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (links.classList.contains("open")) { closeMenu(); toggle.focus(); }
+    if (!$("cafeBooking").hidden) closeSample();
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".navbar")) closeMenu(); });
 
-  /* ---------- Hero sample ----------
-     "Website": a small café site whose text switches between the four languages on its own
-     (or when a language is tapped). "App": a test-drive list for a garage. Same in every page language. */
+  // Self-contained café preview. A guest can try the interaction without leaving the page.
   const CAFE = {
-    de: { nav: ["Menü", "Über uns", "Kontakt"], title: "Frischer Kaffee, mitten in Baden.", sub: "Täglich ab 7 Uhr · Hausgemachte Gipfeli", cta: "Tisch reservieren" },
-    fr: { nav: ["Carte", "À propos", "Contact"], title: "Du café frais, au cœur de Baden.", sub: "Tous les jours dès 7 h · Croissants maison", cta: "Réserver une table" },
-    it: { nav: ["Menù", "Chi siamo", "Contatto"], title: "Caffè fresco, nel cuore di Baden.", sub: "Tutti i giorni dalle 7 · Cornetti fatti in casa", cta: "Prenota un tavolo" },
-    en: { nav: ["Menu", "About", "Contact"], title: "Fresh coffee in the heart of Baden.", sub: "Daily from 7 am · Homemade croissants", cta: "Book a table" }
+    de: ["Kaffee & Gipfeli", "In Baden · Täglich ab 7 Uhr", "Tisch reservieren", "Tisch für zwei", "Uhrzeit wählen · Nur eine Demo", "Demo · Tisch reserviert um ", "Schliessen"],
+    fr: ["Café et croissants", "À Baden · Tous les jours dès 7 h", "Réserver une table", "Table pour deux", "Choisissez une heure · Démo", "Démo · Table réservée à ", "Fermer"],
+    it: ["Caffè e cornetti", "A Baden · Ogni giorno dalle 7", "Prenota un tavolo", "Tavolo per due", "Scegli un orario · Solo demo", "Demo · Tavolo prenotato alle ", "Chiudi"],
+    en: ["Coffee & croissants", "Baden · Open daily from 7 am", "Book a table", "Table for two", "Choose a time · Demo only", "Demo · Table booked for ", "Close"]
   };
   const DRIVES = [["VW Golf GTI", "M. Keller", "09:30", true], ["Škoda Octavia", "L. Rossi", "11:00", true], ["Audi Q3", "S. Meier", "14:15", false]];
-  let cafeLang = "de", cycle = null, userPicked = false;
-
-  $("mLangs").innerHTML = LANGS.map((l) => `<button type="button" data-cafe="${l}">${l.toUpperCase()}</button>`).join("");
+  let cafeLang = lang, pickedTime = "";
+  $("mLangs").innerHTML = LANGS.map(l => `<button type="button" lang="${l}" data-cafe="${l}">${l.toUpperCase()}</button>`).join("");
+  $("cafeTimes").innerHTML = ["08:00","09:30","11:00"].map(time =>
+    `<button type="button" aria-pressed="false">${time}</button>`).join("");
   function showCafe(l) {
     cafeLang = l;
-    const c = CAFE[l], box = $("viewSite");
-    box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap");
-    $("mNav").innerHTML = c.nav.map((n) => `<i>${esc(n)}</i>`).join("");
-    $("mTitle").textContent = c.title;
-    $("mSub").textContent = c.sub;
-    $("mCta").textContent = c.cta;
-    $("mLangs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cafe === l)));
+    const [title, sub, action, heading, hint, done, close] = CAFE[l];
+    $("viewSite").lang = l;
+    $("mTitle").textContent = title;
+    $("mSub").textContent = sub;
+    $("mCta").textContent = action;
+    $("cafeHeading").textContent = heading;
+    $("cafeClose").setAttribute("aria-label", close);
+    $("cafeTimes").setAttribute("aria-label", heading);
+    $("cafeHint").textContent = pickedTime ? done + pickedTime : hint;
+    $("mLangs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cafe === l)));
   }
-  $("mLangs").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    userPicked = true; stopCycle(); showCafe(b.dataset.cafe);
+  $("mLangs").addEventListener("click", e => {
+    const b = e.target.closest("[data-cafe]");
+    if (b) showCafe(b.dataset.cafe);
   });
-  function startCycle() {
-    if (calm || userPicked || cycle) return;
-    cycle = setInterval(() => showCafe(LANGS[(LANGS.indexOf(cafeLang) + 1) % LANGS.length]), 2600);
+  function closeSample() {
+    $("cafeBooking").hidden = true;
+    $("mCta").removeAttribute("inert");
+    $("mCta").setAttribute("aria-expanded","false");
+    $("mCta").focus({preventScroll:true});
   }
-  function stopCycle() { clearInterval(cycle); cycle = null; }
+  $("mCta").onclick = () => {
+    $("cafeBooking").hidden = false;
+    $("mCta").setAttribute("aria-expanded","true");
+    $("mCta").setAttribute("inert","");
+    $("cafeTimes").firstElementChild.focus({preventScroll:true});
+  };
+  $("cafeClose").onclick = closeSample;
+  $("cafeTimes").onclick = e => {
+    const slot = e.target.closest("button");
+    if (!slot) return;
+    pickedTime = slot.textContent;
+    for (const b of $("cafeTimes").children) b.setAttribute("aria-pressed", String(b === slot));
+    $("cafeHint").textContent = CAFE[cafeLang][5] + pickedTime;
+  };
 
   function renderApp() {
     const s = TEXT[lang].show;
@@ -175,14 +209,8 @@
     $("viewSwitch").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     $("viewSite").hidden = app;
     $("viewApp").hidden = !app;
-    $("mockUrl").textContent = app ? "app.garage-muster.ch" : "cafe-linde.ch";
-    app ? stopCycle() : startCycle();
+    $("mockUrl").textContent = app ? "Garage Muster" : "Café Linde · Baden";
   });
-
-  // Only animate the sample while it is on screen.
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([en]) => { en.isIntersecting && !$("viewSite").hidden ? startCycle() : stopCycle(); }).observe($("showcase"));
-  } else startCycle();
 
   /* ---------- Cards rise into view (decoration only; content is visible without it) ---------- */
   let revealer = null;
@@ -203,7 +231,7 @@
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target, t = TEXT[lang].contact, note = $("formNote"), btn = f.querySelector("button[type=submit]");
-    if (f._honey.value) return;
+    if (f._honey.value || btn.disabled) return;
     if (!f.name.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { note.textContent = t.required; note.className = "form-note err"; return; }
     const data = {
       name: f.name.value.trim(), business: f.business.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
@@ -212,14 +240,15 @@
       _subject: `${t.subject}: ${TEXT.en.contact.needs[f.need.value] || ""} — ${f.business.value.trim() || f.name.value.trim()}`,
       _replyto: f.email.value.trim(), _template: "table", _captcha: "false"
     };
+    $("langSelect").disabled = true;
     btn.disabled = true; const label = btn.textContent; btn.textContent = t.sending; note.textContent = "";
     try {
       const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-      if (!r.ok) throw new Error(r.status);
+      if (!r.ok || String((await r.json()).success) !== "true") throw new Error("Request was not accepted");
       f.reset(); note.textContent = t.ok; note.className = "form-note ok";
     } catch (err) {
       note.innerHTML = `${esc(t.err)} <a href="mailto:${SITE.email}">${SITE.email}</a>`; note.className = "form-note err";
-    } finally { btn.disabled = false; btn.textContent = label; }
+    } finally { $("langSelect").disabled = false; btn.disabled = false; btn.textContent = label; }
   });
 
   // Phones: a small bar with the main action appears once the visitor has scrolled past the top, and hides at the form.
@@ -233,8 +262,8 @@
     sticky.querySelectorAll("a").forEach((a) => a.tabIndex = show ? 0 : -1);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
 
-  showCafe("de");
   render();
   onScroll();
 })();
