@@ -1,62 +1,35 @@
-# Pixelbuild: how to update and deploy pixelbuild.ch
+# Publishing PixelBuild
 
-Handover for Astra (and anyone else who updates the site).
+**Pushing or merging into main automatically deploys pixelbuild.ch and www.pixelbuild.ch.** Cloudflare Workers Builds watches the [PixelBuild repository](https://github.com/nadimghazal71-code/pixelbuild). Preview builds are disabled. Use a separate branch for unfinished work.
 
-## What the site is
+## Routine updates
 
-- Plain static files: HTML, CSS and JavaScript. There is no build step and no framework.
-- The code lives on GitHub in the private repo **nadimghazal71-code/pixelbuild**.
-- It runs on **Cloudflare** as a Worker named `pixelbuild`, on pixelbuild.ch and www.pixelbuild.ch.
-- **Pushing to GitHub does not change the live site.** Only the deploy command below does.
-- Two people deploy, so follow the rules in the next section. Otherwise one person's upload silently wipes out the other person's changes.
+Install Git and Node.js. Clone the repository once with `git clone https://github.com/nadimghazal71-code/pixelbuild.git`. You need GitHub write access. No local Cloudflare login is needed for routine updates.
 
-## The rules
+From the repository folder, start with a clean working tree.
 
-1. **Only `main` goes live.** Work on a branch if you like, but merge it into `main` before you deploy.
-2. **Pull before you start, push before you deploy.** The deploy script refuses to run if your `main` is behind GitHub, or has commits that aren't on GitHub yet.
-3. **Commit before you deploy.** The script also refuses if you have uncommitted changes.
-4. **Tell Nadim** what you changed and deployed, with a short WhatsApp message.
-
-## One-time setup
-
-You need:
-
-- [Git](https://git-scm.com) and [Node.js](https://nodejs.org) (version 18 or newer).
-- **GitHub:** Nadim adds you as a collaborator (repo → Settings → Collaborators). Accept the invitation email.
-- **Cloudflare:** Nadim invites your email to his Cloudflare account (Manage account → Members) with a role that can edit Workers. Accept the invitation email.
-
-Then run:
-
-```
-git clone https://github.com/nadimghazal71-code/pixelbuild.git
-cd pixelbuild
-npx wrangler login
+```sh
+git switch main
+git pull --ff-only
 ```
 
-`wrangler login` opens a browser window. Log in to Cloudflare there and allow access. You only do this once per computer.
+Make your changes and preview them on desktop and at phone width. Stage the intended files, review the staged diff, then commit and push. For example, for a text change in content.js, run
 
-## Every time you change something
-
-```
-git checkout main
-git pull
-```
-
-Make your changes, then preview them (see the next section) on desktop **and** on a phone-sized window.
-
-```
-git add -A
-git commit -m "Say in plain words what changed"
-git push
-node scripts/deploy.mjs
+```sh
+git add content.js
+git diff --cached
+git commit -m "Update homepage text"
+git push origin main
 ```
 
-On Windows you can also double-click `deploy.cmd`, which runs the same script.
+Check the Cloudflare build for that commit in GitHub or in Workers & Pages → pixelbuild. Confirm the deployment is ready and check [the live site](https://pixelbuild.ch). Tell Nadim what changed. Do not run deploy.cmd after pushing.
 
-The script checks the rules above, copies the site into `deploy/public` and uploads it. Then it prints **"Live on https://pixelbuild.ch"**. Open the site on your phone to check it.
+## Production configuration
 
-- To check without uploading: `node scripts/deploy.mjs --dry-run`
-- `--force` skips the git checks. Only use it if Nadim says so.
+- The production branch is `main`. The Worker is `pixelbuild`.
+- The build command is `node scripts/deploy.mjs --dry-run --force`. It prepares the static files in `deploy/public` without uploading them. The force flag skips local branch and sync checks in Cloudflare's checkout.
+- The deploy command is `npx --yes wrangler@4.177.0 deploy --config deploy/wrangler.jsonc`. It uploads the prepared site.
+- For a local packaging check on clean, synced main, run `node scripts/deploy.mjs --dry-run`.
 
 ## Preview on your computer
 
@@ -92,15 +65,6 @@ Everything committed in git, **except** `brand/`, `preview/`, `scripts/`, the `.
 
 ## If something goes wrong
 
-- **"You are on branch …" / "uncommitted changes" / "newer commits on GitHub":** do what the message says, then run the script again.
-- **Wrangler says you are not logged in, or "not authorized":** run `npx wrangler login` again. If it still fails, ask Nadim to check your Cloudflare membership.
-- **The site looks broken after a deploy:** go back to the last good version and deploy that:
+Check the Cloudflare build log for the pushed commit. Fix the issue and push again. If a live change needs to be undone, revert the offending commit on the latest main and push the revert. Coordinate emergency rollbacks with Nadim since the next push publishes main again.
 
-  ```
-  git revert HEAD
-  git push
-  node scripts/deploy.mjs
-  ```
-
-  Then tell Nadim. You can also roll back in the Cloudflare dashboard: Workers & Pages → pixelbuild → Deployments.
-- **Don't touch:** DNS, email routing, or anything else in the Cloudflare dashboard. Nadim handles those.
+Reserve `deploy.cmd` or `node scripts/deploy.mjs` for coordinated manual recovery if automatic builds are unavailable. Manual uploads require Cloudflare access, `npx wrangler login` and a clean main synced with GitHub. Leave DNS, email routing and unrelated Workers unchanged.
