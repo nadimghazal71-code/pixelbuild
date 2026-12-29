@@ -61,12 +61,31 @@
   const box = (x, y, a, b, c, d) => x >= a && x <= c && y >= b && y <= d;
   const edge = (x, y, a, b, c, d) => box(x, y, a, b, c, d) && (x === a || x === c || y === b || y === d);
 
+  // Front silhouette of the current PB voxel mark, from the studio model.
+  const logo = [
+    "............###.........",
+    "............###.........",
+    "............###.........",
+    "............###.........",
+    "....####....###.####....",
+    "..########..##########..",
+    ".##########.###########.",
+    ".###....#...####....###.",
+    "###.........####.....###",
+    "###.......####.......###",
+    "###.......####.......###",
+    "###.....####.........###",
+    "####....####...#....###.",
+    "##########...##########.",
+    "##########....########..",
+    "###.####........####....",
+    "###.....................",
+    "###.....................",
+    "###.....................",
+    "###....................."
+  ];
   const MODELS = {
-    // The PixelBuild mark, exactly as in the logo: two interlocking corners
-    mark: (n) => voxels(n, 1.55, [16, 16, 4], (x, y) => {
-      const c = x >> 2, r = 3 - (y >> 2);
-      return (r === 0 && c < 3) || (c === 0 && r < 3) ? 1 : (c === 3 && r > 0) || (r === 3 && c > 0) ? 2 : 0;
-    }),
+    mark: (n) => voxels(n, 2.15, [24, 20, 4], (x, y) => logo[19-y][x] === "#" ? 1 : 0),
     cup: (n) => voxels(n, 1.95, [30, 30, 24], (x, y, z) => {
       const r = Math.hypot(x + .5 - 12, z + .5 - 12), R = 5.4 + (y - 2) * .27;
       if (y === 0) return r < 11.6 && r > 3 ? 1 : 0;
@@ -245,9 +264,19 @@
 
   /* ---------- Scenes: what is built and how the camera looks at it ----------
      f = zoom per form, off = position on screen (right, up), yaw / pit = angle, sw = how far it sways */
+  // Centre the saucer and wheels as well as the main body during every rotation.
+  const heroForms = () => {
+    const w = models(34000, "mark", "cup", "scissors", "car")();
+    for (const k of [1,3]) {
+      const form=w.forms[k];
+      for (let i=1; i<form.length; i+=4) form[i]+=k===1 ? .14 : .16;
+    }
+    return w;
+  };
   const SCENES = {
-    hero: { make: models(34000, "mark", "cup", "scissors", "car"), f: [2.75, 2.55, 2.6, 2.5], off: [.44, .06], nf: .98, yaw: [-.45, .3, -.35, -.42], pit: [.16, .3, .06, .17], sw: .4, dust: 1,
-      tags: [[[0, 0, 0]], [[.72, .72, .2]], [[.6, .62, .2]], [[.35, .74, .4]]] },
+    hero: { make: heroForms,
+      f: [2.93, 2.48, 2.84, 2.72], off: [0, 0], nf: .98, yaw: [-.36, .3, -.28, -.42],
+      pit: [.22, .3, .08, .17], sw: .25, move: .72, dust: 1 },
     lake: { make: lake, f: [2.6], off: [.16, -.1], noff: [-.05, -.1], nf: .62, yaw: [0], pit: [.09], sw: .05, move: .3 },
     laundry: { make: models(26000, "washer", "shirt", "van"), f: [2.55, 2.4, 2.5], off: [-.42, .02], nf: .92, yaw: [-.45, .3, -.4], pit: [.2, .08, .16], sw: .3 },
     swiss: { make: swiss, f: [2.35], off: [0, .02], nf: .84, yaw: [0], pit: [.82], sw: .16, move: .5 },
@@ -285,13 +314,16 @@ void main(){
   lit=l*(g==2.||g==4.?1.:.42+.62*near);
   gl_Position=vec4(h,0.,1.);gl_PointSize=clamp(px*(.75+.8*fract(s*29.))*3.6/z,1.,px*2.6);
 }`;
-  const FRAG = "precision mediump float;varying vec3 col;varying float lit;void main(){gl_FragColor=vec4(col*lit,0.);}";
+  const FRAG = "precision mediump float;varying vec3 col;varying float lit;uniform float opacity;void main(){gl_FragColor=vec4(col*lit,lit*opacity);}";
 
   class Scene {
     constructor(el) {
       this.el = el; this.v = SCENES[el.dataset.scene]; this.k = 0; this.t = 1; this.sun = [0, 0]; this.sunTo = [0, 0];
       this.reg = [1, 1, 1, 1]; this.regTo = [1, 1, 1, 1]; this.ptr = [9, 9]; this.want = [0, 0]; this.tags = $$("[data-tag]", el.parentElement);
-      this.frame = (n) => { this.raf = 0; if (!this.on || document.hidden || !this.gl) return; this.draw(n / 1000); if (!calm.matches) this.wake(); };
+      this.hero = el.dataset.scene === "hero";
+      this.frame = (n) => { this.raf = 0; if (!this.on || document.hidden || !(this.gl || this.ctx)) return;
+        if (!this.ctx || !this.last || n / 1000 - this.last >= .032 || this.paused || calm.matches) this.draw(n / 1000);
+        if (!calm.matches && !this.paused) this.wake(); };
       new IntersectionObserver((x) => {
         this.on = x[x.length - 1].isIntersecting;
         if (this.on) { this.last=0; if (!this.gl && !this.dead) this.start(); this.wake(); }
@@ -303,16 +335,20 @@ void main(){
       calm.addEventListener("change", () => this.wake());
       const host = el.closest("section");
       host.addEventListener("pointermove", (e) => {
-        if (e.pointerType === "touch") return;
+        if (e.pointerType === "touch" || this.paused || calm.matches) return;
         const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 2 - 1, y = 1 - (e.clientY - b.top) / b.height * 2, m = this.v.move || 1;
         this.ptr = [x, y]; this.want = [clamp(x, -1, 1) * .4 * m, -clamp(y, -1, 1) * .2 * m];
       }, { passive: true });
       host.addEventListener("pointerleave", () => { this.ptr = [9, 9]; this.want = [0, 0]; });
     }
-    wake() { if (this.on && this.gl && !this.raf && !document.hidden) { this.raf = requestAnimationFrame(this.frame); } }
+    wake() { if (this.on && (this.gl || this.ctx) && !this.raf && !document.hidden) { this.raf = requestAnimationFrame(this.frame); } }
     start() {
       const gl = this.gl = this.el.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" });
-      if (!gl) { this.dead = true; this.el.hidden = true; return; }
+      if (!gl) { this.dead = true; this.fallback(); return; }
+      this.initPoints();
+      this.linkProgram(gl);
+    }
+    initPoints() {
       if (!this.w) {
         const w = this.w = this.v.make(), extra = this.v.dust ? count(800) : 0;
         if (extra) { // a few loose pixels floating around the hero
@@ -322,10 +358,13 @@ void main(){
         }
         this.s = new Float32Array(w.n).map(rnd);
       }
+    }
+    linkProgram(gl) {
       const make = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
       const P = gl.createProgram(); gl.attachShader(P, make(gl.VERTEX_SHADER, VERT)); gl.attachShader(P, make(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(P);
-      if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { this.dead = true; this.gl = null; this.el.hidden = true; return; }
+      if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { this.dead = true; this.gl = null; this.fallback(); return; }
       this.el.parentElement.classList.add("ready");gl.useProgram(P); this.u = {};
+      gl.uniform1f(gl.getUniformLocation(P, "opacity"),this.hero ? 1 : 0);
       for (const n of ["t", "m", "asp", "px", "f", "rot", "off", "ptr", "sun", "reg"]) this.u[n] = gl.getUniformLocation(P, n);
       const buffer = (n, data, size) => {
         const b = gl.createBuffer(), l = gl.getAttribLocation(P, n);
@@ -336,23 +375,77 @@ void main(){
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       this.rot = [this.v.yaw[this.k], this.v.pit[this.k]]; this.sun = this.sunTo.slice();
     }
+    fallback() {
+      if (!this.hero) { this.el.hidden = true; return; }
+      this.el.style.visibility = "hidden";
+      // Use the same 3D models and perspective if WebGL is unavailable.
+      const canvas = document.createElement("canvas");
+      this.ctx = canvas.getContext("2d");
+      if (!this.ctx) return;
+      this.el.after(canvas);
+      this.initPoints();
+      this.rot = [this.v.yaw[this.k], this.v.pit[this.k]];
+      this.A = this.B = this.w.forms[this.k];
+      this.el.parentElement.classList.add("ready");
+    }
+    drawPoints(W,H,f) {
+      const ctx = this.ctx, c = ctx.canvas;
+      if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+      // Batch into one image upload instead of thousands of individual draw calls.
+      if (!this.image || this.image.width !== W || this.image.height !== H) this.image=ctx.createImageData(W,H);
+      const pixels=this.image.data;
+      pixels.fill(0);
+      const [yaw,tilt] = this.rot, C = Math.cos(yaw), S = Math.sin(yaw), K = Math.cos(tilt), T = Math.sin(tilt);
+      const size = Math.max(1.2, H / 285), count = Math.min(this.w.n, narrow.matches ? 9200 : 16500);
+      const palette = [[3,52,158],[13,103,223],[31,162,250],[86,201,255],[180,241,255]];
+      const stride = this.w.n / count;
+      for (let j=0; j<count; j++) {
+        const i = Math.floor(j*stride), a = i*4, seed = this.s[i];
+        let t = clamp(this.t*1.7-seed*.7,0,1);
+        t = t*t*(3-2*t);
+        const fly = t===1 ? 0 : Math.sin(t*Math.PI)*.5;
+        const x = this.A[a]*(1-t)+this.B[a]*t + (fly ? fly*Math.sin(seed*91) : 0);
+        const y = this.A[a+1]*(1-t)+this.B[a+1]*t + (fly ? fly*Math.cos(seed*57) : 0);
+        const z = this.A[a+2]*(1-t)+this.B[a+2]*t + (fly ? fly*Math.sin(seed*133) : 0);
+        const d = C*z-S*x, depth = K*d+T*y, scale=H*.5*f/(3.6-depth);
+        const px = W*.5+(C*x+S*z)*scale, py = H*.5-(K*y-T*d)*scale;
+        const light = this.B[a+3]>1.5 ? 4 : clamp(Math.floor(1.45+depth*2+seed),0,3);
+        const color=palette[light], r=Math.max(1,Math.round(size*(.7+.6*seed)));
+        const left=Math.floor(px), top=Math.floor(py);
+        if (left<0 || top<0 || left+r>W || top+r>H) continue;
+        for(let row=0; row<r; row++) {
+          let offset=((top+row)*W+left)*4;
+          for(let col=0; col<r; col++,offset+=4) {
+            if (!pixels[offset+3]) {
+              pixels[offset]=color[0]; pixels[offset+1]=color[1]; pixels[offset+2]=color[2];
+              pixels[offset+3]=130+seed*115;
+            } else {
+              pixels[offset]+=color[0]*.6; pixels[offset+1]+=color[1]*.45; pixels[offset+2]=255;
+              pixels[offset+3]=255;
+            }
+          }
+        }
+      }
+      ctx.putImageData(this.image,0,0);
+    }
     go(k) { // rebuild into form k, starting from wherever each pixel is now
       if (k === this.k) return;
-      this.k = k; if (!this.gl) return;
+      this.k = k; if (!this.gl && !this.ctx) return;
       const gl = this.gl, { A, B, s, t } = this, x = new Float32Array(A.length);
       for (let i = 0; i < s.length; i++) {
         let u = clamp(t * 1.7 - s[i] * .7, 0, 1); u = u * u * (3 - 2 * u);
         for (let j = i * 4; j < i * 4 + 4; j++) x[j] = A[j] + (B[j] - A[j]) * u;
       }
       this.A = x; this.B = this.w.forms[k]; this.t = 0;
+      if (this.ctx) { this.wake(); return; }
       gl.bindBuffer(gl.ARRAY_BUFFER, this.ba); gl.bufferData(gl.ARRAY_BUFFER, this.A, gl.DYNAMIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, this.bb); gl.bufferData(gl.ARRAY_BUFFER, this.B, gl.DYNAMIC_DRAW);
       this.wake();
     }
     draw(now) {
-      const { gl, el, u, v, k } = this, still = calm.matches, dt = Math.min(.05, this.last ? now - this.last : .016); this.last = now;
-      const m = still ? 4 : now % 3000, W0 = el.clientWidth, H0 = el.clientHeight; if (!W0 || !H0) return;
-      const dpr = Math.min(narrow.matches ? 2 : 1.75, devicePixelRatio || 1), W = Math.round(W0 * dpr), H = Math.round(H0 * dpr);
+      const { gl, el, u, v, k } = this, still = calm.matches || this.paused, dt = Math.min(this.hero ? .25 : .05, this.last ? now - this.last : .016); this.last = now;
+      const m = still ? 4 : now % 3000, W0 = (this.ctx?.canvas || el).clientWidth, H0 = (this.ctx?.canvas || el).clientHeight; if (!W0 || !H0) return;
+      const dpr = Math.min(this.ctx ? 1.5 : narrow.matches ? 2 : 1.75, devicePixelRatio || 1), W = Math.round(W0 * dpr), H = Math.round(H0 * dpr);
       if (el.width !== W || el.height !== H) { el.width = W; el.height = H; }
       const asp = W / H, wide = !narrow.matches, off = wide ? v.off : v.noff || [0, 0], fit = v.off[0] ? 1.6 : 1.05, ease = still ? 1 : 1 - Math.pow(.001, dt * .55);
       const f = v.f[k] * (wide ? Math.min(1, asp / fit) : v.nf * Math.min(1, asp / .95));
@@ -361,6 +454,7 @@ void main(){
       this.rot[0] += (yaw - this.rot[0]) * ease; this.rot[1] += (pit - this.rot[1]) * ease;
       for (let i = 0; i < 2; i++) this.sun[i] += (this.sunTo[i] - this.sun[i]) * (still ? 1 : Math.min(1, dt * 8));
       for (let i = 0; i < 4; i++) this.reg[i] += (this.regTo[i] - this.reg[i]) * (still ? 1 : Math.min(1, dt * 5));
+      if (this.ctx) { this.drawPoints(W,H,f); return; }
       gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(u.t, this.t); gl.uniform1f(u.m, m); gl.uniform1f(u.asp, asp); gl.uniform1f(u.f, f); gl.uniform1f(u.px, dpr * (wide ? 1.75 : 1.35));
       gl.uniform2f(u.rot, ...this.rot); gl.uniform2f(u.off, ...off); gl.uniform2f(u.ptr, ...(still ? [9, 9] : this.ptr)); gl.uniform2f(u.sun, ...this.sun); gl.uniform4f(u.reg, ...this.reg);
@@ -378,6 +472,8 @@ void main(){
 
   const scenes = {};
   $$("canvas[data-scene]").forEach((el) => { scenes[el.dataset.scene] = new Scene(el); });
+
+  PB.hero = scenes.hero;
 
   /* ---------- Controls ---------- */
   // A row of buttons that rebuilds a scene. It plays by itself until the visitor picks one.

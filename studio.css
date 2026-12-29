@@ -25,15 +25,16 @@
 .actions .icon{width:17px}
 .art{position:relative;display:grid;align-items:center;justify-items:center;isolation:isolate}
 .scene{width:100%;position:relative;aspect-ratio:1/.82}
-.floating{position:absolute;inset:0 4%;filter:drop-shadow(0 15px 30px #006fff3d);animation:float 6s ease-in-out infinite}
+.floating{position:absolute;inset:0;pointer-events:none}
 .floating img,.floating canvas{width:100%;height:auto;position:absolute;top:0;left:0}
 .gridground{position:absolute;inset:-32% -45%;background:linear-gradient(90deg,#559dfc1a 1px,transparent 1px),linear-gradient(#559dfc1a 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 49% 57%,#000 26%,transparent 91%);pointer-events:none}
 .flare{position:absolute;inset:84% 8% -4%;background:radial-gradient(ellipse,#1d94ff4d,transparent 69%);transform:rotate(-6deg);pointer-events:none}
-.particles i{height:var(--s);width:var(--s);position:absolute;background:#7ddaff;box-shadow:0 0 8px #56c6ff;animation:float 6s ease-in-out infinite}
-.particles .chunk{background:linear-gradient(155deg,#4cceff,#0d65e3);transform:skewY(-15deg);box-shadow:0 0 20px #439aff80}
-.chunk:before,.chunk:after{content:'';position:absolute;inset:0;background:#9ceaff;transform:skewX(44deg) scaleY(.44);transform-origin:top left;top:-44%;bottom:44%;left:-42%;right:42%}
-.chunk:after{inset:0;transform-origin:left bottom;transform:skewY(46deg) scaleX(.42);left:-42%;right:42%;top:-44%;bottom:44%;background:#205bcc}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.art .floating canvas{height:100%}
+.art .floating.ready #still{display:none}
+#motion{position:absolute;right:0;bottom:66px;display:grid;place-items:center;border:1px solid #a4cbff30;border-radius:50%;width:36px;height:36px;background:#0a1a32cf;color:#b9e4ff}
+#motion:hover{background:#163862;color:white}
+#motion::after{content:"";width:11px;height:12px;border-inline:3px solid}
+#motion.paused::after{width:0;height:0;border:6px solid transparent;border-left:10px solid;margin-right:-9px}
 .picker{position:relative;display:flex;align-items:stretch;justify-content:center;border:1px solid #a4cbff30;border-radius:14px;padding:5px;background:#0a1a32cf;box-shadow:0 10px 38px #020b1c55}
 .picker button{display:flex;gap:7px;align-items:center;justify-content:center;padding:0 clamp(10px,1vw,18px);min-height:42px;font-size:14px;border-radius:9px;font-weight:500;color:#b4c6de;transition:background .25s}
 .picker button:hover{color:white}
