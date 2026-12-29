@@ -321,6 +321,7 @@ void main(){
       this.el = el; this.v = SCENES[el.dataset.scene]; this.k = 0; this.t = 1; this.sun = [0, 0]; this.sunTo = [0, 0];
       this.reg = [1, 1, 1, 1]; this.regTo = [1, 1, 1, 1]; this.ptr = [9, 9]; this.want = [0, 0]; this.tags = $$("[data-tag]", el.parentElement);
       this.hero = el.dataset.scene === "hero";
+      this.map = el.dataset.scene === "swiss";
       this.frame = (n) => { this.raf = 0; if (!this.on || document.hidden || !(this.gl || this.ctx)) return;
         if (!this.ctx || !this.last || n / 1000 - this.last >= .032 || this.paused || calm.matches) this.draw(n / 1000);
         if (!calm.matches && !this.paused) this.wake(); };
@@ -330,8 +331,9 @@ void main(){
       }, { rootMargin: "120px" }).observe(el);
       document.addEventListener("visibilitychange", () => this.wake());
       addEventListener("resize", () => this.wake(), { passive: true });
-      el.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.el.parentElement.classList.remove("ready");this.gl = null; });
-      el.addEventListener("webglcontextrestored", () => { this.start(); this.wake(); });
+      el.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.el.parentElement.classList.remove("ready"); this.gl = null;
+        if (this.map) { this.dead=true; this.fallback(); this.wake(); } });
+      el.addEventListener("webglcontextrestored", () => { if (!this.ctx) { this.start(); this.wake(); } });
       calm.addEventListener("change", () => this.wake());
       const host = el.closest("section");
       host.addEventListener("pointermove", (e) => {
@@ -343,7 +345,9 @@ void main(){
     }
     wake() { if (this.on && (this.gl || this.ctx) && !this.raf && !document.hidden) { this.raf = requestAnimationFrame(this.frame); } }
     start() {
-      const gl = this.gl = this.el.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" });
+      let gl;
+      try { gl = this.gl = this.el.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" }); }
+      catch { this.gl = null; }
       if (!gl) { this.dead = true; this.fallback(); return; }
       this.initPoints();
       this.linkProgram(gl);
@@ -364,7 +368,7 @@ void main(){
       const P = gl.createProgram(); gl.attachShader(P, make(gl.VERTEX_SHADER, VERT)); gl.attachShader(P, make(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(P);
       if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { this.dead = true; this.gl = null; this.fallback(); return; }
       this.el.parentElement.classList.add("ready");gl.useProgram(P); this.u = {};
-      gl.uniform1f(gl.getUniformLocation(P, "opacity"),this.hero ? 1 : 0);
+      gl.uniform1f(gl.getUniformLocation(P, "opacity"),(this.hero || this.map) ? 1 : 0);
       for (const n of ["t", "m", "asp", "px", "f", "rot", "off", "ptr", "sun", "reg"]) this.u[n] = gl.getUniformLocation(P, n);
       const buffer = (n, data, size) => {
         const b = gl.createBuffer(), l = gl.getAttribLocation(P, n);
@@ -376,10 +380,12 @@ void main(){
       this.rot = [this.v.yaw[this.k], this.v.pit[this.k]]; this.sun = this.sunTo.slice();
     }
     fallback() {
-      if (!this.hero) { this.el.hidden = true; return; }
+      if (!this.hero && !this.map) { this.el.hidden = true; return; }
       this.el.style.visibility = "hidden";
       // Use the same 3D models and perspective if WebGL is unavailable.
       const canvas = document.createElement("canvas");
+      canvas.className = this.el.className;
+      canvas.setAttribute("aria-hidden", "true");
       this.ctx = canvas.getContext("2d");
       if (!this.ctx) return;
       this.el.after(canvas);
@@ -388,7 +394,7 @@ void main(){
       this.A = this.B = this.w.forms[this.k];
       this.el.parentElement.classList.add("ready");
     }
-    drawPoints(W,H,f) {
+    drawPoints(W,H,f,m,off) {
       const ctx = this.ctx, c = ctx.canvas;
       if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
       // Batch into one image upload instead of thousands of individual draw calls.
@@ -396,7 +402,8 @@ void main(){
       const pixels=this.image.data;
       pixels.fill(0);
       const [yaw,tilt] = this.rot, C = Math.cos(yaw), S = Math.sin(yaw), K = Math.cos(tilt), T = Math.sin(tilt);
-      const size = Math.max(1.2, H / 285), count = Math.min(this.w.n, narrow.matches ? 9200 : 16500);
+      const size = this.map ? Math.max(1.25,H/205) : Math.max(1.2,H/285);
+      const count = Math.min(this.w.n, this.map ? (narrow.matches ? 15500 : 30000) : (narrow.matches ? 9200 : 16500));
       const palette = [[3,52,158],[13,103,223],[31,162,250],[86,201,255],[180,241,255]];
       const stride = this.w.n / count;
       for (let j=0; j<count; j++) {
@@ -408,7 +415,28 @@ void main(){
         const y = this.A[a+1]*(1-t)+this.B[a+1]*t + (fly ? fly*Math.cos(seed*57) : 0);
         const z = this.A[a+2]*(1-t)+this.B[a+2]*t + (fly ? fly*Math.sin(seed*133) : 0);
         const d = C*z-S*x, depth = K*d+T*y, scale=H*.5*f/(3.6-depth);
-        const px = W*.5+(C*x+S*z)*scale, py = H*.5-(K*y-T*d)*scale;
+        const px = W*.5*(1+off[0])+(C*x+S*z)*scale, py = H*.5*(1-off[1])-(K*y-T*d)*scale;
+        if (this.map) {
+          // Region weights, arc pulses and labels share the WebGL scene's geometry.
+          const group=this.w.e[2*i], key=this.w.e[2*i+1];
+          const region=group===7, arc=group===4, peak=this.B[a+3]>1.5;
+          const lit=region ? this.reg[key] : 1;
+          const phase=key-m*.24, pulse=arc && phase-Math.floor(phase)<.08;
+          const r=Math.max(1,Math.round(size*(pulse?1.55:arc?.63:.64+seed*.64)));
+          const left=Math.floor(px), top=Math.floor(py);
+          if(left<0||top<0||left+r>W||top+r>H)continue;
+          const brightness=(.65+seed*.35)*(.18+.82*lit);
+          const lum=arc?(pulse?1:.46):brightness;
+          const R=(peak?207:24)*lum, G=(peak?241:165+70*seed)*lum, B=255*lum;
+          for(let row=0;row<r;row++){
+            let o=((top+row)*W+left)*4;
+            for(let col=0;col<r;col++,o+=4){
+              pixels[o]+=R;pixels[o+1]+=G;pixels[o+2]+=B;
+              pixels[o+3]+=arc?225:150+80*lit;
+            }
+          }
+          continue;
+        }
         const light = this.B[a+3]>1.5 ? 4 : clamp(Math.floor(1.45+depth*2+seed),0,3);
         const color=palette[light], r=Math.max(1,Math.round(size*(.7+.6*seed)));
         const left=Math.floor(px), top=Math.floor(py);
@@ -448,23 +476,26 @@ void main(){
       const dpr = Math.min(this.ctx ? 1.5 : narrow.matches ? 2 : 1.75, devicePixelRatio || 1), W = Math.round(W0 * dpr), H = Math.round(H0 * dpr);
       if (el.width !== W || el.height !== H) { el.width = W; el.height = H; }
       const asp = W / H, wide = !narrow.matches, off = wide ? v.off : v.noff || [0, 0], fit = v.off[0] ? 1.6 : 1.05, ease = still ? 1 : 1 - Math.pow(.001, dt * .55);
-      const f = v.f[k] * (wide ? Math.min(1, asp / fit) : v.nf * Math.min(1, asp / .95));
+      const f = this.map ? Math.min(2.52, 1.42*asp) : v.f[k] * (wide ? Math.min(1, asp / fit) : v.nf * Math.min(1, asp / .95));
       this.t = still ? 1 : Math.min(1, this.t + dt / 1.7);
       const yaw = v.yaw[k] + (still ? 0 : Math.sin(m * .38) * v.sw) + this.want[0], pit = v.pit[k] + this.want[1];
       this.rot[0] += (yaw - this.rot[0]) * ease; this.rot[1] += (pit - this.rot[1]) * ease;
       for (let i = 0; i < 2; i++) this.sun[i] += (this.sunTo[i] - this.sun[i]) * (still ? 1 : Math.min(1, dt * 8));
       for (let i = 0; i < 4; i++) this.reg[i] += (this.regTo[i] - this.reg[i]) * (still ? 1 : Math.min(1, dt * 5));
-      if (this.ctx) { this.drawPoints(W,H,f); return; }
-      gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform1f(u.t, this.t); gl.uniform1f(u.m, m); gl.uniform1f(u.asp, asp); gl.uniform1f(u.f, f); gl.uniform1f(u.px, dpr * (wide ? 1.75 : 1.35));
-      gl.uniform2f(u.rot, ...this.rot); gl.uniform2f(u.off, ...off); gl.uniform2f(u.ptr, ...(still ? [9, 9] : this.ptr)); gl.uniform2f(u.sun, ...this.sun); gl.uniform4f(u.reg, ...this.reg);
-      gl.drawArrays(gl.POINTS, 0, this.w.n);
+      if (this.ctx) this.drawPoints(W,H,f,m,off);
+      else {
+        gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform1f(u.t, this.t); gl.uniform1f(u.m, m); gl.uniform1f(u.asp, asp); gl.uniform1f(u.f, f); gl.uniform1f(u.px, dpr * (wide ? 1.75 : 1.35));
+        gl.uniform2f(u.rot, ...this.rot); gl.uniform2f(u.off, ...off); gl.uniform2f(u.ptr, ...(still ? [9, 9] : this.ptr)); gl.uniform2f(u.sun, ...this.sun); gl.uniform4f(u.reg, ...this.reg);
+        gl.drawArrays(gl.POINTS, 0, this.w.n);
+      }
       const pts = this.w.tags || (v.tags && v.tags[k]); // labels that follow a point in the scene
       if (pts) this.tags.forEach((T, i) => {
         const p = pts[i]; if (!p) return;
         const c = Math.cos(this.rot[0]), s = Math.sin(this.rot[0]), C = Math.cos(this.rot[1]), S = Math.sin(this.rot[1]);
         const x = c * p[0] + s * p[2], z0 = -s * p[0] + c * p[2], y = C * p[1] - S * z0, d = 3.6 - (S * p[1] + C * z0);
-        const X = (x * f / d / asp + off[0] + 1) / 2 * W0 - T.offsetWidth / 2, Y = (1 - (y * f / d + off[1])) / 2 * H0 - T.offsetHeight;
+        const X = (x * f / d / asp + off[0] + 1) / 2 * W0 - T.offsetWidth / 2;
+        const Y = (1 - (y * f / d + off[1])) / 2 * H0 - T.offsetHeight + (this.map ? [-11,8,18,9][i] : 0);
         T.style.transform = `translate(${clamp(X, 8, Math.max(8, W0 - T.offsetWidth - 8)).toFixed(1)}px,${Math.max(6, Y).toFixed(1)}px)`;
       });
     }
@@ -487,7 +518,9 @@ void main(){
   player(scenes.process, $$("#steps button"), 5200);
   // Café sample: the language you pick lights up on the map (English: the whole country)
   const LIGHT = { de: [1, 0, 0, .12], fr: [0, 1, 0, 0], it: [0, 0, 1, 0], en: [.75, .75, .75, .75] };
-  const light = (l) => { if (scenes.swiss) { scenes.swiss.regTo = LIGHT[l]; scenes.swiss.wake(); } };
+  const light = (l) => { if (scenes.swiss) { scenes.swiss.regTo = LIGHT[l];
+    scenes.swiss.tags.forEach((tag,i)=>tag.classList.toggle("active",l==="en" || l===["de","fr","it","de"][i]));
+    scenes.swiss.wake(); } };
   $("#mLangs").addEventListener("click", (e) => { const b = e.target.closest("[data-cafe]"); if (b) light(b.dataset.cafe); });
   light(PB.lang);
 

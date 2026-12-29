@@ -44,7 +44,7 @@
   }
   const marketSelect = $("market") || document.createElement("select");
   marketSelect.value = market;
-  marketSelect.setAttribute("aria-label", {de:"Firmensitz",fr:"Siège de l’entreprise",it:"Sede dell’azienda",en:"Business location"}[lang]);
+  marketSelect.setAttribute("aria-label", {de:"Währung",fr:"Devise",it:"Valuta",en:"Currency"}[lang]);
   function otherMarket() {
     const url = new URL(location.href);
     url.pathname = international ? "/" : "/international/";
@@ -58,9 +58,6 @@
       location.assign(otherMarket());
     }
   };
-  const switchURL = otherMarket();
-  switchURL.hash = "prices";
-  if ($("switchMarket")) $("switchMarket").href = switchURL;
   $("company").textContent=PB.business
   $("message").placeholder=PB.placeholder
   $("heroTabs").setAttribute('aria-label',PB.choose)
@@ -73,7 +70,7 @@
   document.querySelectorAll('a[href*="?lang="]').forEach(a=>{
     const link=new URL(a.href)
     link.searchParams.set('lang',lang)
-    if(international && a.id!=='switchMarket' && !link.pathname.endsWith('legal.html')) link.searchParams.set('market','intl')
+    if(international && !link.pathname.endsWith('legal.html')) link.searchParams.set('market','intl')
     a.href=link.href
   })
   $("langSelect").onchange=()=>{
