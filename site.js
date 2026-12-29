@@ -1,9 +1,7 @@
-// Renders the page in the visitor's language (DE default, FR, IT, EN), runs the hero sample and sends the contact form.
 (function () {
+
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const get = (obj, path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), obj);
-  const icon = (name, cls = "") => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const LANGS = ["de", "fr", "it", "en"];
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -28,108 +26,51 @@
   }
 
   let lang = pickLang();
-  const fromSera = new URLSearchParams(location.search).get("project") === "sera";
-  const localURL = (path, hash = "") => path + "?lang=" + lang + hash;
-
-  // The last words of the headline ("für Ihr KMU.") get the gradient.
-  const SPLIT = { de: " für ", fr: " pour ", it: " per ", en: " for " };
-  const noGift = (html) => String(html || "").replace(/^🎁\s*/, "");
-
-  const SERVICE_ICONS = ["web", "app", "cart"];
-  const APP_ICONS = ["car", "shirt", "box"];
-  const INCLUDED_ICONS = ["lang", "pen", "shield", "bolt", "search", "key"];
-
-  function render() {
-    const t = TEXT[lang];
-    document.documentElement.lang = t.htmlLang;
-    document.title = t.title;
-    document.querySelector('meta[name="description"]').setAttribute("content", t.description);
-    document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = get(t, el.dataset.t) ?? ""; });
-    document.querySelectorAll("[data-h]").forEach((el) => { el.innerHTML = get(t, el.dataset.h) ?? ""; });
-    $("langSelect").value = lang;
-    $("langCode").textContent = lang.toUpperCase();
-
-    const title = t.hero.title, cut = title.lastIndexOf(SPLIT[lang]);
-    $("heroTitle").innerHTML = cut > 0 ? `${esc(title.slice(0, cut))} <span>${esc(title.slice(cut + 1))}</span>` : esc(title);
-
-    $("heroOffer").innerHTML = noGift(t.hero.offer);
-    $("contactOffer").innerHTML = noGift(t.hero.offer);
-    $("appsOffer").innerHTML = noGift(t.apps.offer);
-
-    $("servicesGrid").innerHTML = t.services.items.map((s, i) => `
-      <a class="path-card reveal" href="${s.href}">
-        <span class="path-icon">${icon(SERVICE_ICONS[i])}</span>
-        <strong>${esc(s.title)}</strong>
-        <p>${esc(s.text)}</p>
-        <span class="path-price">${esc(s.price)}</span>
-      </a>`).join("");
-
-    const p = t.pricing;
-    $("plans").innerHTML = p.plans.map((pl) => `
-      <article class="plan reveal${pl.popular ? " popular" : ""}">
-        ${pl.popular ? `<span class="badge">${esc(p.popular)}</span>` : ""}
-        <h3>${esc(pl.name)}</h3>
-        <p class="desc">${esc(pl.desc)}</p>
-        <p class="price"><small>${pl.exact ? "&nbsp;" : esc(p.from)}</small><span>CHF</span> ${esc(pl.price)}</p>
-        <ul class="checks">${pl.items.map((i) => `<li>${icon("check")}${esc(i)}</li>`).join("")}</ul>
-        ${pl.small ? `<p class="small">${esc(pl.small)}</p>` : ""}
-        <a class="btn ${pl.popular ? "btn-primary" : "btn-ghost"} block" href="#contact" data-pick="${pl.pick}">${esc(pl.cta)}</a>
-      </article>`).join("");
-
-    const appLinks = ["projekte/probefahrt/", "projekte/waescherei/", localURL("projekte/", "#talabiyye")];
-    $("appsList").innerHTML = t.apps.items.map((it, i) => `
-      <article class="app-card reveal">
-        <span class="path-icon">${icon(APP_ICONS[i] || "app")}</span>
-        <h3>${esc(it.title)}</h3>
-        <p>${esc(it.text)}</p>
-        <a href="${appLinks[i]}">${esc(i === 2 ? t.work.project : t.work.tryApp)}</a>
-      </article>`).join("");
-
-    const c = t.care;
-    $("carePlans").innerHTML = c.plans.map((pl, i) => `
-      <article class="care-card reveal${i === 1 ? " plus" : ""}">
-        <h3>${esc(pl.name)}</h3>
-        <p class="price"><span>CHF</span> ${esc(pl.price)} <small>${esc(c.perMonth)}</small></p>
-        <ul class="checks">${pl.items.map((x) => `<li>${icon("check")}${esc(x)}</li>`).join("")}</ul>
-      </article>`).join("") + `
-      <article class="care-card self reveal">
-        <h3>${esc(c.self.title)}</h3>
-        <p>${esc(c.self.text)}</p>
-      </article>`;
-
-    $("steps").innerHTML = t.process.steps.map(([h, d], i) => `<li class="step reveal"><span class="step-n">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></li>`).join("");
-    $("included").innerHTML = t.included.items.map((x, i) => `<li class="reveal"><span class="inc-icon">${icon(INCLUDED_ICONS[i] || "check")}</span>${esc(x)}</li>`).join("");
-    $("faqList").innerHTML = t.faq.items.map(([q, a]) => `<details class="reveal"><summary>${esc(q)}<span class="plus" aria-hidden="true"></span></summary><p>${esc(a)}</p></details>`).join("");
-
-    document.querySelectorAll("[data-local]").forEach(a => { a.href = localURL(a.dataset.local, a.dataset.hash); });
-    document.querySelector(".privacy a").href = localURL("legal.html");
-    const need = $("need"), was = need.value || (fromSera ? "business" : "unsure");
-    need.innerHTML = Object.entries(t.contact.needs).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
-    need.value = was;
-    $("message").placeholder = t.contact.messagePh;
-
-    document.querySelectorAll("[data-pick]").forEach((a) => { a.onclick = () => { need.value = a.dataset.pick; setTimeout(() => { try { document.querySelector("#form [name=name]").focus({ preventScroll: true }); } catch (e) {} }, 600); }; });
-    const wa = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent((fromSera ? t.work.seraRequest : t.work.wa) + (SRC ? " (" + SRC + ")" : ""));
-    document.querySelectorAll(".wa-link").forEach((a) => { a.href = wa; });
-    $("year").textContent = new Date().getFullYear();
-
-    if (fromSera && !$("message").dataset.edited) $("message").value = t.work.seraRequest;
-    showCafe(lang);
-    renderApp();
-    watchReveal();
+  const PB = window.PB = {lang, ...LOCAL[lang]}
+  document.documentElement.lang=lang==='en'?'en':lang+'-CH'
+  if(lang!=='de'){
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+    while(walker.nextNode()){
+      const n=walker.currentNode,k=n.data.trim()
+      if(Object.hasOwn(COPY,k))n.data=n.data.replace(k,COPY[k][lang])
+    }
+    document.title=PB.home
+    document.querySelector('meta[name="description"]').content=$("pitch").innerText
+  }
+  $("company").textContent=PB.business
+  $("message").placeholder=PB.placeholder
+  $("heroTabs").setAttribute('aria-label',PB.choose)
+  $("slots").setAttribute('aria-label',PB.slot)
+  $("sun").setAttribute('aria-label',PB.time)
+  document.querySelector('.viewlake img').alt=PB.lake
+  document.querySelector('#viewSite img').alt=PB.cafe
+  $("langCode").textContent=lang.toUpperCase()
+  $("langSelect").value=lang
+  document.querySelectorAll('a[href*="?lang="]').forEach(a=>{
+    const link=new URL(a.href)
+    link.searchParams.set('lang',lang)
+    a.href=link.href
+  })
+  $("langSelect").onchange=()=>{
+    const url=new URL(location.href), next=$("langSelect").value
+    try {localStorage.setItem('ch_lang',next)} catch{}
+    url.searchParams.set('lang',next)
+    location.assign(url)
   }
 
-  $("message").addEventListener("input", () => { $("message").dataset.edited = "1"; });
-  $("langSelect").addEventListener("change", (e) => {
-    lang = e.target.value;
-    try { localStorage.setItem("ch_lang", lang); } catch (err) {}
-    const u = new URL(location.href);
-    u.searchParams.set("lang", lang);
-    history.replaceState(null, "", u);
-    $("formNote").textContent = "";
-    closeMenu();
-    render();
-  });
+  const fromSera = new URLSearchParams(location.search).get("project") === "sera";
+  // Buttons that preselect what the visitor needs
+  const need = $("need");
+  if (fromSera) { need.value = "business"; $("message").value = PB.seraRequest; }
+  document.querySelectorAll("[data-pick]").forEach((a) => a.addEventListener("click", () => {
+    need.value = a.dataset.pick;
+    setTimeout(() => $("form").elements.name.focus({ preventScroll: true }), 600);
+  }));
+  {
+    const wa = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent((fromSera ? PB.seraRequest : PB.wa) + (SRC ? " (" + SRC + ")" : ""));
+    document.querySelectorAll(".wa-link").forEach((a) => { a.href = wa; });
+  }
+  $("year").textContent = new Date().getFullYear();
 
   // Phone menu
   const toggle = $("navToggle"), links = $("navLinks");
@@ -154,8 +95,7 @@
     it: ["Caffè e cornetti", "A Baden · Ogni giorno dalle 7", "Prenota un tavolo", "Tavolo per due", "Scegli un orario · Solo demo", "Demo · Tavolo prenotato alle ", "Chiudi"],
     en: ["Coffee & croissants", "Baden · Open daily from 7 am", "Book a table", "Table for two", "Choose a time · Demo only", "Demo · Table booked for ", "Close"]
   };
-  const DRIVES = [["VW Golf GTI", "M. Keller", "09:30", true], ["Škoda Octavia", "L. Rossi", "11:00", true], ["Audi Q3", "S. Meier", "14:15", false]];
-  let cafeLang = lang, pickedTime = "";
+  let cafeLang = PB.lang, pickedTime = "";
   $("mLangs").innerHTML = LANGS.map(l => `<button type="button" lang="${l}" data-cafe="${l}">${l.toUpperCase()}</button>`).join("");
   $("cafeTimes").innerHTML = ["08:00","09:30","11:00"].map(time =>
     `<button type="button" aria-pressed="false">${time}</button>`).join("");
@@ -197,31 +137,15 @@
     $("cafeHint").textContent = CAFE[cafeLang][5] + pickedTime;
   };
 
-  function renderApp() {
-    const s = TEXT[lang].show;
-    $("appRows").innerHTML = DRIVES.map(([car, who, time, ok]) => `
-      <li><i>${icon("car")}</i><span><b>${esc(car)}</b><small>${esc(who)} · ${time}</small></span><em class="${ok ? "ok" : "wait"}">${esc(ok ? s.signed : s.open)}</em></li>`).join("");
-  }
+  showCafe(PB.lang);
 
-  $("viewSwitch").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    const app = b.dataset.view === "app";
-    $("viewSwitch").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    $("viewSite").hidden = app;
-    $("viewApp").hidden = !app;
-    $("mockUrl").textContent = app ? "Garage Muster" : "Café Linde · Baden";
-  });
-
-  /* ---------- Cards rise into view (decoration only; content is visible without it) ---------- */
-  let revealer = null;
-  function watchReveal() {
-    if (calm || !("IntersectionObserver" in window)) return;
-    revealer = revealer || new IntersectionObserver((entries) => entries.forEach((en) => {
+  /* ---------- Cards slide a little as they come into view. They are never hidden, so fast scrolling shows no gaps ---------- */
+  if (!calm && "IntersectionObserver" in window) {
+    const revealer = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add("in"); revealer.unobserve(en.target); }
-    }), { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".reveal:not(.in)").forEach((el, i) => {
-      if (el.getBoundingClientRect().top < innerHeight) { el.classList.add("in"); return; }
-      el.style.setProperty("--d", (Array.from(el.parentNode.children).indexOf(el) % 4) * 70 + "ms");
+    }));
+    document.querySelectorAll(".reveal").forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
       el.classList.add("pre");
       revealer.observe(el);
     });
@@ -230,14 +154,14 @@
   // Contact form → FormSubmit (email to info@…). Honeypot field stops simple bots.
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const f = e.target, t = TEXT[lang].contact, note = $("formNote"), btn = f.querySelector("button[type=submit]");
+    const f = e.target, t = PB.form, note = $("formNote"), btn = f.querySelector("button[type=submit]");
     if (f._honey.value || btn.disabled) return;
-    if (!f.name.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { note.textContent = t.required; note.className = "form-note err"; return; }
+    if (!f.elements.name.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { note.textContent = t.required; note.className = "form-note err"; return; }
     const data = {
-      name: f.name.value.trim(), business: f.business.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
-      need: TEXT.en.contact.needs[f.need.value] || f.need.value, message: f.message.value.trim(),
+      name: f.elements.name.value.trim(), business: f.business.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
+      need: LOCAL.en.needs[f.need.value] || f.need.value, message: f.message.value.trim(),
       language: lang, source: SRC || "direct", region: "Switzerland",
-      _subject: `${t.subject}: ${TEXT.en.contact.needs[f.need.value] || ""} — ${f.business.value.trim() || f.name.value.trim()}`,
+      _subject: `${t.subject}: ${LOCAL.en.needs[f.need.value] || ""} — ${f.business.value.trim() || f.elements.name.value.trim()}`,
       _replyto: f.email.value.trim(), _template: "table", _captcha: "false"
     };
     $("langSelect").disabled = true;
@@ -251,6 +175,7 @@
     } finally { $("langSelect").disabled = false; btn.disabled = false; btn.textContent = label; }
   });
 
+  $("form").querySelector("[type=submit]").disabled = false;
   // Phones: a small bar with the main action appears once the visitor has scrolled past the top, and hides at the form.
   const sticky = $("stickyCta"), hero = document.querySelector(".hero"), contact = $("contact");
   const onScroll = () => {
@@ -264,6 +189,5 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
 
-  render();
   onScroll();
 })();
