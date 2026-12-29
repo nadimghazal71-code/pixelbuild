@@ -75,6 +75,10 @@ const TEXT = {
   }
 };
 const COPY = {
+  "Schweiz · CHF": {"fr":"Suisse · CHF","it":"Svizzera · CHF","en":"Switzerland · CHF"},
+  "International · USD": {"fr":"International · USD","it":"Internazionale · USD","en":"International · USD"},
+  "Für Firmen mit Sitz in der Schweiz.": {"fr":"Pour les entreprises établies en Suisse.","it":"Per le aziende con sede in Svizzera.","en":"For businesses based in Switzerland."},
+  "Internationale Preise ansehen": {"fr":"Voir les tarifs internationaux","it":"Vedi i prezzi internazionali","en":"See international pricing"},
   "PixelBuild – Websites für Schweizer KMU": {
     "fr": "PixelBuild – Sites web pour les PME suisses",
     "it": "PixelBuild – Siti web per le PMI svizzere",

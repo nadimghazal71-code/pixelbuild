@@ -479,7 +479,7 @@ void main(){
   // A row of buttons that rebuilds a scene. It plays by itself until the visitor picks one.
   function player(scene, buttons, ms, onShow) {
     if (!scene) return; let touched = false, k = 0; const n = buttons.length || SCENES[scene.el.dataset.scene].f.length;
-    const show = (i) => { k = i; buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j))); scene.go(i); if(scene.el.dataset.scene==="process")scene.el.previousElementSibling.src="assets/process"+i+".webp"; if (onShow) onShow(i); };
+    const show = (i) => { k = i; buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j))); scene.go(i); if(scene.el.dataset.scene==="process")scene.el.previousElementSibling.src="/assets/process"+i+".webp"; if (onShow) onShow(i); };
     buttons.forEach((b, i) => b.addEventListener("click", () => { touched = true; show(i); }));
     setInterval(() => { if (!touched && scene.on && !document.hidden && !calm.matches) show((k + 1) % n); }, ms);
     if (!buttons.length && calm.matches) show(n - 1);

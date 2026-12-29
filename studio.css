@@ -180,3 +180,16 @@
  .linehead a{font-size:12px}
  .picker button{padding-inline:4px}
 }
+
+/* The business location sets the offer. Language only changes the text. */
+.nav-actions .market{color:#b7e7ff;gap:5px}
+.nav-actions .lang-choice{margin-left:-8px}
+.region-note{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:12px;color:#bccce1;line-height:1.6;font-size:15px}
+.region-note a{color:var(--ice);text-decoration:underline;text-underline-offset:4px}
+.region-note a:hover{color:white}
+@media(min-width:1081px) and (max-width:1380px){
+ .space .nav-links{gap:16px}.nav-actions{gap:12px}.miniwa{font-size:0;gap:0}
+}
+@media(min-width:1081px) and (max-width:1230px){.space .miniwa{display:none}.space .nav-links{gap:13px;font-size:13px}.space .talk{padding-inline:13px;font-size:14px}}
+@media(max-width:800px){.nav-actions .lang-choice{margin-left:0}.region-note{font-size:14px}}
+@media(max-width:460px){.nav-inner .language{gap:3px;font-size:13px}.market .icon:first-child{display:none}.nav-actions{gap:6px}.space .logo img{max-width:32vw}}

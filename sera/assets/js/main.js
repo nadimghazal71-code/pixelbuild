@@ -18,7 +18,7 @@ function translate(){
   const homeLang = lang() === 'ar' ? 'en' : lang();
   all('[data-i18n="studio"],.mm-cta-link').forEach(a => {
     const contact = a.classList.contains('mm-cta-link');
-    a.href = '../?lang=' + homeLang + (contact ? '&project=sera#contact' : '#demos');
+    a.href = (new URLSearchParams(location.search).get('market') === 'intl' ? '../international/' : '../') + '?lang=' + homeLang + (contact ? '&project=sera#contact' : '#demos');
   });
   date.replaceChildren(...store.dates.map(d=>new Option(fmtDate(d),d)));
   refresh();

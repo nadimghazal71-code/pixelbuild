@@ -54,7 +54,7 @@ function go(target,view='All orders'){
 }
 function shell(){
  const returnLang=lang==='ar'?'en':lang;
- $('#top').innerHTML=`<a href="../?lang=${returnLang}#demos" class="pixelbuild"><img src="../assets/pb-mark.svg" alt=""><b dir="ltr">${studio}</b><span>Live demo</span></a>
+ $('#top').innerHTML=`<a href="../${params.get('market')==='intl'?'international/':''}?lang=${returnLang}#demos" class="pixelbuild"><img src="../assets/pb-mark.svg" alt=""><b dir="ltr">${studio}</b><span>Live demo</span></a>
  <nav>${btn('owner','Owner dashboard',!customerMode?'on':'','','Overview')}${btn('customer','Customer view',customerMode?'on':'','','phone')}</nav>
  <div class="tools">${langSelector()}${btn('guide','How it works','help','','help')}${btn('contact','<span>'+('Free prototype')+'</span><b>Contact</b>','cta')}</div>`;
  $('aside').innerHTML=logo+`<div class="navgroup">`+['Overview','Orders','Dispatch','Customers','Machines','Services','Inventory','Payments','Reports'].map((p,i)=>

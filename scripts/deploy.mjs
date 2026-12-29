@@ -5,6 +5,7 @@
 //   node scripts/deploy.mjs --force    skips the git checks (only if you know why)
 //
 // Works on Windows, macOS and Linux. Needs Node 18+ and git. See DEPLOY.md.
+import { buildInternational } from "./international.mjs";
 import { execSync, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -44,6 +45,7 @@ for (const f of files) {
   mkdirSync(dirname(join(out, "public", f)), { recursive: true });
   cpSync(join(root, f), join(out, "public", f));
 }
+buildInternational(join(out, "public"));
 cpSync(join(root, "wrangler.jsonc"), join(out, "wrangler.jsonc"));
 console.log(`Prepared ${files.length} files in deploy/public (commit ${git("rev-parse --short HEAD")}).`);
 if (dryRun) { console.log("Dry run: nothing uploaded."); process.exit(0); }

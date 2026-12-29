@@ -7,7 +7,7 @@ let idx=0, selected=0, automatic=true, timer
 function show(i,manual=false){
  idx=i
  buttons.forEach((q,j)=>q.setAttribute('aria-pressed',i===j))
- poster.src='assets/scene'+i+'.webp'
+ poster.src='/assets/scene'+i+'.webp'
  scene.go(i)
  // Only an explicit selection changes the offer and the enquiry text.
  if(manual){

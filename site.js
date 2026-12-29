@@ -2,6 +2,10 @@
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const international = document.documentElement.dataset.market === "intl";
+  const market = international ? "intl" : "ch";
+  const region = international ? "International" : "Switzerland";
+  const currency = international ? "USD" : "CHF";
   const LANGS = ["de", "fr", "it", "en"];
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -21,14 +25,15 @@
       const saved = localStorage.getItem("ch_lang");
       if (LANGS.includes(saved)) return saved;
     } catch (e) {}
+    if (international) return "en";
     const nav = (navigator.languages || [navigator.language || "de"]).map((l) => l.slice(0, 2).toLowerCase());
     return nav.find((l) => LANGS.includes(l)) || "de";
   }
 
   let lang = pickLang();
   const PB = window.PB = {lang, ...LOCAL[lang]}
-  document.documentElement.lang=lang==='en'?'en':lang+'-CH'
-  if(lang!=='de'){
+  document.documentElement.lang=international || lang==='en' ? lang : lang+'-CH'
+  if(lang!==(international?'en':'de')){
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
     while(walker.nextNode()){
       const n=walker.currentNode,k=n.data.trim()
@@ -37,6 +42,25 @@
     document.title=PB.home
     document.querySelector('meta[name="description"]').content=$("pitch").innerText
   }
+  const marketSelect = $("market") || document.createElement("select");
+  marketSelect.value = market;
+  marketSelect.setAttribute("aria-label", {de:"Firmensitz",fr:"Siège de l’entreprise",it:"Sede dell’azienda",en:"Business location"}[lang]);
+  function otherMarket() {
+    const url = new URL(location.href);
+    url.pathname = international ? "/" : "/international/";
+    url.searchParams.set("lang",lang);
+    url.searchParams.delete("market");
+    return url;
+  }
+  marketSelect.onchange = () => {
+    if (marketSelect.value !== market) {
+      marketSelect.value = market;
+      location.assign(otherMarket());
+    }
+  };
+  const switchURL = otherMarket();
+  switchURL.hash = "prices";
+  if ($("switchMarket")) $("switchMarket").href = switchURL;
   $("company").textContent=PB.business
   $("message").placeholder=PB.placeholder
   $("heroTabs").setAttribute('aria-label',PB.choose)
@@ -49,6 +73,7 @@
   document.querySelectorAll('a[href*="?lang="]').forEach(a=>{
     const link=new URL(a.href)
     link.searchParams.set('lang',lang)
+    if(international && a.id!=='switchMarket' && !link.pathname.endsWith('legal.html')) link.searchParams.set('market','intl')
     a.href=link.href
   })
   $("langSelect").onchange=()=>{
@@ -67,7 +92,7 @@
     setTimeout(() => $("form").elements.name.focus({ preventScroll: true }), 600);
   }));
   {
-    const wa = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent((fromSera ? PB.seraRequest : PB.wa) + (SRC ? " (" + SRC + ")" : ""));
+    const wa = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent((fromSera ? PB.seraRequest : PB.wa) + " [" + region + " · " + currency + "]" + (SRC ? " (" + SRC + ")" : ""));
     document.querySelectorAll(".wa-link").forEach((a) => { a.href = wa; });
   }
   $("year").textContent = new Date().getFullYear();
@@ -160,11 +185,11 @@
     const data = {
       name: f.elements.name.value.trim(), business: f.business.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
       need: LOCAL.en.needs[f.need.value] || f.need.value, message: f.message.value.trim(),
-      language: lang, source: SRC || "direct", region: "Switzerland",
+      language: lang, source: SRC || "direct", region, currency,
       _subject: `${t.subject}: ${LOCAL.en.needs[f.need.value] || ""} — ${f.business.value.trim() || f.elements.name.value.trim()}`,
       _replyto: f.email.value.trim(), _template: "table", _captcha: "false"
     };
-    $("langSelect").disabled = true;
+    $("langSelect").disabled = marketSelect.disabled = true;
     btn.disabled = true; const label = btn.textContent; btn.textContent = t.sending; note.textContent = "";
     try {
       const r = await fetch(SITE.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
@@ -172,7 +197,7 @@
       f.reset(); note.textContent = t.ok; note.className = "form-note ok";
     } catch (err) {
       note.innerHTML = `${esc(t.err)} <a href="mailto:${SITE.email}">${SITE.email}</a>`; note.className = "form-note err";
-    } finally { $("langSelect").disabled = false; btn.disabled = false; btn.textContent = label; }
+    } finally { $("langSelect").disabled = marketSelect.disabled = false; btn.disabled = false; btn.textContent = label; }
   });
 
   $("form").querySelector("[type=submit]").disabled = false;

@@ -57,7 +57,7 @@
     </div>
   </section>
 </main>
-<footer class="foot wrap"><p>© <span id="year"></span> PixelBuild · <a href="https://www.instagram.com/pixelbuildch/" target="_blank" rel="noopener noreferrer">@pixelbuildch</a> · <a href="../legal.html" id="legal"></a></p></footer>
+<footer class="foot wrap"><p>© <span id="year"></span> PixelBuild · <a href="https://www.instagram.com/pixelbuildch/" target="_blank" rel="noopener noreferrer">@pixelbuildch</a> · <a href="../legal.html" id="legal" target="_blank" rel="noopener"></a></p></footer>
 <script src="../content.js?v=17"></script>
 <script>
 const IMG = '../assets/apps/';
@@ -110,13 +110,16 @@ const PROJECTS = [
   { key: 'talabiyye', media: ['talabiyye-1.webp', 'talabiyye-2.webp'], video: 'talabiyye-neue-bestellung.mp4', tags: ['Cloudflare Workers', 'D1 (SQL)', 'PWA', 'AR · EN'] },
 ];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const intl = new URLSearchParams(location.search).get("market") === "intl";
+const home = intl ? "../international/" : "../";
+const marketParam = intl ? "&market=intl" : "";
 let lang = 'de';
 try { const q = new URLSearchParams(location.search).get('lang'), s = localStorage.getItem('ch_lang'); lang = Object.hasOwn(P,q) ? q : Object.hasOwn(P,s) ? s : (P[(navigator.language || 'de').slice(0, 2)] ? navigator.language.slice(0, 2) : 'de'); } catch (e) {}
 function render() {
   const t = P[lang], work = TEXT[lang].work;
   document.documentElement.lang = { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en' }[lang];
-  document.querySelectorAll('a.logo,#back').forEach(a => a.href = '../?lang=' + lang + '#demos');
-  document.getElementById('ctaBtn').href = '../?lang=' + lang + '#contact';
+  document.querySelectorAll('a.logo,#back').forEach(a => a.href = home + '?lang=' + lang + '#demos');
+  document.getElementById('ctaBtn').href = home + '?lang=' + lang + '#contact';
   document.getElementById('legal').href = '../legal.html?lang=' + lang;
   document.title = t.kicker + ' | PixelBuild';
   for (const id of ['back', 'kicker', 'title', 'lead', 'ctaTitle', 'ctaText', 'ctaBtn', 'legal']) document.getElementById(id).textContent = t[id];
@@ -144,7 +147,7 @@ function render() {
       <p class="proj-kind">${esc(work[p.key + 'Tag'])}</p>
       <h2>${p.name}</h2>
       <p>${esc(work[p.key + 'Text'])}</p>
-      <div class="proj-actions" style="margin-top:18px"><a class="btn btn-primary" href="${p.route}?lang=${lang}${p.hash || ''}">${esc(work[p.key + 'Action'])} →</a></div>
+      <div class="proj-actions" style="margin-top:18px"><a class="btn btn-primary" href="${p.route}?lang=${lang}${marketParam}${p.hash || ''}">${esc(work[p.key + 'Action'])} →</a></div>
       <p class="proj-note">${esc(t.demoNote)}</p>
     </div>
   </article>`).join('');

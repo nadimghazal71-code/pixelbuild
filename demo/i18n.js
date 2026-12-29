@@ -351,7 +351,7 @@ function langSelector(){
 }
 function whatsapp(){
  const msg={it:'Ciao PixelBuild! Ho provato FreshFold e vorrei un prototipo gratuito per la mia attività.',en:'Hi PixelBuild! I tried FreshFold and would like a free prototype for my business.',ar:'مرحبا PixelBuild! جرّبت FreshFold وبدي شوف نموذج مجاني لشغلي.',de:'Hallo PixelBuild! Ich habe FreshFold ausprobiert und möchte einen kostenlosen Prototyp für meinen Betrieb.',fr:'Bonjour PixelBuild ! J’ai testé FreshFold et je souhaite un prototype gratuit pour mon entreprise.'};
- return 'https://wa.me/41767948518?text='+encodeURIComponent(msg[lang])
+ return 'https://wa.me/41767948518?text='+encodeURIComponent(msg[lang]+(params.get('market')==='intl'?' [International · USD]':' [Switzerland · CHF]'))
 }
 function editable(v){return lexicon.has(v)?translateKey(v):v}
 function canonical(v){return ['Fragrance-free detergent','Ring the bell twice','Hang shirts separately','5 kg bag','suit','shirt','duvet','item','panel','Wash & Fold','Dry Cleaning','Shirt Press','Bedding','Delicates','Curtains'].find(k=>translateKey(k)===v)||v}
