@@ -20,7 +20,7 @@ function marketTemplate(root) {
     .replace(/Wechseln Sie die Sprache beim Café Linde[^<]*</,mapHint+'<')
     .replace(/(<span id="cafeHint"[^>]*><\/span>(?:\s*<\/div>){5})/, '$1\n        '+notifications)
     .replace('<html lang="de-CH">','<html lang="de-CH" data-market="ch">')
-    .replace(/(studio\.css|site\.js|content\.js|space\.js|studio\.js)\?v=\d+/g,'$1?v=20')
+    .replace(/(studio\.css|site\.js|content\.js|space\.js|studio\.js)\?v=\d+/g,'$1?v=21')
     .replace('<label class="language"><svg class="icon"><use href="#i-globe"/></svg>',
       `<label class="language market"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span id="currency">CHF</span><svg class="icon chev" aria-hidden="true"><use href="#i-down"/></svg>
 <select id="market" aria-label="Währung"><option value="ch">CHF</option><option value="intl">USD</option></select></label>
@@ -64,11 +64,11 @@ export function buildInternational(root) {
   override("Swiss businesses.","small businesses.","kleine Betriebe.","les petites entreprises.","le piccole imprese.");
   override("Legal notice & privacy policy (nDSG)","We add your legal and privacy notices","Einbindung Ihrer Rechts- und Datenschutzhinweise","Intégration de vos mentions légales et de votre politique de confidentialité","Inserimento delle vostre note legali e della vostra informativa sulla privacy");
   override("TWINT · just now","Card · just now","Karte · soeben","Carte · à l’instant","Carta · ora");
-  override("All prices are final prices in CHF, with no VAT (we're not VAT-registered). You pay the domain directly to the provider. 12-month minimum term, then you can cancel at the end of any month.",
-    "Prices in US dollars. You pay your domain provider directly. The minimum term is 12 months from launch. After that, you can cancel at the end of any month.",
-    "Preise in US-Dollar. Sie bezahlen die Domain direkt beim Anbieter. Mindestlaufzeit 12 Monate ab Veröffentlichung, danach auf jedes Monatsende kündbar.",
-    "Prix en dollars américains. Vous payez le domaine directement au fournisseur. Engagement de 12 mois dès la mise en ligne, puis résiliation possible à la fin de chaque mois.",
-    "Prezzi in dollari statunitensi. Pagate il dominio direttamente al fornitore. Durata minima di 12 mesi dalla pubblicazione, poi disdetta possibile alla fine di ogni mese.");
+  override("No minimum term. Cancel anytime. You pay your domain provider directly. Prices are final and in CHF. We’re not VAT-registered.",
+    "No minimum term. Cancel anytime. Prices are in US dollars. You pay your domain provider directly.",
+    "Keine Mindestlaufzeit. Sie können jederzeit kündigen. Preise in US-Dollar. Die Domain bezahlen Sie direkt beim Anbieter.",
+    "Aucune durée minimale. Vous pouvez résilier à tout moment. Prix en dollars américains. Vous payez le nom de domaine directement au fournisseur.",
+    "Nessuna durata minima. Potete disdire in qualsiasi momento. Prezzi in dollari statunitensi. Pagate il dominio direttamente al fornitore.");
   // Optional transfer and extra work retain their existing local rates.
   const usd=text=>text.replaceAll('CHF 300','USD 149').replaceAll('CHF 110','USD 45').replaceAll('CHF ','USD ');
   const COPY={};
@@ -86,7 +86,6 @@ export function buildInternational(root) {
   }
   const encode=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   let html=marketTemplate(root)
-    .replace(/<p class="person">.*?<\/p>/, '<p class="person"><i aria-hidden="true">PB</i><span><b>PixelBuild</b><small>International · USD</small></span></p>')
     .replace(/(PixelBuild · )<span>[^<]+<\/span> · /,'$1')
     .replace('id="company">Firma','id="company">Business')
     .replace(/(id="message" placeholder=")[^"]*"/,'$1'+LOCAL.en.placeholder+'"')

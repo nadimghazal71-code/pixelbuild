@@ -75,10 +75,26 @@ const TEXT = {
   }
 };
 const COPY = {
-  "Schweiz · CHF": {"fr":"Suisse · CHF","it":"Svizzera · CHF","en":"Switzerland · CHF"},
-  "International · USD": {"fr":"International · USD","it":"Internazionale · USD","en":"International · USD"},
-  "Für Firmen mit Sitz in der Schweiz.": {"fr":"Pour les entreprises établies en Suisse.","it":"Per le aziende con sede in Svizzera.","en":"For businesses based in Switzerland."},
-  "Internationale Preise ansehen": {"fr":"Voir les tarifs internationaux","it":"Vedi i prezzi internazionali","en":"See international pricing"},
+  "Schweiz · CHF": {
+    "fr": "Suisse · CHF",
+    "it": "Svizzera · CHF",
+    "en": "Switzerland · CHF"
+  },
+  "International · USD": {
+    "fr": "International · USD",
+    "it": "Internazionale · USD",
+    "en": "International · USD"
+  },
+  "Für Firmen mit Sitz in der Schweiz.": {
+    "fr": "Pour les entreprises établies en Suisse.",
+    "it": "Per le aziende con sede in Svizzera.",
+    "en": "For businesses based in Switzerland."
+  },
+  "Internationale Preise ansehen": {
+    "fr": "Voir les tarifs internationaux",
+    "it": "Vedi i prezzi internazionali",
+    "en": "See international pricing"
+  },
   "PixelBuild – Websites für Schweizer KMU": {
     "fr": "PixelBuild – Sites web pour les PME suisses",
     "it": "PixelBuild – Siti web per le PMI svizzere",
@@ -274,15 +290,15 @@ const COPY = {
     "it": "Hosting, SSL e backup",
     "en": "Hosting, SSL & backups"
   },
-  "Bis zu 15 Minuten Änderungen pro Monat": {
-    "fr": "Jusqu’à 15 minutes de modifications par mois",
-    "it": "Fino a 15 minuti di modifiche al mese",
-    "en": "Up to 15 minutes of changes a month"
+  "Bis zu 2 Stunden Support pro Monat": {
+    "fr": "Jusqu’à 2 heures d’assistance par mois",
+    "it": "Fino a 2 ore di assistenza al mese",
+    "en": "Up to 2 hours of support per month"
   },
-  "Eine Korrekturrunde vor dem Start": {
-    "fr": "Une série de retouches avant la mise en ligne",
-    "it": "Una revisione prima della pubblicazione",
-    "en": "1 round of changes before launch"
+  "Kostenlose Anpassungen bis zur Freigabe des Entwurfs": {
+    "fr": "Modifications gratuites jusqu’à votre validation de la maquette",
+    "it": "Modifiche gratuite fino alla vostra approvazione della bozza",
+    "en": "Free revisions until you approve the draft"
   },
   "Empfohlen": {
     "fr": "Recommandé",
@@ -329,20 +345,10 @@ const COPY = {
     "it": "Configurazione del profilo dell’attività su Google",
     "en": "Google Business profile set up"
   },
-  "Bis zu 1 Stunde Änderungen pro Monat": {
-    "fr": "Jusqu’à une heure de modifications par mois",
-    "it": "Fino a un’ora di modifiche al mese",
-    "en": "Up to 1 hour of changes a month"
-  },
-  "Zwei Korrekturrunden vor dem Start": {
-    "fr": "Deux séries de retouches avant la mise en ligne",
-    "it": "Due revisioni prima della pubblicazione",
-    "en": "2 rounds of changes before launch"
-  },
-  "Endpreise in CHF. Wir sind nicht mehrwertsteuerpflichtig. Die Domain bezahlen Sie direkt beim Anbieter. Mindestlaufzeit 12 Monate, danach jeweils auf Monatsende kündbar.": {
-    "fr": "Prix finaux en CHF, sans TVA. Nous ne sommes pas assujettis à la TVA. Vous payez le domaine directement au fournisseur. Engagement de 12 mois, puis résiliation possible à la fin de chaque mois.",
-    "it": "Prezzi finali in CHF, senza IVA. Non siamo soggetti all’IVA. Pagate il dominio direttamente al fornitore. Durata minima di 12 mesi, poi disdetta possibile alla fine di ogni mese.",
-    "en": "All prices are final prices in CHF, with no VAT (we're not VAT-registered). You pay the domain directly to the provider. 12-month minimum term, then you can cancel at the end of any month."
+  "Keine Mindestlaufzeit. Sie können jederzeit kündigen. Die Domain bezahlen Sie direkt beim Anbieter. Alle Preise sind Endpreise in CHF. Wir sind nicht mehrwertsteuerpflichtig.": {
+    "fr": "Aucune durée minimale. Vous pouvez résilier à tout moment. Vous payez le nom de domaine directement au fournisseur. Les prix sont définitifs et indiqués en CHF. Nous ne sommes pas assujettis à la TVA.",
+    "it": "Nessuna durata minima. Potete disdire in qualsiasi momento. Pagate il dominio direttamente al fornitore. I prezzi sono finali e in CHF. Non siamo soggetti all’IVA.",
+    "en": "No minimum term. Cancel anytime. You pay your domain provider directly. Prices are final and in CHF. We’re not VAT-registered."
   },
   "Sie brauchen mehr als eine Website?": {
     "fr": "Vous avez besoin de plus qu’un site ?",
@@ -379,20 +385,20 @@ const COPY = {
     "it": "2. Bozza gratuita",
     "en": "2. Free draft"
   },
-  "Wir zeigen Ihnen den Entwurf Ihrer Startseite. Gefällt er Ihnen nicht, zahlen Sie nichts.": {
-    "fr": "Nous vous présentons une maquette de votre page d’accueil. Si elle ne vous plaît pas, vous ne payez rien.",
-    "it": "Vi mostriamo una bozza della homepage. Se non vi piace, non pagate nulla.",
-    "en": "We design your homepage and show it to you. If you don't like it, you pay nothing."
+  "Wir zeigen Ihnen einen Entwurf der Startseite und passen ihn kostenlos an, bis Sie zufrieden sind.": {
+    "fr": "Nous vous présentons une maquette de la page d’accueil et la retravaillons gratuitement jusqu’à ce qu’elle vous convienne.",
+    "it": "Vi mostriamo una bozza della pagina iniziale e la modifichiamo gratuitamente finché non siete soddisfatti.",
+    "en": "We show you a homepage draft and revise it for free until you’re happy with it."
   },
   "3. Umsetzung": {
     "fr": "3. Création",
     "it": "3. Realizzazione",
     "en": "3. Build"
   },
-  "Nach Ihrer Freigabe bauen wir die Website. Bei Business stellen wir jetzt die Einrichtung in Rechnung.": {
-    "fr": "Après votre accord, nous créons le site. Pour Business, les frais de mise en place sont alors facturés.",
-    "it": "Dopo la vostra approvazione realizziamo il sito. Con Business fatturiamo ora l’attivazione.",
-    "en": "You approve the draft and we build the whole website. For Business, we invoice the setup at this point."
+  "Sobald Sie den Entwurf freigeben, erstellen wir Ihre Website. Beim Business-Paket wird dann die einmalige Einrichtungsgebühr fällig.": {
+    "fr": "Nous créons le site dès que vous validez la maquette. Pour la formule Business, les frais de mise en place sont alors dus.",
+    "it": "Dopo la vostra approvazione della bozza realizziamo il sito. Per il piano Business, a quel punto si paga il costo iniziale una tantum.",
+    "en": "Once you approve the draft, we build your site. That’s when the one-time Business setup fee is due."
   },
   "4. Veröffentlichung und Betreuung": {
     "fr": "4. Mise en ligne et suivi",
@@ -449,50 +455,50 @@ const COPY = {
     "it": "E se la bozza non mi piace?",
     "en": "What if I don't like the draft?"
   },
-  "Dann zahlen Sie nichts. Der Entwurf Ihrer Startseite ist kostenlos und unverbindlich.": {
-    "fr": "Vous ne payez rien. La maquette de votre page d’accueil est gratuite et sans engagement.",
-    "it": "Non pagate nulla. La bozza della homepage è gratuita e senza impegno.",
-    "en": "Then you pay nothing. The draft of your homepage is free and without obligation."
+  "Sagen Sie uns, was Ihnen noch nicht gefällt. Wir passen den Entwurf an oder probieren eine andere Richtung aus, bis er zu Ihnen passt. Sie zahlen erst, wenn Sie einen Entwurf freigeben. Wenn keiner passt, zahlen Sie nichts.": {
+    "fr": "Dites-nous ce que vous aimeriez changer. Nous retravaillons la maquette ou proposons une autre piste jusqu’à ce que le résultat vous convienne. Vous ne payez rien avant de valider une maquette. Si vous arrêtez avant, vous ne devez rien.",
+    "it": "Diteci cosa vorreste cambiare. Rivediamo la bozza o proviamo un’altra soluzione finché il risultato non vi soddisfa. Pagate solo dopo aver approvato una bozza. Se decidete di fermarvi prima, non dovete nulla.",
+    "en": "Tell us what you’d change. We’ll keep refining the draft or try a different design until it feels right. You only pay once you approve a draft. If you decide to stop before then, you owe nothing."
   },
-  "Wie lange bin ich gebunden?": {
-    "fr": "Quelle est la durée de l’engagement ?",
-    "it": "Quanto dura il contratto?",
-    "en": "How long am I committed?"
+  "Kann ich jederzeit kündigen?": {
+    "fr": "Puis-je résilier à tout moment ?",
+    "it": "Posso disdire in qualsiasi momento?",
+    "en": "Can I cancel anytime?"
   },
-  "12 Monate ab Veröffentlichung. Danach können Sie auf Ende jedes Monats kündigen.": {
-    "fr": "12 mois dès la mise en ligne. Ensuite, vous pouvez résilier à la fin de chaque mois.",
-    "it": "12 mesi dalla pubblicazione. Poi potete disdire alla fine di ogni mese.",
-    "en": "12 months from launch. After that, you can cancel at the end of any month."
+  "Ja. Beide Pakete sind jederzeit kündbar, ohne Mindestlaufzeit.": {
+    "fr": "Oui. Vous pouvez résilier les deux formules à tout moment, sans durée minimale.",
+    "it": "Sì. Potete disdire entrambi i piani in qualsiasi momento, senza una durata minima.",
+    "en": "Yes. You can cancel either plan at any time. There’s no minimum term."
   },
   "Gehört mir die Website?": {
     "fr": "Le site m’appartient-il ?",
     "it": "Il sito è mio?",
     "en": "Do I own the website?"
   },
-  "Die Domain läuft ab dem ersten Tag auf Ihren Namen. Wir betreiben die Website für Sie. Nach 12 Monaten können Sie sie für einmalig CHF 300 auf Ihr eigenes Konto übertragen lassen.": {
-    "fr": "Le domaine est à votre nom dès le premier jour. Nous gérons le site. Après 12 mois, vous pouvez le transférer sur votre compte pour un paiement unique de CHF 300.",
-    "it": "Il dominio è a vostro nome dal primo giorno. Gestiamo noi il sito. Dopo 12 mesi potete trasferirlo sul vostro account con un pagamento unico di CHF 300.",
-    "en": "The domain is in your name from day one. We run the website for you. After the first 12 months, you can move it to your own account for a one-time CHF 300."
+  "Die Domain gehört Ihnen von Anfang an. Wir betreiben die Website für Sie. Wenn Sie die Website auf Ihr eigenes Konto übertragen lassen möchten, kostet das einmalig CHF 300.": {
+    "fr": "Le nom de domaine est à vous dès le premier jour. Nous gérons le site pour vous. Si vous souhaitez le transférer sur votre propre compte, cette prestation facultative coûte CHF 300 en une seule fois.",
+    "it": "Il dominio è vostro fin dal primo giorno. Gestiamo il sito per voi. Se volete trasferirlo sul vostro account, il servizio facoltativo costa CHF 300 una tantum.",
+    "en": "The domain is yours from day one. We run the website for you. If you’d like us to move it to your own account, we charge a one-time transfer fee of CHF 300."
   },
-  "Welche Änderungen sind inklusive?": {
-    "fr": "Quelles modifications sont incluses ?",
-    "it": "Quali modifiche sono incluse?",
-    "en": "Which changes are included?"
+  "Was umfasst der monatliche Support?": {
+    "fr": "Que comprend l’assistance mensuelle ?",
+    "it": "Cosa include l’assistenza mensile?",
+    "en": "What does monthly support cover?"
   },
-  "Zum Beispiel Preise, Öffnungszeiten, Texte oder Fotos. Bei Starter sind monatlich bis zu 15 Minuten inklusive, bei Business bis zu einer Stunde. Mehrarbeit kostet nach Absprache CHF 110 pro Stunde.": {
-    "fr": "Prix, horaires, textes ou photos, par exemple. Starter inclut 15 minutes par mois, Business une heure. Au-delà, nous facturons CHF 110 par heure après votre accord.",
-    "it": "Ad esempio prezzi, orari, testi o foto. Starter include fino a 15 minuti al mese, Business un’ora. Il lavoro extra costa CHF 110 all’ora previo accordo.",
-    "en": "For example prices, opening hours, texts or photos: up to 15 minutes a month with Starter, up to 1 hour with Business. Extra work is CHF 110 an hour, agreed with you first."
+  "Beide Pakete enthalten bis zu 2 Stunden Support pro Monat, etwa für Änderungen an Preisen, Öffnungszeiten, Texten oder Fotos. Zusätzliche Arbeiten kosten CHF 110 pro Stunde und erfolgen nur nach Ihrer Zustimmung.": {
+    "fr": "Les deux formules incluent jusqu’à 2 heures d’assistance par mois pour mettre à jour vos tarifs, horaires, textes ou photos. Tout travail supplémentaire est facturé CHF 110 par heure avec votre accord préalable.",
+    "it": "Entrambi i piani includono fino a 2 ore di assistenza al mese per aggiornare prezzi, orari, testi o foto. Il lavoro extra costa CHF 110 all’ora e richiede la vostra approvazione preventiva.",
+    "en": "Both plans include up to 2 hours of support per month for updates such as prices, opening hours, text and photos. Extra work costs CHF 110 per hour and requires your approval first."
   },
   "Wie bezahle ich?": {
     "fr": "Comment payer ?",
     "it": "Come si paga?",
     "en": "How do I pay?"
   },
-  "Per Rechnung und Banküberweisung. Die monatliche Abrechnung beginnt mit der Veröffentlichung. Bei Business sind CHF 490 nach Freigabe des Entwurfs fällig.": {
-    "fr": "Par facture et virement bancaire. L’abonnement commence à la mise en ligne. Les frais de mise en place Business (CHF 490) sont dus à la validation de la maquette.",
-    "it": "Su fattura, tramite bonifico. Il canone parte dalla pubblicazione. Per Business i CHF 490 sono dovuti all’approvazione della bozza.",
-    "en": "By invoice and bank transfer. The monthly price starts when the website is live. The Business setup (CHF 490) is due once you approve the draft."
+  "Sie bezahlen per Kreditkarte, zum Beispiel mit Visa. Die monatliche Abrechnung beginnt, sobald Ihre Website online ist. Beim Business-Paket zahlen Sie einmalig CHF 299 für die Einrichtung, nachdem Sie den Entwurf freigegeben haben.": {
+    "fr": "Vous pouvez payer par carte de crédit, notamment par Visa. La facturation mensuelle commence à la mise en ligne du site. Pour la formule Business, les frais uniques de CHF 299 sont dus après validation de la maquette.",
+    "it": "Potete pagare con carta di credito, compresa Visa. La fatturazione mensile inizia quando il sito va online. Per il piano Business, il costo iniziale di CHF 299 è dovuto una sola volta dopo la vostra approvazione della bozza.",
+    "en": "You can pay by credit card, including Visa. Monthly billing starts when your website goes live. On Business, the one-time CHF 299 setup fee is due after you approve the draft."
   },
   "Wer schreibt und übersetzt die Texte?": {
     "fr": "Qui rédige et traduit les textes ?",
@@ -504,15 +510,15 @@ const COPY = {
     "it": "Ce ne occupiamo noi dopo una breve chiamata. Rileggete le lingue che conoscete e approvate tutti i testi prima della pubblicazione.",
     "en": "We do, after a short call with you. Before launch, please read through the languages you know well. You approve all texts."
   },
-  "Wie lange dauert es?": {
-    "fr": "Quels sont les délais ?",
-    "it": "Quanto tempo ci vuole?",
-    "en": "How fast is it?"
+  "Wie lange dauert es bis zur Veröffentlichung?": {
+    "fr": "Combien de temps faut-il pour créer mon site ?",
+    "it": "Quanto tempo serve per realizzare il sito?",
+    "en": "How long will my website take?"
   },
-  "Den Entwurf sehen Sie meist in 2–3 Arbeitstagen. Sobald wir Ihre Fotos und Angaben haben, ist die Website in etwa 7 Tagen fertig.": {
-    "fr": "La maquette est généralement prête en 2 à 3 jours ouvrés et le site en 7 jours environ après réception de vos photos et informations.",
-    "it": "Di solito la bozza è pronta in 2–3 giorni lavorativi e il sito in circa 7 giorni dal ricevimento di foto e informazioni.",
-    "en": "You usually see the draft within 2–3 working days, and the finished website after about 7 days – as soon as we have your photos and details."
+  "Wie lange Entwurf und Umsetzung dauern, hängt von der Anzahl der Seiten, den Sprachen und den gewünschten Funktionen ab. Nach unserem ersten Gespräch geben wir Ihnen eine Einschätzung für Ihr Projekt.": {
+    "fr": "Le délai pour la maquette et la mise en ligne dépend du nombre de pages, des langues et des fonctionnalités souhaitées. Après notre premier échange, nous vous donnons une estimation adaptée à votre projet.",
+    "it": "I tempi per la bozza e la pubblicazione dipendono dal numero di pagine, dalle lingue e dalle funzioni richieste. Dopo il primo colloquio vi daremo una stima per il vostro progetto.",
+    "en": "The timing for both the draft and the finished site depends on the number of pages, languages and features you need. After our first conversation, we’ll give you an estimate for your project."
   },
   "Erzählen Sie uns kurz von Ihrem Betrieb. Wir antworten innert eines Arbeitstags.": {
     "fr": "Présentez-nous votre activité en quelques mots. Réponse sous un jour ouvré.",
@@ -528,11 +534,6 @@ const COPY = {
     "fr": "Vous payez uniquement si elle vous plaît.",
     "it": "Pagate solo se vi piace.",
     "en": "You only pay if you like it."
-  },
-  "Ihr Ansprechpartner · Wohlenschwil AG": {
-    "fr": "Votre contact · Wohlenschwil AG",
-    "it": "Il vostro contatto · Wohlenschwil AG",
-    "en": "Your contact · Wohlenschwil AG"
   },
   "Lieber per WhatsApp?": {
     "fr": "Vous préférez WhatsApp ?",
